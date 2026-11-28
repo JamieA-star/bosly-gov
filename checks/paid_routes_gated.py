@@ -35,7 +35,6 @@ PAID_ROUTES = [
     "finance/import-transactions",
     "finance/parse-statement",
     "finance/transactions",
-    "finance/tax-pack",
     "data-health/check",
     "data-health/identities",
     "chat",
