@@ -4459,9 +4459,9 @@ of these closes one instance.
 
 [x] accord.finance_words_true — DONE 28 Nov (080ff31). Pages said finance records were encrypted; only descriptions and categories are. The terms page claimed MTD record-keeping assistance and tax estimates; the button said Tax Pack (PDF) for a CSV. All now say what is true. Evidence: ~/audit/FINANCE.md; git apply --check clean; 69 green.
 
-[ ] accord.finance_records_have_a_date — FINANCE A1, size S. A finance record has no date field: every record is dated the day it is entered. Without it, quarterly totals are wrong. FIRST of the Finance work.
+[x] accord.finance_records_have_a_date — DONE 28 Nov (62690e0). A Date field on adding and editing a record, today by default, never in the future, checked in the form and on the server; the date shows on each record. The column already existed; all 43 stored dates were YYYY-MM-DD. Evidence: the founder added and edited dated records. Was: FINANCE A1, size S. A finance record has no date field: every record is dated the day it is entered. Without it, quarterly totals are wrong. FIRST of the Finance work.
 
-[ ] accord.finance_hmrc_categories — FINANCE A2, size S-M. Categories do not match HMRC's Self Assessment self-employment categories, which quarterly updates must use.
+[x] accord.finance_hmrc_categories — DONE 28 Nov (a2333e2). HMRC's Self Assessment categories, written once in lib/finance/hmrcCategories.ts; old names mapped in the browser, stored data not rewritten; old 'tax' shown as personal and left out of business totals; subcontractors (not CIS) to cost of goods; a Business/Personal switch in edit. Data fix: 32 of the founder's records from 14 Oct were marked personal but were all work; moved to business in one checked transaction (backup /tmp/ftx-book-backup-20261128.csv). Evidence: the founder's records show as business under HMRC names. Was: FINANCE A2, size S-M. Categories do not match HMRC's Self Assessment self-employment categories, which quarterly updates must use.
 
 [ ] accord.paid_invoice_becomes_income — FINANCE A3, size S. A paid invoice becomes income only with the vault unlocked, is dated the day of the click rather than the payment, and the quarterly maths counts it as other expenses.
 
@@ -4480,3 +4480,6 @@ of these closes one instance.
 [ ] accord.mtd_submission — FINANCE B, size L. No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition. Until it exists, Bosly must not claim MTD compatibility. The honest offer is records and quarterly totals ready for an accountant or MTD software.
 
 [ ] accord.terms_pension_claim — CHECK 28 Nov. The terms page lists pension contribution tracking and planning. Confirm it exists, or remove it.
+
+
+[x] accord.founder_has_accord_in_app — DONE 28 Nov (61230a4). /me worked out hasAccord from the stored tier and the trial, without the founder rule, so the Finance pill told the founder to upgrade to Accord for transactions the server allowed. It now uses the effective tier. Evidence: the founder sees transactions.
