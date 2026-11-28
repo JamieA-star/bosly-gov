@@ -1,6 +1,6 @@
 # NEXT — generated 2026-11-28 from PLAN.md
 
-**82 active: 9 in progress, 73 not started.**
+**93 active: 9 in progress, 84 not started.**
 
 ## Open items
 
@@ -34,6 +34,13 @@
 - [ ] accord.duress_verified — DuressSettings is shown on the Security tab, but nobody has verified that a duress phrase unlocks a decoy, or what it means for a default…
 - [ ] accord.email_preview_modal_deleted — EmailPreviewModal is used nowhere; delete it in its own commit
 - [ ] accord.fewer_doors — Nine sign-in routes: signup, signup-link, signin, login, login-link, passkey, google, facebook, nextauth
+- [ ] accord.finance_amounts_encrypted — DECISION, FINANCE
+- [ ] accord.finance_hmrc_categories — FINANCE A2, size S-M
+- [ ] accord.finance_more_than_one_business — FINANCE A8, size L
+- [ ] accord.finance_quarterly_view — FINANCE A4, size M
+- [ ] accord.finance_records_have_a_date — FINANCE A1, size S
+- [ ] accord.finance_simplified_expenses — FINANCE A7, size M
+- [ ] accord.finance_year_view_and_estimate — FINANCE A5, size M
 - [ ] accord.founder_workspace_loads_slowly — Signing in to the founder account takes a long time to show data and often needs a refresh
 - [ ] accord.google_session_email — google/callback calls setSession(res, uid, proto): the session's email is the protocol
 - [ ] accord.home_screen_app_can_refresh — Saved to the home screen, the app has no way to refresh, so the founder deletes and re-adds it
@@ -41,9 +48,11 @@
 - [ ] accord.invoice_aggregates_client_appointments — The schema (invoicedAt + invoiceId on CalendarEvent and two composite indexes), a shared nextInvoiceNumber in lib/invoices/numbering.ts,…
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov
 - [ ] accord.mailbox_signature — FEATURE 28 Nov
+- [ ] accord.mtd_submission — FINANCE B, size L
 - [ ] accord.one_session_reader — lib/auth/session.ts repeats lib/session.ts; only app/api/user uses it
 - [ ] accord.option1_part_b — OPEN 26 Nov
 - [ ] accord.option1_words_everywhere — OPEN 26 Nov
+- [ ] accord.paid_invoice_becomes_income — FINANCE A3, size S
 - [ ] accord.passkey_rebuilt — PARKED 24 Nov
 - [ ] accord.prisma_has_no_shared_user — lib/prisma.ts setCurrentUserId keeps the user in one module variable shared by every request; its comment claims database RLS
 - [ ] accord.raw_keys_on_the_server — The encrypt page's PIN backup sends the raw AES key (encrypt/page.tsx:357) and key-backup stores it in publicKey (key-backup/route.ts:76)…
@@ -51,6 +60,8 @@
 - [ ] accord.send_is_bounded — cron/outbox sent every queued email from noreply@bosly.app; it now sends through sendMail from the user's own connected mailbox, fails…
 - [ ] accord.sessions_expire_on_the_server — md)
 - [ ] accord.stale_page_after_deploy — A cached copy of the home page sent sign-up requests that never reached the server until a hard refresh
+- [ ] accord.tax_pack_export_true — FINANCE A6, size S
+- [ ] accord.terms_pension_claim — CHECK 28 Nov
 - [ ] accord.the_email_failure_says_what_to_fix — The invoice send returned 'Invalid login: 535 Authentication credentials invalid' to the founder, who had no idea what it meant and changed…
 - [ ] accord.the_question_log_is_the_backlog — data/llm-questions.jsonl records every shape that reached the model
 - [ ] accord.undo_cancels_queued_email — md step 8)

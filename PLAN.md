@@ -4455,3 +4455,28 @@ of these closes one instance.
 [ ] accord.undo_cancels_queued_email — FOUND 28 Nov (COMPOSE.md step 8). Undo cannot cancel an email queued by compose or the assistant; the compose box tells the user to ask Bosly to cancel it instead.
 
 [ ] accord.email_preview_modal_deleted — DECIDED 28 Nov. EmailPreviewModal is used nowhere; delete it in its own commit.
+
+
+[x] accord.finance_words_true — DONE 28 Nov (080ff31). Pages said finance records were encrypted; only descriptions and categories are. The terms page claimed MTD record-keeping assistance and tax estimates; the button said Tax Pack (PDF) for a CSV. All now say what is true. Evidence: ~/audit/FINANCE.md; git apply --check clean; 69 green.
+
+[ ] accord.finance_records_have_a_date — FINANCE A1, size S. A finance record has no date field: every record is dated the day it is entered. Without it, quarterly totals are wrong. FIRST of the Finance work.
+
+[ ] accord.finance_hmrc_categories — FINANCE A2, size S-M. Categories do not match HMRC's Self Assessment self-employment categories, which quarterly updates must use.
+
+[ ] accord.paid_invoice_becomes_income — FINANCE A3, size S. A paid invoice becomes income only with the vault unlocked, is dated the day of the click rather than the payment, and the quarterly maths counts it as other expenses.
+
+[ ] accord.finance_quarterly_view — FINANCE A4, size M. Tax-year quarter code exists from 6 April but nothing uses it, and its totals mix income and expenses, include personal money and drop subcontractor and wages costs. No calendar-quarter option. Build a correct quarterly view.
+
+[ ] accord.finance_year_view_and_estimate — FINANCE A5, size M. No year view; the tax estimate is never shown and leaves out Class 4 National Insurance. Use the current tax year's rates from GOV.UK when building it.
+
+[ ] accord.tax_pack_export_true — FINANCE A6, size S. The CSV export has blank categories.
+
+[ ] accord.finance_simplified_expenses — FINANCE A7, size M. Mileage, use of home and cash-basis settings are missing.
+
+[ ] accord.finance_more_than_one_business — FINANCE A8, size L. One business per user.
+
+[ ] accord.finance_amounts_encrypted — DECISION, FINANCE. Amounts, receipts and imported bank rows are stored in plain text. Decide whether to encrypt them; quarterly totals can be made in the browser, but HMRC needs the totals, so those would reach the server.
+
+[ ] accord.mtd_submission — FINANCE B, size L. No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition. Until it exists, Bosly must not claim MTD compatibility. The honest offer is records and quarterly totals ready for an accountant or MTD software.
+
+[ ] accord.terms_pension_claim — CHECK 28 Nov. The terms page lists pension contribution tracking and planning. Confirm it exists, or remove it.
