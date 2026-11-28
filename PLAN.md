@@ -4467,7 +4467,9 @@ of these closes one instance.
 
 [x] accord.finance_quarterly_view — DONE 28 Nov (add85e5). A Quarterly tab in Finance: MTD periods, standard (from 6 April) or calendar (from 1 April), saved per user; each period is the year to date, as HMRC asks; business records only, personal and old Tax left out; totals per HMRC category, built in the browser from decrypted records. Proved by tests/invariants/finance-quarterly.ts (boundaries, cumulative, exclusions, no mixing); tested in the app by the founder. The old wrong MTD code (lib/finance/mtd, /api/finance/mtd/quarterly) is deleted. Follow-up: records without a YYYY-MM-DD date are skipped silently; show a count.
 
-[ ] accord.finance_year_view_and_estimate — FINANCE A5, size M. No year view; the tax estimate is never shown and leaves out Class 4 National Insurance. Use the current tax year's rates from GOV.UK when building it.
+[x] accord.finance_year_view_and_estimate — DONE 28 Nov (256de72). The tax year (6 April to 5 April, whichever periods are picked) per HMRC category, and an estimate: Income Tax (rUK or Scottish bands, Personal Allowance taper), extra tax from self-employment on top of other income, Class 4 NI on profit; business entertainment added back. Rates by year in lib/finance/taxRates.ts (2025/26, 2026/27; other years refused). Tax profile (Scottish, other income) encrypted with the vault key in the browser under finance.taxProfile. Proved by tests/invariants/finance-tax-estimate.ts; 69 checks green; tested in the app by the founder.
+
+[ ] accord.old_tax_bands_removed — FOUND 28 Nov. lib/finance/tax/tax-bands.ts has its own rates and a wrong estimator, still used by two server routes and the tax-traps code. THE BUILD: move them onto lib/finance/taxRates.ts and taxEstimate.ts, delete tax-bands.ts. WHY before advertising: the assistant could quote a wrong tax figure. THE CHECK: grep finds no import of tax-bands; finance-tax-estimate passes.
 
 [ ] accord.tax_pack_export_true — FINANCE A6, size S. The CSV export has blank categories.
 
