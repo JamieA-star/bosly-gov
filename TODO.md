@@ -1,6 +1,6 @@
 # TODO — generated 2026-11-29 from PLAN.md
 
-**90 active: 9 in progress, 81 not started.**
+**93 active: 9 in progress, 84 not started.**
 Parked and done items are not shown.
 
 ## In progress (9)
@@ -15,7 +15,7 @@ Parked and done items are not shown.
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [~] keep.price_cron_missing — Bosly Keep has no heartbeat  [STILL OPEN: nothing calls it — no cron line anywhere.]
 
-## Not started (81)
+## Not started (84)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -40,20 +40,23 @@ Parked and done items are not shown.
 - [ ] accord.chat_says_why_it_failed — When askModel returns ok:false (not_configured, model_failed, accord_required), /api/chat logs nothing and shows the same 'I don't have a…
 - [ ] accord.client_side_calendar_join — The four pages a customer can check you against — Privacy, Terms, Safety, Support — must be true line by line, and the first pass through…
 - [ ] accord.client_side_calendar_join — The four pages a customer can check you against — Privacy, Terms, Safety, Support — must be true line by line, and the first pass through…
+- [ ] accord.contacts_sorted — Contacts need sorting (name, recent)
 - [ ] accord.cron_routes_need_a_secret — md, unverified)
 - [ ] accord.data_dir_not_in_git — bosly-1.0/.data/ is committed (governor transcripts, consent-log, bosly-memory.txt) and may hold personal data
 - [ ] accord.duress_verified — DuressSettings is shown on the Security tab, but nobody has verified that a duress phrase unlocks a decoy, or what it means for a default…
 - [ ] accord.email_preview_modal_deleted — EmailPreviewModal is used nowhere; delete it in its own commit
 - [ ] accord.fewer_doors — Nine sign-in routes: signup, signup-link, signin, login, login-link, passkey, google, facebook, nextauth
 - [ ] accord.finance_amounts_encrypted — DECISION, FINANCE
+- [ ] accord.finance_clear_to_use — Jamie: Finance looks like an accountant in places, a bit beige; it must be super clear what is what and how to use it
 - [ ] accord.finance_more_than_one_business — FINANCE A8, size L
 - [ ] accord.finance_simplified_expenses — FINANCE A7, size M
 - [ ] accord.founder_workspace_loads_slowly — Signing in to the founder account takes a long time to show data and often needs a refresh
 - [ ] accord.google_session_email — google/callback calls setSession(res, uid, proto): the session's email is the protocol
 - [ ] accord.home_screen_app_can_refresh — Saved to the home screen, the app has no way to refresh, so the founder deletes and re-adds it
 - [ ] accord.inbox_delete_checks_owner — md, unverified)
+- [ ] accord.inbox_easy_to_scan — Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov
-- [ ] accord.look_calm_and_consistent — The app looks flat and uneven: two kinds of pill, near-black layers (contrast 1.03-1.05), native grey drop-downs, 154 texts under 13px,…
+- [ ] accord.look_parked — From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours
 - [ ] accord.mailbox_signature — FEATURE 28 Nov
 - [ ] accord.mtd_submission — FINANCE B, size L
 - [ ] accord.old_tax_bands_removed — lib/finance/tax/tax-bands.ts has its own rates and a wrong estimator, still used by two server routes and the tax-traps code

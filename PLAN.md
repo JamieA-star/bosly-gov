@@ -4488,4 +4488,12 @@ of these closes one instance.
 
 [x] accord.founder_has_accord_in_app — DONE 28 Nov (61230a4). /me worked out hasAccord from the stored tier and the trial, without the founder rule, so the Finance pill told the founder to upgrade to Accord for transactions the server allowed. It now uses the effective tier. Evidence: the founder sees transactions.
 
-[ ] accord.look_calm_and_consistent — FOUND 28 Nov, IN PROGRESS. The app looks flat and uneven: two kinds of pill, near-black layers (contrast 1.03-1.05), native grey drop-downs, 154 texts under 13px, four colours on the stats. Audit: ~/audit/LOOK.md (claude-audit). Jamie chose the top 3 now, the rest parked. (1a) DONE 28 Nov (c841381): shared PillShell; Inbox and Finance shrink without losing drafts; open state remembered in localStorage; Calendar's open-Finance link now works. (1b) move Active, Calendar, Contacts onto PillShell, one-line summaries. (2) depth and calmer colours. (3) drop-downs and inputs. PARKED: 12px text floor, three radii, one border scale, tidy-up. THE CHECK: every pill shrinks the same way; Jamie says it looks calm.
+[x] accord.look_calm_and_consistent — DONE 29 Nov (643c68f Look 3;463d317 Look 3;7d98df3 Look 2;db26dd9 Look 1;c841381 Look 1;). One PillShell for every pill (shrinks without losing drafts, remembered, lazy where it loaded on open); three surface levels with depth; one .bosly-input for every field and drop-down; one colour per pill (Active orange, Inbox emerald, Calendar violet, Contacts sky, Finance gold) and inside a pill only its own colour (--pill), another pill's only when pointing there, status colours for status; top stats in their pill colours. Jamie: looks better.
+
+[ ] accord.finance_clear_to_use — FOUND 29 Nov. Jamie: Finance looks like an accountant in places, a bit beige; it must be super clear what is what and how to use it. Intuitive all the way. THE BUILD: a read of Finance as a stranger (screenshots + code), then small patches. NEXT after the inbox/delete security check.
+
+[ ] accord.inbox_easy_to_scan — FOUND 29 Nov. Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'. PARKED after Finance.
+
+[ ] accord.contacts_sorted — FOUND 29 Nov. Contacts need sorting (name, recent). PARKED after Finance.
+
+[ ] accord.look_parked — FOUND 29 Nov. From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours. PARKED.
