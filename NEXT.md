@@ -1,6 +1,6 @@
 # NEXT — generated 2026-11-29 from PLAN.md
 
-**95 active: 9 in progress, 86 not started.**
+**94 active: 9 in progress, 85 not started.**
 
 ## Open items
 
@@ -54,7 +54,6 @@
 - [ ] accord.one_session_reader — lib/auth/session.ts repeats lib/session.ts; only app/api/user uses it
 - [ ] accord.option1_part_b — OPEN 26 Nov
 - [ ] accord.option1_words_everywhere — OPEN 26 Nov
-- [ ] accord.passkey_code_deleted — The switched-off passkey code is unsafe (registration overwrites anyone's passkey by email; verify never checks a signature)
 - [ ] accord.passkey_rebuilt — PARKED 24 Nov
 - [ ] accord.prisma_has_no_shared_user — lib/prisma.ts setCurrentUserId keeps the user in one module variable shared by every request; its comment claims database RLS
 - [ ] accord.raw_keys_on_the_server — The encrypt page's PIN backup sends the raw AES key (encrypt/page.tsx:357) and key-backup stores it in publicKey (key-backup/route.ts:76)…

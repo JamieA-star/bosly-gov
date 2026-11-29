@@ -4504,7 +4504,7 @@ of these closes one instance.
 
 [x] accord.signin_open_redirect — DONE 29 Nov (38f1a0b). lib/safeNext.ts on every next/redirect read, server and browser (refuses //x, /\x, encoded tricks, schemes, control characters). Also closed: email-link login and verify-email built redirects from the Host header. Proved by tests/invariants/safe-next.ts; Jamie signed in with next=//example.com in a private window and landed on the workspace.
 
-[ ] accord.passkey_code_deleted — FOUND 29 Nov. The switched-off passkey code is unsafe (registration overwrites anyone's passkey by email; verify never checks a signature). Delete it, keep the 410.
+[x] accord.passkey_code_deleted — DONE 29 Nov (27bfbe1 ad57ed4). Passkey code removed; /api/auth/passkey answers 410 to every method; Face ID buttons gone. Columns kept (drop later). Test passkey-removed.
 
 [ ] accord.small_audit_findings — FOUND 29 Nov. google/callback passes proto as setSession's email argument; cron/reminders uses automationSettings.findFirst() for every user; calendar update/delete fetch by id then check owner (scope in the query); messages/send, preview and undo use prisma.message but schema.prisma has no Message model; WhatsApp webhook POST has no Meta signature check; cron logs have no newline between runs.
 
@@ -4513,3 +4513,6 @@ of these closes one instance.
 [x] accord.home_screen_app_refreshes — DONE 29 Nov (6b5a86f). Audit ~/audit/PWA.md. Causes: /sw.js was sent as cacheable for a year and Cloudflare served an old copy (HIT); cache names never changed; the worker took over mid-session; old pages asked for deleted chunks. Fix: /sw.js is a route with the build id, no-store; old caches deleted on activate; update check on every open; banner refresh swaps once. Cloudflare purge of /sw.js done; now cf-cache-status BYPASS. Proved by tests/invariants/pwa-service-worker.ts; Jamie redeployed, reopened the home-screen app without swiping, saw the banner, refreshed once.
 
 [ ] accord.mobile_polish_parked — FOUND 29 Nov. From ~/audit/MOBILE.md, not done: tap sizes for transaction Edit/Delete, Contacts links, notification buttons, chat Close; tooltips that hold needed info (Mark sent, Mark unpaid) as visible text; one manifest with a dark theme_color; break-words on the email body; the Import CSV help paragraph; a small gap under the update banner. PARKED.
+
+
+[x] accord.sessions_expire_on_server — DONE 29 Nov (27bfbe1 ad57ed4). Audit ~/audit/SESSIONS.md: sessions never expired server-side, sign-out only cleared the cookie, a password change left other sessions alive, Google stored 'https' as the email. Now: UserSession row per sign-in, token v3 with sid, 30-day fixed lifetime, sign-out revokes, password change ends other sessions, reset ends all, SameSite=Lax, constant-time signature check, API 401 JSON. Migration 20261129120000_user_sessions applied. Test session-rules. Jamie signed in and out on founder and test accounts.
