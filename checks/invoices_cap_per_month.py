@@ -80,7 +80,7 @@ def main() -> int:
     points = []
 
     conditional = re.search(
-        r"\.\.\.\s*\(\s*month\s*\?\s*\{\s*\}\s*:\s*\{\s*take:\s*50\s*\}\s*\)",
+        r"\.\.\.\s*\(\s*(?:month|uncapped)\s*\?\s*\{\s*\}\s*:\s*\{\s*take:\s*50\s*\}\s*\)",
         handler,
     )
     points.append((
