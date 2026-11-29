@@ -1,6 +1,6 @@
 # NEXT — generated 2026-11-29 from PLAN.md
 
-**96 active: 9 in progress, 87 not started.**
+**97 active: 9 in progress, 88 not started.**
 
 ## Open items
 
@@ -32,7 +32,6 @@
 - [ ] accord.contacts_sorted — Contacts need sorting (name, recent)
 - [ ] accord.cron_routes_need_a_secret — md, unverified)
 - [ ] accord.cross_pill_propagation — Half (b) is done
-- [ ] accord.data_dir_not_in_git — bosly-1.0/.data/ is committed (governor transcripts, consent-log, bosly-memory.txt) and may hold personal data
 - [ ] accord.duress_verified — DuressSettings is shown on the Security tab, but nobody has verified that a duress phrase unlocks a decoy, or what it means for a default…
 - [ ] accord.email_preview_modal_deleted — EmailPreviewModal is used nowhere; delete it in its own commit
 - [ ] accord.fewer_doors — Nine sign-in routes: signup, signup-link, signin, login, login-link, passkey, google, facebook, nextauth
@@ -80,6 +79,7 @@
 - [ ] ops.env_one_source — pm2's saved environment overrides .env.production for any key it already holds: process.env wins in getEnvVar and in Next's env loading
 - [ ] ops.esm_and_release_upgrade — 26 security updates need Ubuntu Pro (ESM Apps): check whether its free tier covers this server's business use
 - [ ] ops.feature_usage_is_anonymous — THE TABLE WAS ALREADY THERE
+- [ ] ops.github_cached_refs — LOW
 - [ ] ops.ico_fee — A UK controller must pay the ICO data protection fee unless exempt: tier 1 is £52 (£47 by direct debit), and the fixed penalty for not…
 - [ ] ops.inbox_encryption_migration — PARKED 12 Nov
 - [ ] ops.night_build_and_leads_scheduled — DECISION 28 Nov
@@ -90,6 +90,7 @@
 - [ ] ops.one_place_says_what_the_product_is — The old product was described in eight files — privacy, safety, terms, the FAQ three times, the layout schema, settings, billing and the…
 - [ ] ops.read_the_question_log_weekly — data/llm-questions.jsonl records every shape that reached the model
 - [ ] ops.reboot_brings_bosly_back — REOPENED 27 Nov
+- [ ] ops.revoke_old_oauth_secrets — Old Google, Microsoft and Facebook OAuth client secrets were in the .data history (not the current ones)
 - [ ] ops.scout_google_after_rank — The Google pass waits for a paid key
 - [ ] ops.server_key_kept_apart — BOSLY_SERVER_KEY is in .env.production, which the build copies into .next/standalone, and deploy-safe backs up .next/standalone
 - [ ] ops.test_accounts_marked — NOTE 26 Nov

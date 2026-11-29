@@ -4347,7 +4347,7 @@ of these closes one instance.
 
 [ ] accord.prisma_has_no_shared_user — FOUND 24 Nov. lib/prisma.ts setCurrentUserId keeps the user in one module variable shared by every request; its comment claims database RLS. Find callers; delete or prove.
 
-[ ] accord.data_dir_not_in_git — FOUND 24 Nov. bosly-1.0/.data/ is committed (governor transcripts, consent-log, bosly-memory.txt) and may hold personal data. UK GDPR risk. Untrack, then check history.
+[x] accord.data_dir_not_in_git — DONE 29 Nov (737e774 → rewritten). .data (170 files: a calendar, email logs, activity, April session transcripts, old OAuth client secrets) untracked and ignored, kept on disk. History rewritten with git filter-repo (tree identical before and after), force-pushed; old copilot/* branches deleted on GitHub; local tags refreshed; stale stash cleared. 0 commits touching .data anywhere. Backup of the old history: ~/backups/git/bosly-1.0-before-rewrite-20261129.git (local, mode 700). Old-to-new commit map: docs/commit-map-bosly-1.0-20261129.txt. .next.backup also ignored now. Only Jamie ever had repo access.
 
 [ ] gov.enquiry_status_clears — FOUND 24 Nov. Nothing moves a consultancy enquiry off "new": a test sent 10 Nov showed as "1 new enquiry" in every orientation for 14 days.
 
@@ -4524,3 +4524,8 @@ of these closes one instance.
 [x] ops.reboot_and_updates — DONE 29 Nov. apt upgrade (29 packages incl. kernel 6.8.0-151), reboot 16:43; pm2 (enabled) restored bosly, bosly-gov, bosly-keep, cloudflared; sphere and voice stayed stopped; local health 200, bosly.app 200; no reboot required. Fresh verified backup taken first.
 
 [ ] ops.esm_and_release_upgrade — FOUND 29 Nov. 26 security updates need Ubuntu Pro (ESM Apps): check whether its free tier covers this server's business use. Ubuntu 26.04.1 LTS available: plan the release upgrade for a quiet day after a fresh backup, not now.
+
+
+[ ] ops.revoke_old_oauth_secrets — FOUND 29 Nov. Old Google, Microsoft and Facebook OAuth client secrets were in the .data history (not the current ones). In each provider's console, delete any client secret that is not the one in .env.production. Jamie does this by hand.
+
+[ ] ops.github_cached_refs — FOUND 29 Nov. LOW. If the deleted copilot/* branches had pull requests, GitHub keeps their commits under the PR. Ask GitHub support to purge before ever sharing the repo. A 96 MB .next.backup cache file is also in old history (size only).
