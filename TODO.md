@@ -1,6 +1,6 @@
-# TODO — generated 2026-11-28 from PLAN.md
+# TODO — generated 2026-11-29 from PLAN.md
 
-**89 active: 9 in progress, 80 not started.**
+**90 active: 9 in progress, 81 not started.**
 Parked and done items are not shown.
 
 ## In progress (9)
@@ -15,7 +15,7 @@ Parked and done items are not shown.
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [~] keep.price_cron_missing — Bosly Keep has no heartbeat  [STILL OPEN: nothing calls it — no cron line anywhere.]
 
-## Not started (80)
+## Not started (81)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -53,6 +53,7 @@ Parked and done items are not shown.
 - [ ] accord.home_screen_app_can_refresh — Saved to the home screen, the app has no way to refresh, so the founder deletes and re-adds it
 - [ ] accord.inbox_delete_checks_owner — md, unverified)
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov
+- [ ] accord.look_calm_and_consistent — The app looks flat and uneven: two kinds of pill, near-black layers (contrast 1.03-1.05), native grey drop-downs, 154 texts under 13px,…
 - [ ] accord.mailbox_signature — FEATURE 28 Nov
 - [ ] accord.mtd_submission — FINANCE B, size L
 - [ ] accord.old_tax_bands_removed — lib/finance/tax/tax-bands.ts has its own rates and a wrong estimator, still used by two server routes and the tax-traps code

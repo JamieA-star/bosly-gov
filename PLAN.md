@@ -4487,3 +4487,5 @@ of these closes one instance.
 
 
 [x] accord.founder_has_accord_in_app — DONE 28 Nov (61230a4). /me worked out hasAccord from the stored tier and the trial, without the founder rule, so the Finance pill told the founder to upgrade to Accord for transactions the server allowed. It now uses the effective tier. Evidence: the founder sees transactions.
+
+[ ] accord.look_calm_and_consistent — FOUND 28 Nov, IN PROGRESS. The app looks flat and uneven: two kinds of pill, near-black layers (contrast 1.03-1.05), native grey drop-downs, 154 texts under 13px, four colours on the stats. Audit: ~/audit/LOOK.md (claude-audit). Jamie chose the top 3 now, the rest parked. (1a) DONE 28 Nov (c841381): shared PillShell; Inbox and Finance shrink without losing drafts; open state remembered in localStorage; Calendar's open-Finance link now works. (1b) move Active, Calendar, Contacts onto PillShell, one-line summaries. (2) depth and calmer colours. (3) drop-downs and inputs. PARKED: 12px text floor, three radii, one border scale, tidy-up. THE CHECK: every pill shrinks the same way; Jamie says it looks calm.

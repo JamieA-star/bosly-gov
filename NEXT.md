@@ -1,6 +1,6 @@
-# NEXT — generated 2026-11-28 from PLAN.md
+# NEXT — generated 2026-11-29 from PLAN.md
 
-**89 active: 9 in progress, 80 not started.**
+**90 active: 9 in progress, 81 not started.**
 
 ## Open items
 
@@ -44,6 +44,7 @@
 - [ ] accord.inbox_delete_checks_owner — md, unverified)
 - [ ] accord.invoice_aggregates_client_appointments — The schema (invoicedAt + invoiceId on CalendarEvent and two composite indexes), a shared nextInvoiceNumber in lib/invoices/numbering.ts,…
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov
+- [ ] accord.look_calm_and_consistent — The app looks flat and uneven: two kinds of pill, near-black layers (contrast 1.03-1.05), native grey drop-downs, 154 texts under 13px,…
 - [ ] accord.mailbox_signature — FEATURE 28 Nov
 - [ ] accord.mtd_submission — FINANCE B, size L
 - [ ] accord.old_tax_bands_removed — lib/finance/tax/tax-bands.ts has its own rates and a wrong estimator, still used by two server routes and the tax-traps code
