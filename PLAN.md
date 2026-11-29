@@ -4481,7 +4481,7 @@ of these closes one instance.
 
 [ ] accord.finance_amounts_encrypted — DECISION, FINANCE. Amounts, receipts and imported bank rows are stored in plain text. Decide whether to encrypt them; quarterly totals can be made in the browser, but HMRC needs the totals, so those would reach the server.
 
-[ ] accord.mtd_submission — FINANCE B, size L. No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition. Until it exists, Bosly must not claim MTD compatibility. The honest offer is records and quarterly totals ready for an accountant or MTD software.
+[ ] accord.mtd_submission — FINANCE B, size L. No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition. Until it exists, Bosly must not claim MTD compatibility. The honest offer is records and quarterly totals ready for an accountant or MTD software. UPDATE 29 Nov: HMRC paused new MTD IT production access for 2026/27 while it revises its access model; more info expected early 2027 (AccountingWEB, 6 Oct 2026). Needs: OAuth, fraud-prevention headers, quarterly updates AND final return, privacy policy and terms. DECISION FIRST: the server would see category totals at submission (zero-access tension). Revisit early 2027. Until then, never claim MTD compatibility.
 
 [ ] accord.terms_pension_claim — CHECK 28 Nov. The terms page lists pension contribution tracking and planning. Confirm it exists, or remove it.
 
