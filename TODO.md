@@ -35,6 +35,7 @@ Parked and done items are not shown.
 - [ ] gov.the_learning_loop — DESIGN FIRST, THEN BUILD
 - [ ] gov.waiting_well_cron_runs — waiting_well has not run since 4 Nov; 3 claims stale
 - [ ] accord.activity_log_keeps_typed_text — logInteraction stores the user's typed message (500 characters) and 200 characters of the reply in activityLog
+- [ ] accord.ai_honesty_line_and_privacy_page — Anthropic's Commercial Terms require telling users that assistant outputs may be inaccurate: one plain line in the Ask Bosly chat
 - [ ] accord.bak_files_removed — Old .bak copies sit beside live code (components/workspace/FinancePill.tsx.bak-20261112-*)
 - [ ] accord.chat_memory_route_errors — pm2 logs show a repeated stack trace from .next/server/app/api/chat/memory/route.js
 - [ ] accord.chat_says_why_it_failed — When askModel returns ok:false (not_configured, model_failed, accord_required), /api/chat logs nothing and shows the same 'I don't have a…
@@ -75,7 +76,6 @@ Parked and done items are not shown.
 - [ ] accord.undo_cancels_queued_email — md step 8)
 - [ ] accord.update_key_callers_gone — settings/encrypt/page.tsx:247 and signin/recover/page.tsx:77 still call the no-op update-key
 - [ ] ops.accord_manage_is_a_pa — The audit found the product: calendar, contacts, tasks, reminders and briefing are live
-- [ ] ops.anthropic_dpa_checked — The privacy page says transfers to Anthropic use Standard Contractual Clauses
 - [ ] ops.backups_encrypted — backup_full.sh does no encryption; the database dumps and the env copies (now holding BOSLY_SERVER_KEY) are plain files
 - [ ] ops.cron_routes_fail_closed — md)
 - [ ] ops.crontab_matches_the_list — cron_sanity and cron_has_no_clashes compare the live crontab only against itself, so a deleted job passes both: the mail sync and…

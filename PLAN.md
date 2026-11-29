@@ -4423,7 +4423,7 @@ of these closes one instance.
 
 [ ] accord.activity_log_keeps_typed_text — FOUND 27 Nov. logInteraction stores the user's typed message (500 characters) and 200 characters of the reply in activityLog. A typed client name is kept in plain text. Store the shape, or less.
 
-[ ] ops.anthropic_dpa_checked — FOUND 27 Nov. The privacy page says transfers to Anthropic use Standard Contractual Clauses. Confirm Anthropic's commercial terms include a data processing agreement that covers it, and record where.
+[x] ops.anthropic_dpa_checked — DONE 29 Nov. Anthropic's DPA (with SCCs and the UK Addendum) is automatically part of the Commercial Terms that cover API keys; nothing to sign (support.claude.com article 7996862; anthropic.com/legal/data-processing-addendum). UK customers contract with Anthropic Ireland. Anthropic may not train on API customer content.
 
 [ ] ops.ico_fee — FOUND 27 Nov. A UK controller must pay the ICO data protection fee unless exempt: tier 1 is £52 (£47 by direct debit), and the fixed penalty for not paying is £400. Confirm Bosly Limited is registered.
 
@@ -4529,3 +4529,5 @@ of these closes one instance.
 [ ] ops.revoke_old_oauth_secrets — FOUND 29 Nov. Old Google, Microsoft and Facebook OAuth client secrets were in the .data history (not the current ones). In each provider's console, delete any client secret that is not the one in .env.production. Jamie does this by hand.
 
 [ ] ops.github_cached_refs — FOUND 29 Nov. LOW. If the deleted copilot/* branches had pull requests, GitHub keeps their commits under the PR. Ask GitHub support to purge before ever sharing the repo. A 96 MB .next.backup cache file is also in old history (size only).
+
+[ ] accord.ai_honesty_line_and_privacy_page — FOUND 29 Nov, BEFORE ADVERTISING. Anthropic's Commercial Terms require telling users that assistant outputs may be inaccurate: one plain line in the Ask Bosly chat. The privacy page must name Anthropic (Ireland) as the processor for assistant messages, and say plainly that what a user types to the assistant is sent to Anthropic to be answered (stored data stays zero-access).
