@@ -4531,3 +4531,11 @@ of these closes one instance.
 [ ] ops.github_cached_refs — FOUND 29 Nov. LOW. If the deleted copilot/* branches had pull requests, GitHub keeps their commits under the PR. Ask GitHub support to purge before ever sharing the repo. A 96 MB .next.backup cache file is also in old history (size only).
 
 [ ] accord.ai_honesty_line_and_privacy_page — FOUND 29 Nov, BEFORE ADVERTISING. Anthropic's Commercial Terms require telling users that assistant outputs may be inaccurate: one plain line in the Ask Bosly chat. The privacy page must name Anthropic (Ireland) as the processor for assistant messages, and say plainly that what a user types to the assistant is sent to Anthropic to be answered (stored data stays zero-access).
+
+[ ] accord.claims_match_encryption_reality — FOUND 29 Nov, BEFORE ADVERTISING, DECISION. AI-DATA.md: by default Bosly keeps a locked copy of each user's key (Option 1), and finance amounts, receipts, the Active feed and inbox content are not encrypted. Bosly is described as a 'zero-access encrypted workspace'. Before advertising, either finish zero-access as a choice (Option 1 Part B) and encrypt those fields, or reword every claim (site, FAQ, terms, privacy, emails, this project's description) to what is true today. Jamie decides.
+
+[ ] accord.mask_names_in_rewrite — FOUND 29 Nov, DEFERRED by Jamie. The email rewrite sends the decrypted client name and business name to Anthropic. Fix: placeholders before sending, restored in the browser. Disclosed on the privacy page meanwhile.
+
+[ ] accord.unknown_intents_without_user_id — FOUND 29 Nov, DEFERRED by Jamie. Unanswered question shapes go to the founder pile tagged with the customer's id; the founder copilot may send them to Anthropic. Fix: drop the id. Disclosed on the privacy page meanwhile.
+
+[ ] accord.ai_small_findings — FOUND 29 Nov. askModel falls back to retired claude-3-5-sonnet-20241022 if CLAUDE_MODEL is unset (it is set in production; make the fallback current or fail loudly); Gov answer_cache calls /api/executive/cache which does not exist; lib/openai.ts and lib/analyzeTask.ts unused.
