@@ -1,6 +1,6 @@
 # NEXT — generated 2026-11-29 from PLAN.md
 
-**96 active: 9 in progress, 87 not started.**
+**95 active: 9 in progress, 86 not started.**
 
 ## Open items
 
@@ -37,7 +37,6 @@
 - [ ] accord.email_preview_modal_deleted — EmailPreviewModal is used nowhere; delete it in its own commit
 - [ ] accord.fewer_doors — Nine sign-in routes: signup, signup-link, signin, login, login-link, passkey, google, facebook, nextauth
 - [ ] accord.finance_amounts_encrypted — DECISION, FINANCE
-- [ ] accord.finance_clear_to_use — Jamie: Finance looks like an accountant in places, a bit beige; it must be super clear what is what and how to use it
 - [ ] accord.finance_more_than_one_business — FINANCE A8, size L
 - [ ] accord.finance_simplified_expenses — FINANCE A7, size M
 - [ ] accord.founder_workspace_loads_slowly — Signing in to the founder account takes a long time to show data and often needs a refresh

@@ -1,6 +1,6 @@
 # TODO — generated 2026-11-29 from PLAN.md
 
-**96 active: 9 in progress, 87 not started.**
+**95 active: 9 in progress, 86 not started.**
 Parked and done items are not shown.
 
 ## In progress (9)
@@ -15,7 +15,7 @@ Parked and done items are not shown.
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [~] keep.price_cron_missing — Bosly Keep has no heartbeat  [STILL OPEN: nothing calls it — no cron line anywhere.]
 
-## Not started (87)
+## Not started (86)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -47,7 +47,6 @@ Parked and done items are not shown.
 - [ ] accord.email_preview_modal_deleted — EmailPreviewModal is used nowhere; delete it in its own commit
 - [ ] accord.fewer_doors — Nine sign-in routes: signup, signup-link, signin, login, login-link, passkey, google, facebook, nextauth
 - [ ] accord.finance_amounts_encrypted — DECISION, FINANCE
-- [ ] accord.finance_clear_to_use — Jamie: Finance looks like an accountant in places, a bit beige; it must be super clear what is what and how to use it
 - [ ] accord.finance_more_than_one_business — FINANCE A8, size L
 - [ ] accord.finance_simplified_expenses — FINANCE A7, size M
 - [ ] accord.founder_workspace_loads_slowly — Signing in to the founder account takes a long time to show data and often needs a refresh
