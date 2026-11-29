@@ -1,6 +1,6 @@
 # NEXT — generated 2026-11-29 from PLAN.md
 
-**101 active: 9 in progress, 92 not started.**
+**100 active: 9 in progress, 91 not started.**
 
 ## Open items
 
@@ -24,7 +24,6 @@
 - [ ] gov.the_learning_loop — DESIGN FIRST, THEN BUILD
 - [ ] gov.waiting_well_cron_runs — waiting_well has not run since 4 Nov; 3 claims stale
 - [ ] accord.activity_log_keeps_typed_text — logInteraction stores the user's typed message (500 characters) and 200 characters of the reply in activityLog
-- [ ] accord.ai_honesty_line_and_privacy_page — Anthropic's Commercial Terms require telling users that assistant outputs may be inaccurate: one plain line in the Ask Bosly chat
 - [ ] accord.ai_small_findings — askModel falls back to retired claude-3-5-sonnet-20241022 if CLAUDE_MODEL is unset (it is set in production; make the fallback current or…
 - [ ] accord.bak_files_removed — Old .bak copies sit beside live code (components/workspace/FinancePill.tsx.bak-20261112-*)
 - [ ] accord.chat_memory_route_errors — pm2 logs show a repeated stack trace from .next/server/app/api/chat/memory/route.js
