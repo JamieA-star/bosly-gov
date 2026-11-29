@@ -1,6 +1,6 @@
 # NEXT — generated 2026-11-29 from PLAN.md
 
-**96 active: 9 in progress, 87 not started.**
+**95 active: 9 in progress, 86 not started.**
 
 ## Open items
 
@@ -61,7 +61,6 @@
 - [ ] accord.reply_says_sent_when_it_failed — md step 9)
 - [ ] accord.send_is_bounded — cron/outbox sent every queued email from noreply@bosly.app; it now sends through sendMail from the user's own connected mailbox, fails…
 - [ ] accord.sessions_expire_on_the_server — md)
-- [ ] accord.signin_open_redirect — BEFORE ADVERTISING
 - [ ] accord.small_audit_findings — google/callback passes proto as setSession's email argument; cron/reminders uses automationSettings.findFirst() for every user; calendar…
 - [ ] accord.stale_page_after_deploy — A cached copy of the home page sent sign-up requests that never reached the server until a hard refresh
 - [ ] accord.terms_pension_claim — CHECK 28 Nov
