@@ -4516,3 +4516,7 @@ of these closes one instance.
 
 
 [x] accord.sessions_expire_on_server — DONE 29 Nov (27bfbe1 ad57ed4). Audit ~/audit/SESSIONS.md: sessions never expired server-side, sign-out only cleared the cookie, a password change left other sessions alive, Google stored 'https' as the email. Now: UserSession row per sign-in, token v3 with sid, 30-day fixed lifetime, sign-out revokes, password change ends other sessions, reset ends all, SameSite=Lax, constant-time signature check, API 401 JSON. Migration 20261129120000_user_sessions applied. Test session-rules. Jamie signed in and out on founder and test accounts.
+
+[x] ops.backup_fails_loudly — DONE 29 Nov (aa636d3). backup_full.sh: set -uo pipefail; pg_dump and gzip exit codes checked; gzip -t on the dump; tar errors (other than files changed while reading) stop the backup; nothing old is deleted on failure. Real run: exit 0. Also: bosly_accord granted SELECT on UserSession and default SELECT on future tables, so pg_dump (runs as bosly_accord) covers new tables.
+
+[ ] ops.offsite_backup — FOUND 29 Nov. Every backup is on the same server; a dead disk loses everything. THE BUILD: a free off-site copy, encrypted before it leaves (the backup holds .env.production with BOSLY_SERVER_KEY next to the DB with wrapped keys: together they would undo Option 1). The encryption key must not travel with the backup. THE CHECK: restore one backup from off-site onto a scratch database.

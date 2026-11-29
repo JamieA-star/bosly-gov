@@ -1,6 +1,6 @@
 # NEXT — generated 2026-11-29 from PLAN.md
 
-**94 active: 9 in progress, 85 not started.**
+**95 active: 9 in progress, 86 not started.**
 
 ## Open items
 
@@ -83,6 +83,7 @@
 - [ ] ops.inbox_encryption_migration — PARKED 12 Nov
 - [ ] ops.night_build_and_leads_scheduled — DECISION 28 Nov
 - [ ] ops.no_stale_patchers — The agreement says a patcher is committed, run, verified, then deleted
+- [ ] ops.offsite_backup — Every backup is on the same server; a dead disk loses everything
 - [ ] ops.old_transcripts_cleaned — Gov's chat-transcript-*.jsonl files from before 82ace98 may hold customers' decrypted client names and totals, mixed with the founder's
 - [ ] ops.one_butler_capabilities_as_products — THE PRINCIPLE
 - [ ] ops.one_place_says_what_the_product_is — The old product was described in eight files — privacy, safety, terms, the FAQ three times, the layout schema, settings, billing and the…
