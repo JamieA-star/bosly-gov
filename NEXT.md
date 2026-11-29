@@ -1,6 +1,6 @@
 # NEXT — generated 2026-11-29 from PLAN.md
 
-**97 active: 9 in progress, 88 not started.**
+**96 active: 9 in progress, 87 not started.**
 
 ## Open items
 
@@ -43,7 +43,6 @@
 - [ ] accord.founder_workspace_loads_slowly — Signing in to the founder account takes a long time to show data and often needs a refresh
 - [ ] accord.google_session_email — google/callback calls setSession(res, uid, proto): the session's email is the protocol
 - [ ] accord.home_screen_app_can_refresh — Saved to the home screen, the app has no way to refresh, so the founder deletes and re-adds it
-- [ ] accord.home_screen_app_refreshes — RAISED 29 Nov, BEFORE ADVERTISING
 - [ ] accord.inbox_delete_checks_owner — md, unverified)
 - [ ] accord.inbox_easy_to_scan — Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'
 - [ ] accord.invoice_aggregates_client_appointments — The schema (invoicedAt + invoiceId on CalendarEvent and two composite indexes), a shared nextInvoiceNumber in lib/invoices/numbering.ts,…
