@@ -4520,3 +4520,7 @@ of these closes one instance.
 [x] ops.backup_fails_loudly — DONE 29 Nov (aa636d3). backup_full.sh: set -uo pipefail; pg_dump and gzip exit codes checked; gzip -t on the dump; tar errors (other than files changed while reading) stop the backup; nothing old is deleted on failure. Real run: exit 0. Also: bosly_accord granted SELECT on UserSession and default SELECT on future tables, so pg_dump (runs as bosly_accord) covers new tables.
 
 [ ] ops.offsite_backup — FOUND 29 Nov. Every backup is on the same server; a dead disk loses everything. THE BUILD: a free off-site copy, encrypted before it leaves (the backup holds .env.production with BOSLY_SERVER_KEY next to the DB with wrapped keys: together they would undo Option 1). The encryption key must not travel with the backup. THE CHECK: restore one backup from off-site onto a scratch database.
+
+[x] ops.reboot_and_updates — DONE 29 Nov. apt upgrade (29 packages incl. kernel 6.8.0-151), reboot 16:43; pm2 (enabled) restored bosly, bosly-gov, bosly-keep, cloudflared; sphere and voice stayed stopped; local health 200, bosly.app 200; no reboot required. Fresh verified backup taken first.
+
+[ ] ops.esm_and_release_upgrade — FOUND 29 Nov. 26 security updates need Ubuntu Pro (ESM Apps): check whether its free tier covers this server's business use. Ubuntu 26.04.1 LTS available: plan the release upgrade for a quiet day after a fresh backup, not now.
