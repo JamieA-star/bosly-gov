@@ -4497,3 +4497,13 @@ of these closes one instance.
 [ ] accord.contacts_sorted — FOUND 29 Nov. Contacts need sorting (name, recent). PARKED after Finance.
 
 [ ] accord.look_parked — FOUND 29 Nov. From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours. PARKED.
+
+[x] accord.email_routes_owner_scoped — DONE 29 Nov (fb983ba 7c4c1a4 fc43922). Audit ~/audit/INBOX-OWNER.md. Holes closed: inbox/delete let any signed-in user hide another user's mail; cron/sync-email was public and its reply listed users' email addresses. All email routes now scope by userId in the query, 404 for others' records. Sync cron sends the secret. Proved by tests/invariants/email-owner-scoped.ts; curl without secret 401; sync log errors:0.
+
+[x] accord.public_routes_guarded — DONE 29 Nov (fb983ba 7c4c1a4 fc43922). Audit ~/audit/PUBLIC.md. Holes closed: uploaded SVG logos ran script as bosly.app (now sandboxed CSP + nosniff, extension from checked type); /api/debug public by prefix (blocked in production); smtp/deliver and cron/reminders failed open (now fail closed); health/smoke and analytics/summary leaked counts and business numbers; /api/health (medical records) and /api/calendar were on the public list by accident. Google sign-in now needs a verified email and refuses the founder. CRON_SECRET rotated (it was printed in chat). Proved by tests/invariants/public-routes-guarded.ts; reminders 401, smoke 200, outbox 200.
+
+[ ] accord.signin_open_redirect — FOUND 29 Nov. BEFORE ADVERTISING. auth/signin accepts next=//example.com (only checks a leading /), so a link can send a user to another site after sign-in. THE BUILD: allow only same-site paths (starts with one / and not //, no backslash). THE CHECK: a test with //x, /\x, https://x.
+
+[ ] accord.passkey_code_deleted — FOUND 29 Nov. The switched-off passkey code is unsafe (registration overwrites anyone's passkey by email; verify never checks a signature). Delete it, keep the 410.
+
+[ ] accord.small_audit_findings — FOUND 29 Nov. google/callback passes proto as setSession's email argument; cron/reminders uses automationSettings.findFirst() for every user; calendar update/delete fetch by id then check owner (scope in the query); messages/send, preview and undo use prisma.message but schema.prisma has no Message model; WhatsApp webhook POST has no Meta signature check; cron logs have no newline between runs.

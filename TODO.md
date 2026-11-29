@@ -1,6 +1,6 @@
 # TODO — generated 2026-11-29 from PLAN.md
 
-**93 active: 9 in progress, 84 not started.**
+**96 active: 9 in progress, 87 not started.**
 Parked and done items are not shown.
 
 ## In progress (9)
@@ -15,7 +15,7 @@ Parked and done items are not shown.
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [~] keep.price_cron_missing — Bosly Keep has no heartbeat  [STILL OPEN: nothing calls it — no cron line anywhere.]
 
-## Not started (84)
+## Not started (87)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -63,11 +63,14 @@ Parked and done items are not shown.
 - [ ] accord.one_session_reader — lib/auth/session.ts repeats lib/session.ts; only app/api/user uses it
 - [ ] accord.option1_part_b — OPEN 26 Nov
 - [ ] accord.option1_words_everywhere — OPEN 26 Nov
+- [ ] accord.passkey_code_deleted — The switched-off passkey code is unsafe (registration overwrites anyone's passkey by email; verify never checks a signature)
 - [ ] accord.passkey_rebuilt — PARKED 24 Nov
 - [ ] accord.prisma_has_no_shared_user — lib/prisma.ts setCurrentUserId keeps the user in one module variable shared by every request; its comment claims database RLS
 - [ ] accord.raw_keys_on_the_server — The encrypt page's PIN backup sends the raw AES key (encrypt/page.tsx:357) and key-backup stores it in publicKey (key-backup/route.ts:76)…
 - [ ] accord.reply_says_sent_when_it_failed — md step 9)
 - [ ] accord.sessions_expire_on_the_server — md)
+- [ ] accord.signin_open_redirect — BEFORE ADVERTISING
+- [ ] accord.small_audit_findings — google/callback passes proto as setSession's email argument; cron/reminders uses automationSettings.findFirst() for every user; calendar…
 - [ ] accord.stale_page_after_deploy — A cached copy of the home page sent sign-up requests that never reached the server until a hard refresh
 - [ ] accord.terms_pension_claim — CHECK 28 Nov
 - [ ] accord.the_email_failure_says_what_to_fix — The invoice send returned 'Invalid login: 535 Authentication credentials invalid' to the founder, who had no idea what it meant and changed…
