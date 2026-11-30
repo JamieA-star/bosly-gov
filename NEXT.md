@@ -1,6 +1,6 @@
-# NEXT — generated 2026-11-29 from PLAN.md
+# NEXT — generated 2026-11-30 from PLAN.md
 
-**100 active: 9 in progress, 91 not started.**
+**105 active: 9 in progress, 96 not started.**
 
 ## Open items
 
@@ -28,7 +28,6 @@
 - [ ] accord.bak_files_removed — Old .bak copies sit beside live code (components/workspace/FinancePill.tsx.bak-20261112-*)
 - [ ] accord.chat_memory_route_errors — pm2 logs show a repeated stack trace from .next/server/app/api/chat/memory/route.js
 - [ ] accord.chat_says_why_it_failed — When askModel returns ok:false (not_configured, model_failed, accord_required), /api/chat logs nothing and shows the same 'I don't have a…
-- [ ] accord.claims_match_encryption_reality — AI-DATA.md: by default Bosly keeps a locked copy of each user's key (Option 1), and finance amounts, receipts, the Active feed and inbox…
 - [ ] accord.client_side_calendar_join — The four pages a customer can check you against — Privacy, Terms, Safety, Support — must be true line by line, and the first pass through…
 - [ ] accord.client_side_calendar_join — The four pages a customer can check you against — Privacy, Terms, Safety, Support — must be true line by line, and the first pass through…
 - [ ] accord.contacts_sorted — Contacts need sorting (name, recent)
@@ -36,6 +35,7 @@
 - [ ] accord.cross_pill_propagation — Half (b) is done
 - [ ] accord.duress_verified — DuressSettings is shown on the Security tab, but nobody has verified that a duress phrase unlocks a decoy, or what it means for a default…
 - [ ] accord.email_preview_modal_deleted — EmailPreviewModal is used nowhere; delete it in its own commit
+- [ ] accord.encrypt_page_new_key_trap — Any signed-in user can open /settings/encrypt and make a new key; their existing data will not open with it
 - [ ] accord.fewer_doors — Nine sign-in routes: signup, signup-link, signin, login, login-link, passkey, google, facebook, nextauth
 - [ ] accord.finance_amounts_encrypted — DECISION, FINANCE
 - [ ] accord.finance_more_than_one_business — FINANCE A8, size L
@@ -45,18 +45,23 @@
 - [ ] accord.home_screen_app_can_refresh — Saved to the home screen, the app has no way to refresh, so the founder deletes and re-adds it
 - [ ] accord.inbox_delete_checks_owner — md, unverified)
 - [ ] accord.inbox_easy_to_scan — Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'
+- [ ] accord.inbox_encryption_on — Inbox messages are stored as plain text: the encryption code exists but the key-loading part is never switched on
 - [ ] accord.invoice_aggregates_client_appointments — The schema (invoicedAt + invoiceId on CalendarEvent and two composite indexes), a shared nextInvoiceNumber in lib/invoices/numbering.ts,…
+- [ ] accord.invoice_copy_to_sent — sent invoices do not appear in the IONOS Sent folder
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov
+- [ ] accord.invoice_save_renumbers — saving an edited draft gives it a new number
 - [ ] accord.look_parked — From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours
 - [ ] accord.mailbox_signature — FEATURE 28 Nov
 - [ ] accord.mask_names_in_rewrite — The email rewrite sends the decrypted client name and business name to Anthropic
 - [ ] accord.mobile_polish_parked — From ~/audit/MOBILE.md, not done: tap sizes for transaction Edit/Delete, Contacts links, notification buttons, chat Close; tooltips that…
 - [ ] accord.mtd_submission — FINANCE B, size L
+- [ ] accord.no_encrypted_placeholder_elsewhere — check Contacts → Invoice and Calendar → Create invoice never pass the "[encrypted]" placeholder as data
 - [ ] accord.old_tax_bands_removed — lib/finance/tax/tax-bands.ts has its own rates and a wrong estimator, still used by two server routes and the tax-traps code
 - [ ] accord.one_session_reader — lib/auth/session.ts repeats lib/session.ts; only app/api/user uses it
 - [ ] accord.option1_part_b — OPEN 26 Nov
 - [ ] accord.option1_words_everywhere — OPEN 26 Nov
 - [ ] accord.passkey_rebuilt — PARKED 24 Nov
+- [ ] accord.pin_accounts_check — Older accounts keep a key backup locked by a 6-digit PIN; a million PINs can be tried quickly
 - [ ] accord.prisma_has_no_shared_user — lib/prisma.ts setCurrentUserId keeps the user in one module variable shared by every request; its comment claims database RLS
 - [ ] accord.raw_keys_on_the_server — The encrypt page's PIN backup sends the raw AES key (encrypt/page.tsx:357) and key-backup stores it in publicKey (key-backup/route.ts:76)…
 - [ ] accord.reply_says_sent_when_it_failed — md step 9)
