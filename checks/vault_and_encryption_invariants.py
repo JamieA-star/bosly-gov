@@ -18,9 +18,21 @@ happened on 14 November, not from a design that might.
    response. The key-backup 401 was read as "no backup" and offered the
    prompt that would overwrite the key it was meant to restore.
 
-4. gov.accord_encryption_prompt_is_founder_only
-   Every component that names encryption or recovery reads isFounder.
-   The ceremony is the founder's; the product does not prompt for it.
+4. gov.accord_no_setup_prompt_for_an_account_with_a_key
+   Setup makes a NEW key, and a new key cannot open data the old one
+   encrypted (encrypt-trap, 30 Nov). So:
+   a. No component prompts for setup or links to it. (The founder's
+      prompt linked to /signup/keys, a page that does not exist.)
+   b. The only link to /settings/encrypt is the Settings card inside
+      {needsSetup && (...)}.
+   c. needsSetup requires serverKeyState === "none": vault-key said this
+      account has no key anywhere. A failed read is not a "none" (see 3).
+   Replaces gov.accord_encryption_prompt_is_founder_only, which asked
+   only that the file contain the word isFounder. In EncryptionReminder
+   that word gated the setup prompt, never recovery: recovery is for
+   anyone with a backup (PLAN accord.the_password_is_the_gate, 15 Nov),
+   including the non-founder test account, so founder-gating it would
+   lock that account out of its PIN unlock.
 """
 import os
 import re
@@ -72,22 +84,52 @@ for p in COMP.rglob("*.tsx"):
                 f"does not check .ok before deciding"
             )
 
-# 4. components naming encryption/recovery read isFounder
-# Only components that PROMPT about encryption or recovery are in scope.
-# A pill that calls encrypt() on user data is using the vault, not
-# prompting about it, and must not be founder-gated.
-NAMES = re.compile(
-    r"Encryption keys need reloading"
-    r"|Your data isn't encrypted yet"
-    r"|Restore your keys"
+# 4. no setup prompt for an account that has a key
+def code_only(text):
+    """Drop /* */ blocks and whole-line // comments; keep everything else."""
+    text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+    return "\n".join(l for l in text.split("\n") if not l.lstrip().startswith("//"))
+
+SETUP = re.compile(
+    r"Your data isn(?:'|&apos;|&rsquo;)t encrypted yet"
     r"|Complete your encryption"
-    r"|needsRecovery\b"
-    r"|recoverFromBackup\b"
+    r"|['\"`]/signup/keys\b"
+    r"|['\"`]/settings/encrypt\b"
+    r"|\bgenerateKeys\s*\("
 )
+# 4a. components: no setup prompt, link or key-making (VaultProvider makes
+# a key only on a definite "none" and the server refuses otherwise).
 for p in COMP.rglob("*.tsx"):
-    text = p.read_text(encoding="utf-8", errors="ignore")
-    if NAMES.search(text) and "isFounder" not in text and "VaultProvider" not in str(p):
-        failures.append(f"4. {p.relative_to(ACCORD)} names encryption but not isFounder")
+    if p.name == "VaultProvider.tsx":
+        continue
+    m = SETUP.search(code_only(p.read_text(encoding="utf-8", errors="ignore")))
+    if m:
+        failures.append(f"4a. {p.relative_to(ACCORD)} prompts for setup ({m.group(0)})")
+
+# 4b. app/: the only link to the setup page is the needsSetup card.
+APP = ACCORD / "app"
+SETTINGS = APP / "settings" / "page.tsx"
+for p in list(APP.rglob("*.tsx")) + list(APP.rglob("*.ts")):
+    if "_archived" in p.parts or p.parent == APP / "settings" / "encrypt":
+        continue
+    text = code_only(p.read_text(encoding="utf-8", errors="ignore"))
+    for m in re.finditer(r"['\"`](/settings/encrypt|/signup/keys)\b", text):
+        before = text[:m.start()]
+        opened = before.rfind("{needsSetup && (")
+        if p != SETTINGS or m.group(1) != "/settings/encrypt" or opened < 0 or ")}" in before[opened:]:
+            failures.append(f"4b. {p.relative_to(ACCORD)} links to {m.group(1)} outside the needsSetup card")
+if not SETTINGS.exists():
+    failures.append("4b. app/settings/page.tsx missing")
+
+# 4c. needsSetup needs a definite "none" from vault-key.
+if vp.exists():
+    t = vp.read_text(encoding="utf-8", errors="ignore")
+    rules = [l for l in t.split("\n") if re.search(r"\bneedsSetup\s*:", l)
+             and not re.search(r"needsSetup\s*:\s*(boolean|false)\b", l)]
+    if not rules or not all(re.search(r"serverKeyState\s*===\s*[\"']none[\"']", l) for l in rules):
+        failures.append('4c. needsSetup does not require serverKeyState === "none"')
+    if re.search(r"needsSetup\s*:\s*true\b", t):
+        failures.append("4c. a needsSetup: true default prompts setup with nothing known")
 
 if failures:
     print("FAIL gov.accord_vault_and_encryption_invariants")
@@ -99,4 +141,4 @@ print("PASS gov.accord_vault_and_encryption_invariants")
 print("  boot resets per-user state")
 print("  key-backup read is one place")
 print("  no destructive gate from a non-ok response")
-print("  encryption components are founder-gated")
+print("  no setup prompt for an account that has a key")
