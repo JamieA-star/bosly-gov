@@ -1,6 +1,6 @@
 # NEXT — generated 2026-11-30 from PLAN.md
 
-**106 active: 9 in progress, 97 not started.**
+**105 active: 9 in progress, 96 not started.**
 
 ## Open items
 
@@ -64,7 +64,6 @@
 - [ ] accord.prisma_has_no_shared_user — lib/prisma.ts setCurrentUserId keeps the user in one module variable shared by every request; its comment claims database RLS
 - [ ] accord.raw_keys_on_the_server — The encrypt page's PIN backup sends the raw AES key (encrypt/page.tsx:357) and key-backup stores it in publicKey (key-backup/route.ts:76)…
 - [ ] accord.recover_phrase_check — The recover page saves any 24 valid words without checking them against the account, and the checksum is never checked, so one wrong word…
-- [ ] accord.remove_pin_path — No account uses the PIN backup now (0 rows)
 - [ ] accord.reply_says_sent_when_it_failed — md step 9)
 - [ ] accord.send_is_bounded — cron/outbox sent every queued email from noreply@bosly.app; it now sends through sendMail from the user's own connected mailbox, fails…
 - [ ] accord.sessions_expire_on_the_server — md)
