@@ -6,17 +6,19 @@ happened on 14 November, not from a design that might.
 1. gov.accord_vault_state_resets_at_boot
    VaultProvider.boot() clears every per-user field before reading the
    new user's. Without it, backupState "yes" from one account leaked to
-   the next and told a link user their keys needed reloading.
+   the next and told a link user their keys needed reloading. Since
+   remove-pin (30 Nov) the per-user server fact is serverKeyState.
 
-2. gov.accord_key_backup_read_is_one_place
-   The read of /api/auth/key-backup lives in VaultProvider (and the
-   founder-only ceremony page, which writes). A component that fetches
-   the same server fact holds a second copy that outlives the user.
+2. gov.accord_no_pin_backup_path
+   Was gov.accord_key_backup_read_is_one_place. The PIN backup and
+   /api/auth/key-backup were removed on 30 Nov (remove-pin). Nothing may
+   call that route, and the route may not come back.
 
 3. gov.accord_a_failed_check_is_not_a_no
    No gate on a destructive action may be computed from a non-ok
    response. The key-backup 401 was read as "no backup" and offered the
-   prompt that would overwrite the key it was meant to restore.
+   prompt that would overwrite the key it was meant to restore. The same
+   rule now covers /api/auth/vault-key, whose answer gates setup.
 
 4. gov.accord_no_setup_prompt_for_an_account_with_a_key
    Setup makes a NEW key, and a new key cannot open data the old one
@@ -55,7 +57,7 @@ if vp.exists():
         for field, setter in [
             ("aesKey", 'setAesKey(null)'),
             ("hasKeys", 'setHasKeys(false)'),
-            ("backupState", 'setBackupState("unknown")'),
+            ("serverKeyState", 'setServerKeyState("unknown")'),
             ("userId", 'setUserId(null)'),
         ]:
             if setter not in head:
@@ -63,24 +65,29 @@ if vp.exists():
 else:
     failures.append("1. VaultProvider.tsx missing")
 
-# 2. key-backup reads live in VaultProvider only
-ALLOWED = {"components/VaultProvider.tsx"}
-for p in COMP.rglob("*.tsx"):
-    rel = str(p.relative_to(ACCORD))
-    text = p.read_text(encoding="utf-8", errors="ignore")
-    if "/api/auth/key-backup" in text and rel not in ALLOWED:
-        failures.append(f"2. {rel} fetches key-backup outside VaultProvider")
+# 2. no PIN backup path: the route is gone and nothing calls it
+APP_DIR = ACCORD / "app"
+if (APP_DIR / "api" / "auth" / "key-backup").exists():
+    failures.append("2. app/api/auth/key-backup exists again (the PIN backup was removed 30 Nov)")
+for base in (COMP, APP_DIR):
+    for p in list(base.rglob("*.tsx")) + list(base.rglob("*.ts")):
+        if "_archived" in p.parts:
+            continue
+        if "/api/auth/key-backup" in p.read_text(encoding="utf-8", errors="ignore"):
+            failures.append(f"2. {p.relative_to(ACCORD)} calls /api/auth/key-backup")
 
 # 3. no destructive gate set from a non-ok response
-for p in COMP.rglob("*.tsx"):
+for p in list(COMP.rglob("*.tsx")) + list((ACCORD / "app").rglob("*.tsx")):
+    if "_archived" in p.parts:
+        continue
     text = p.read_text(encoding="utf-8", errors="ignore")
     # a fetch whose .ok is not checked, immediately followed by a set*
-    for m in re.finditer(r"const (\w+) = await fetch\((.{0,200}?)key-backup", text, re.S):
+    for m in re.finditer(r"const (\w+) = await fetch\((.{0,200}?)(?:key-backup|vault-key)", text, re.S):
         name = m.group(1)
         window = text[m.start():m.start() + 600]
         if f"{name}.ok" not in window and f"{name}?.ok" not in window:
             failures.append(
-                f"3. {p.relative_to(ACCORD)}: fetch {name} of key-backup "
+                f"3. {p.relative_to(ACCORD)}: fetch {name} of a key route "
                 f"does not check .ok before deciding"
             )
 
@@ -139,6 +146,6 @@ if failures:
 
 print("PASS gov.accord_vault_and_encryption_invariants")
 print("  boot resets per-user state")
-print("  key-backup read is one place")
+print("  no PIN backup path")
 print("  no destructive gate from a non-ok response")
 print("  no setup prompt for an account that has a key")
