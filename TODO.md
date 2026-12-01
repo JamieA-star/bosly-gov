@@ -1,6 +1,6 @@
 # TODO — generated 2026-12-01 from PLAN.md
 
-**108 active: 9 in progress, 99 not started.**
+**111 active: 9 in progress, 102 not started.**
 Parked and done items are not shown.
 
 ## In progress (9)
@@ -15,7 +15,7 @@ Parked and done items are not shown.
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [~] keep.price_cron_missing — Bosly Keep has no heartbeat  [STILL OPEN: nothing calls it — no cron line anywhere.]
 
-## Not started (99)
+## Not started (102)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -30,6 +30,7 @@ Parked and done items are not shown.
 - [ ] gov.plan_has_a_status_view — The founder felt anxiety at "86 open items"
 - [ ] gov.plan_ids_are_unique — accord.client_side_calendar_join appears twice in TODO, both describing the four trust pages
 - [ ] gov.plan_updates_have_no_anchor — append_plan_entry appends to the end of PLAN.md; it cannot attach an update to the item it names
+- [ ] gov.route_integrity_dynamic_gap — Route-integrity test misses a dead call when a dynamic route sits beside it
 - [ ] gov.sonnet_turns_are_decisions — The first build cost £2.98: Haiku 5.5 ran 155 turns for 26p, Sonnet ran 21 turns for 272p — 91% of the bill on 12% of the calls
 - [ ] gov.the_batch_is_a_policy_not_a_flag — The night job sets use_batch=True for every build, so a three-step build batches and the loop's threshold is decoration  check: gov.a_long_build_batches
 - [ ] gov.the_learning_loop — DESIGN FIRST, THEN BUILD
@@ -38,13 +39,14 @@ Parked and done items are not shown.
 - [ ] accord.active_mark_done_invoice_dead — Active 'Mark done and invoice' saves a draft nothing reads
 - [ ] accord.activity_log_keeps_typed_text — logInteraction stores the user's typed message (500 characters) and 200 characters of the reply in activityLog
 - [ ] accord.ai_small_findings — askModel falls back to retired claude-3-5-sonnet-20241022 if CLAUDE_MODEL is unset (it is set in production; make the fallback current or…
+- [ ] accord.apple_contacts_help_text — Help says export CSV from Apple Contacts; Apple exports vCard
 - [ ] accord.bak_files_removed — Old .bak copies sit beside live code (components/workspace/FinancePill.tsx.bak-20261112-*)
 - [ ] accord.chat_memory_route_errors — pm2 logs show a repeated stack trace from .next/server/app/api/chat/memory/route.js
 - [ ] accord.chat_says_why_it_failed — When askModel returns ok:false (not_configured, model_failed, accord_required), /api/chat logs nothing and shows the same 'I don't have a…
 - [ ] accord.client_side_calendar_join — The four pages a customer can check you against — Privacy, Terms, Safety, Support — must be true line by line, and the first pass through…
 - [ ] accord.client_side_calendar_join — The four pages a customer can check you against — Privacy, Terms, Safety, Support — must be true line by line, and the first pass through…
+- [ ] accord.contacts_add_delete_silent_fail — Add contact and Delete show nothing when the server refuses
 - [ ] accord.contacts_sorted — Contacts need sorting (name, recent)
-- [ ] accord.contacts_upload_route_missing — The Contacts page calls /api/contacts/upload, which does not exist
 - [ ] accord.cron_routes_need_a_secret — md, unverified)
 - [ ] accord.duress_verified — DuressSettings is shown on the Security tab, but nobody has verified that a duress phrase unlocks a decoy, or what it means for a default…
 - [ ] accord.email_connect_session_check — /api/email/connect has no session check; only runs if BOSLY_ENABLE_EMAIL_CONNECT=1
@@ -104,6 +106,7 @@ Parked and done items are not shown.
 - [ ] ops.old_transcripts_cleaned — Gov's chat-transcript-*.jsonl files from before 82ace98 may hold customers' decrypted client names and totals, mixed with the founder's
 - [ ] ops.one_butler_capabilities_as_products — THE PRINCIPLE
 - [ ] ops.one_place_says_what_the_product_is — The old product was described in eight files — privacy, safety, terms, the FAQ three times, the layout schema, settings, billing and the…
+- [ ] ops.rate_limit_per_ip_in_memory — 200/min limit is per IP and per process memory; an office shares it
 - [ ] ops.read_the_question_log_weekly — data/llm-questions.jsonl records every shape that reached the model
 - [ ] ops.reboot_brings_bosly_back — REOPENED 27 Nov
 - [ ] ops.revoke_old_oauth_secrets — Old Google, Microsoft and Facebook OAuth client secrets were in the .data history (not the current ones)

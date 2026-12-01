@@ -4555,8 +4555,12 @@ of these closes one instance.
 [ ] accord.executive_route_allowlist — FOUND 1 Dec (delete-token). Every route accepts the founder service token. Make the Executive use an allow-list of routes; item deletes (inbox, calendar, invoice, contact, card), grant-managed and reinvite-managed still accept it.
 [ ] accord.email_connect_session_check — FOUND 1 Dec. /api/email/connect has no session check; only runs if BOSLY_ENABLE_EMAIL_CONNECT=1. Add the check or delete the route.
 [x] accord.invoice_email_escape_name — FOUND 1 Dec. The invoice email puts the client name into HTML unescaped. Escape it. DONE 1 Dec (email-escape): shared escapeHtml/textToHtml/safeUrl; every outgoing template escapes user values; javascript: logo bug closed; test emails-escape-user-text.
-[ ] accord.contacts_upload_route_missing — FOUND 1 Dec. The Contacts page calls /api/contacts/upload, which does not exist. Import is broken for new customers.
+[x] accord.contacts_upload_route_missing — FOUND 1 Dec. The Contacts page calls /api/contacts/upload, which does not exist. Import is broken for new customers. DONE 1 Dec (contacts-import): CSV parsed and encrypted in the browser, saved via the existing create route; Google/Outlook columns; 1 MB / 500 rows; bad rows and duplicate emails reported; test contacts-import-client-side.
 [ ] accord.active_mark_done_invoice_dead — FOUND 1 Dec. Active 'Mark done and invoice' saves a draft nothing reads.
 [ ] accord.active_event_edit_400 — FOUND 1 Dec. Active event edit always fails with 400 and the page ignores the error.
 [x] accord.chat_rewrite_updates_html — FOUND 1 Dec (email-escape). When the chat rewrites a draft email, only the plain text changes; the HTML (what most clients show) keeps the old wording. Rebuild the HTML from the rewritten text. DONE 1 Dec (rewrite-html): rewritten drafts rebuild HTML from the new text; test email-html-matches-text. Live check needs a customer account (founder gets FounderChat): do it in the stranger run.
 [ ] accord.sent_copy_headers — FOUND 1 Dec. The copy filed in the user's Sent folder has raw From, To and Subject headers. Sanitise them (no line breaks).
+[ ] accord.apple_contacts_help_text — FOUND 1 Dec. Help says export CSV from Apple Contacts; Apple exports vCard. Fix wording (or add vCard import later).
+[ ] accord.contacts_add_delete_silent_fail — FOUND 1 Dec. Add contact and Delete show nothing when the server refuses.
+[ ] ops.rate_limit_per_ip_in_memory — FOUND 1 Dec. 200/min limit is per IP and per process memory; an office shares it.
+[ ] gov.route_integrity_dynamic_gap — FOUND 1 Dec. Route-integrity test misses a dead call when a dynamic route sits beside it.
