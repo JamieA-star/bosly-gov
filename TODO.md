@@ -1,6 +1,6 @@
-# TODO — generated 2026-11-30 from PLAN.md
+# TODO — generated 2026-12-01 from PLAN.md
 
-**105 active: 9 in progress, 96 not started.**
+**106 active: 9 in progress, 97 not started.**
 Parked and done items are not shown.
 
 ## In progress (9)
@@ -15,7 +15,7 @@ Parked and done items are not shown.
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [~] keep.price_cron_missing — Bosly Keep has no heartbeat  [STILL OPEN: nothing calls it — no cron line anywhere.]
 
-## Not started (96)
+## Not started (97)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -43,9 +43,10 @@ Parked and done items are not shown.
 - [ ] accord.client_side_calendar_join — The four pages a customer can check you against — Privacy, Terms, Safety, Support — must be true line by line, and the first pass through…
 - [ ] accord.contacts_sorted — Contacts need sorting (name, recent)
 - [ ] accord.cron_routes_need_a_secret — md, unverified)
-- [ ] accord.delete_route_refuses_token — /api/user/delete accepts the founder service token, so that token can delete the founder account
 - [ ] accord.duress_verified — DuressSettings is shown on the Security tab, but nobody has verified that a duress phrase unlocks a decoy, or what it means for a default…
+- [ ] accord.email_connect_session_check — /api/email/connect has no session check; only runs if BOSLY_ENABLE_EMAIL_CONNECT=1
 - [ ] accord.email_preview_modal_deleted — EmailPreviewModal is used nowhere; delete it in its own commit
+- [ ] accord.executive_route_allowlist — Every route accepts the founder service token
 - [ ] accord.fewer_doors — Nine sign-in routes: signup, signup-link, signin, login, login-link, passkey, google, facebook, nextauth
 - [ ] accord.finance_amounts_encrypted — DECISION, FINANCE
 - [ ] accord.finance_more_than_one_business — FINANCE A8, size L

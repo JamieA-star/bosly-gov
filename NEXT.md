@@ -1,6 +1,6 @@
-# NEXT — generated 2026-11-30 from PLAN.md
+# NEXT — generated 2026-12-01 from PLAN.md
 
-**105 active: 9 in progress, 96 not started.**
+**106 active: 9 in progress, 97 not started.**
 
 ## Open items
 
@@ -33,9 +33,10 @@
 - [ ] accord.contacts_sorted — Contacts need sorting (name, recent)
 - [ ] accord.cron_routes_need_a_secret — md, unverified)
 - [ ] accord.cross_pill_propagation — Half (b) is done
-- [ ] accord.delete_route_refuses_token — /api/user/delete accepts the founder service token, so that token can delete the founder account
 - [ ] accord.duress_verified — DuressSettings is shown on the Security tab, but nobody has verified that a duress phrase unlocks a decoy, or what it means for a default…
+- [ ] accord.email_connect_session_check — /api/email/connect has no session check; only runs if BOSLY_ENABLE_EMAIL_CONNECT=1
 - [ ] accord.email_preview_modal_deleted — EmailPreviewModal is used nowhere; delete it in its own commit
+- [ ] accord.executive_route_allowlist — Every route accepts the founder service token
 - [ ] accord.fewer_doors — Nine sign-in routes: signup, signup-link, signin, login, login-link, passkey, google, facebook, nextauth
 - [ ] accord.finance_amounts_encrypted — DECISION, FINANCE
 - [ ] accord.finance_more_than_one_business — FINANCE A8, size L
