@@ -4558,5 +4558,5 @@ of these closes one instance.
 [ ] accord.contacts_upload_route_missing — FOUND 1 Dec. The Contacts page calls /api/contacts/upload, which does not exist. Import is broken for new customers.
 [ ] accord.active_mark_done_invoice_dead — FOUND 1 Dec. Active 'Mark done and invoice' saves a draft nothing reads.
 [ ] accord.active_event_edit_400 — FOUND 1 Dec. Active event edit always fails with 400 and the page ignores the error.
-[ ] accord.chat_rewrite_updates_html — FOUND 1 Dec (email-escape). When the chat rewrites a draft email, only the plain text changes; the HTML (what most clients show) keeps the old wording. Rebuild the HTML from the rewritten text.
+[x] accord.chat_rewrite_updates_html — FOUND 1 Dec (email-escape). When the chat rewrites a draft email, only the plain text changes; the HTML (what most clients show) keeps the old wording. Rebuild the HTML from the rewritten text. DONE 1 Dec (rewrite-html): rewritten drafts rebuild HTML from the new text; test email-html-matches-text. Live check needs a customer account (founder gets FounderChat): do it in the stranger run.
 [ ] accord.sent_copy_headers — FOUND 1 Dec. The copy filed in the user's Sent folder has raw From, To and Subject headers. Sanitise them (no line breaks).
