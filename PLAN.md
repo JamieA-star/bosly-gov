@@ -4564,3 +4564,5 @@ of these closes one instance.
 [x] accord.contacts_add_delete_silent_fail — FOUND 1 Dec. Add contact and Delete show nothing when the server refuses. DONE 1 Dec (efdb17b contacts: add and delete show plain errors; import help text is accurate): plain errors on refusal, nothing changes unless the save worked; test contacts-errors-shown.
 [ ] ops.rate_limit_per_ip_in_memory — FOUND 1 Dec. 200/min limit is per IP and per process memory; an office shares it.
 [ ] gov.route_integrity_dynamic_gap — FOUND 1 Dec. Route-integrity test misses a dead call when a dynamic route sits beside it.
+[ ] accord.stranger_run — before 27 Dec, once fixes settle: fresh customer account in a private window; sign up, add contact + invoice, sign in on phone; Forgot password (0d84020, not yet live-tested); chat rewrite of an invoice email sent to self (rewrite-html, needs a customer account); then the real £25 Stripe run and refund.
+[ ] accord.invoice_number_unique_errors — FOUND 1 Dec in pm2 log: 3x Unique constraint failed on (userId, invoiceNumber). Find when they happened (before or after the 1 Dec number fixes) and whether any invoice save failed for a user.
