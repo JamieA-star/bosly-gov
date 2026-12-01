@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-01 from PLAN.md
 
-**106 active: 9 in progress, 97 not started.**
+**105 active: 9 in progress, 96 not started.**
 
 ## Open items
 
@@ -50,7 +50,6 @@
 - [ ] accord.invoice_aggregates_client_appointments — The schema (invoicedAt + invoiceId on CalendarEvent and two composite indexes), a shared nextInvoiceNumber in lib/invoices/numbering.ts,…
 - [ ] accord.invoice_copy_to_sent — sent invoices do not appear in the IONOS Sent folder
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov
-- [ ] accord.invoice_save_renumbers — saving an edited draft gives it a new number
 - [ ] accord.look_parked — From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours
 - [ ] accord.mailbox_signature — FEATURE 28 Nov
 - [ ] accord.mask_names_in_rewrite — The email rewrite sends the decrypted client name and business name to Anthropic
