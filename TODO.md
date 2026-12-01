@@ -1,6 +1,6 @@
 # TODO — generated 2026-12-01 from PLAN.md
 
-**111 active: 9 in progress, 102 not started.**
+**109 active: 9 in progress, 100 not started.**
 Parked and done items are not shown.
 
 ## In progress (9)
@@ -15,7 +15,7 @@ Parked and done items are not shown.
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [~] keep.price_cron_missing — Bosly Keep has no heartbeat  [STILL OPEN: nothing calls it — no cron line anywhere.]
 
-## Not started (102)
+## Not started (100)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -35,8 +35,6 @@ Parked and done items are not shown.
 - [ ] gov.the_batch_is_a_policy_not_a_flag — The night job sets use_batch=True for every build, so a three-step build batches and the loop's threshold is decoration  check: gov.a_long_build_batches
 - [ ] gov.the_learning_loop — DESIGN FIRST, THEN BUILD
 - [ ] gov.waiting_well_cron_runs — waiting_well has not run since 4 Nov; 3 claims stale
-- [ ] accord.active_event_edit_400 — Active event edit always fails with 400 and the page ignores the error
-- [ ] accord.active_mark_done_invoice_dead — Active 'Mark done and invoice' saves a draft nothing reads
 - [ ] accord.activity_log_keeps_typed_text — logInteraction stores the user's typed message (500 characters) and 200 characters of the reply in activityLog
 - [ ] accord.ai_small_findings — askModel falls back to retired claude-3-5-sonnet-20241022 if CLAUDE_MODEL is unset (it is set in production; make the fallback current or…
 - [ ] accord.apple_contacts_help_text — Help says export CSV from Apple Contacts; Apple exports vCard

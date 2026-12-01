@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-01 from PLAN.md
 
-**111 active: 9 in progress, 102 not started.**
+**109 active: 9 in progress, 100 not started.**
 
 ## Open items
 
@@ -24,8 +24,6 @@
 - [ ] gov.the_corpus_is_outside_git — PART DONE 7 Nov: the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245…
 - [ ] gov.the_learning_loop — DESIGN FIRST, THEN BUILD
 - [ ] gov.waiting_well_cron_runs — waiting_well has not run since 4 Nov; 3 claims stale
-- [ ] accord.active_event_edit_400 — Active event edit always fails with 400 and the page ignores the error
-- [ ] accord.active_mark_done_invoice_dead — Active 'Mark done and invoice' saves a draft nothing reads
 - [ ] accord.activity_log_keeps_typed_text — logInteraction stores the user's typed message (500 characters) and 200 characters of the reply in activityLog
 - [ ] accord.ai_small_findings — askModel falls back to retired claude-3-5-sonnet-20241022 if CLAUDE_MODEL is unset (it is set in production; make the fallback current or…
 - [ ] accord.apple_contacts_help_text — Help says export CSV from Apple Contacts; Apple exports vCard
