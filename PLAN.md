@@ -4554,7 +4554,9 @@ of these closes one instance.
 [x] accord.remove_pin_path — FOUND 30 Nov. No account uses the PIN backup now (0 rows). Remove the PIN unlock and PIN-backup code so no account can depend on it again. Test: no route or page offers a PIN. DONE 30 Nov (1b13085, gov vault rules updated): PIN unlock, PIN backup and key-backup route removed; test no-pin-path; live sign-in checked.
 [ ] accord.executive_route_allowlist — FOUND 1 Dec (delete-token). Every route accepts the founder service token. Make the Executive use an allow-list of routes; item deletes (inbox, calendar, invoice, contact, card), grant-managed and reinvite-managed still accept it.
 [ ] accord.email_connect_session_check — FOUND 1 Dec. /api/email/connect has no session check; only runs if BOSLY_ENABLE_EMAIL_CONNECT=1. Add the check or delete the route.
-[ ] accord.invoice_email_escape_name — FOUND 1 Dec. The invoice email puts the client name into HTML unescaped. Escape it.
+[x] accord.invoice_email_escape_name — FOUND 1 Dec. The invoice email puts the client name into HTML unescaped. Escape it. DONE 1 Dec (email-escape): shared escapeHtml/textToHtml/safeUrl; every outgoing template escapes user values; javascript: logo bug closed; test emails-escape-user-text.
 [ ] accord.contacts_upload_route_missing — FOUND 1 Dec. The Contacts page calls /api/contacts/upload, which does not exist. Import is broken for new customers.
 [ ] accord.active_mark_done_invoice_dead — FOUND 1 Dec. Active 'Mark done and invoice' saves a draft nothing reads.
 [ ] accord.active_event_edit_400 — FOUND 1 Dec. Active event edit always fails with 400 and the page ignores the error.
+[ ] accord.chat_rewrite_updates_html — FOUND 1 Dec (email-escape). When the chat rewrites a draft email, only the plain text changes; the HTML (what most clients show) keeps the old wording. Rebuild the HTML from the rewritten text.
+[ ] accord.sent_copy_headers — FOUND 1 Dec. The copy filed in the user's Sent folder has raw From, To and Subject headers. Sanitise them (no line breaks).
