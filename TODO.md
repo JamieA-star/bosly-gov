@@ -1,6 +1,6 @@
 # TODO — generated 2026-12-02 from PLAN.md
 
-**108 active: 9 in progress, 99 not started.**
+**107 active: 9 in progress, 98 not started.**
 Parked and done items are not shown.
 
 ## In progress (9)
@@ -15,7 +15,7 @@ Parked and done items are not shown.
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [~] keep.price_cron_missing — Bosly Keep has no heartbeat  [STILL OPEN: nothing calls it — no cron line anywhere.]
 
-## Not started (99)
+## Not started (98)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -95,7 +95,6 @@ Parked and done items are not shown.
 - [ ] ops.feature_usage_is_anonymous — THE TABLE WAS ALREADY THERE
 - [ ] ops.github_cached_refs — LOW
 - [ ] ops.ico_fee — A UK controller must pay the ICO data protection fee unless exempt: tier 1 is £52 (£47 by direct debit), and the fixed penalty for not…
-- [ ] ops.imap_worker_logs_addresses — imap-worker.ts logs mailbox addresses on every sync ('Processing account:')
 - [ ] ops.inbox_encryption_migration — PARKED 12 Nov
 - [ ] ops.night_build_and_leads_scheduled — DECISION 28 Nov
 - [ ] ops.no_stale_patchers — The agreement says a patcher is committed, run, verified, then deleted

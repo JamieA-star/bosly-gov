@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-02 from PLAN.md
 
-**108 active: 9 in progress, 99 not started.**
+**107 active: 9 in progress, 98 not started.**
 
 ## Open items
 
@@ -90,7 +90,6 @@
 - [ ] ops.feature_usage_is_anonymous — THE TABLE WAS ALREADY THERE
 - [ ] ops.github_cached_refs — LOW
 - [ ] ops.ico_fee — A UK controller must pay the ICO data protection fee unless exempt: tier 1 is £52 (£47 by direct debit), and the fixed penalty for not…
-- [ ] ops.imap_worker_logs_addresses — imap-worker.ts logs mailbox addresses on every sync ('Processing account:')
 - [ ] ops.inbox_encryption_migration — PARKED 12 Nov
 - [ ] ops.night_build_and_leads_scheduled — DECISION 28 Nov
 - [ ] ops.no_stale_patchers — The agreement says a patcher is committed, run, verified, then deleted
