@@ -40,7 +40,25 @@ accessFrom(me), the same rule. Now, stricter:
      "accord").
   4. Self-check: the rules above refuse known bad shapes.
 
-Exit 0 if every listed route is gated, 1 otherwise.
+billing-2 (2 Dec 2026). Jamie decided: after the trial, without
+payment, the whole workspace is locked except Pay, Export, Settings,
+Delete account and sign-in. So, stricter again:
+
+  5. Not only the 8 routes below: EVERY route under app/api that reads a
+     signed-in user (getSession, getUserIdFromCookies,
+     requireUserIdFromCookies, requireAccord, requireFounder) must pass
+     rule 2 for every handler, unless it is on EXEMPT. EXEMPT is fixed
+     here and holds only sign-in (auth/), Pay (billing/), Export
+     (settings/export GET), Delete account (user/delete DELETE),
+     Settings (user, user/settings, user/password, settings/branding/
+     upload, account/, push/subscribe, email-connection GET and DELETE)
+     and the cron jobs (cron/, CRON_SECRET), and its own self-check
+     refuses anything else.
+  6. The background jobs skip an account without access: the outbox
+     cron, the IMAP sync and the reminders cron read the user with
+     BILLING_SELECT and ask accessFrom before they do any work for it.
+
+Exit 0 if every signed-in route is gated, 1 otherwise.
 
 Run:
     python3 checks/paid_routes_gated.py
@@ -70,6 +88,81 @@ PAID_ROUTES = [
 ]
 
 VERBS = ["GET", "POST", "PUT", "PATCH", "DELETE"]
+
+# billing-2: what a locked account may still reach. Nothing else.
+EXEMPT_PREFIXES = {
+    "auth/": "sign-in and sign-out",
+    "billing/": "Pay",
+    "account/": "Settings: managed mode, revoke access",
+    "cron/": "CRON_SECRET jobs (rule 6)",
+}
+EXEMPT = {
+    "settings/export": (["GET"], "Export"),
+    "user/delete": (["DELETE"], "Delete account"),
+    "user": ("*", "Settings"),
+    "user/settings": ("*", "Settings"),
+    "user/password": ("*", "Settings"),
+    "settings/branding/upload": ("*", "Settings"),
+    "push/subscribe": ("*", "Settings"),
+    "email-connection": (["GET", "DELETE"], "Settings"),
+}
+ALLOWED_WHY = {"Export", "Delete account", "Settings"}
+SIGNED_IN = re.compile(r"\b(?:getSession|getUserIdFromCookies|requireUserIdFromCookies|requireAccord|requireFounder)\s*\(")
+
+
+def exempt(rel: str, verb: str):
+    for p, why in EXEMPT_PREFIXES.items():
+        if rel.startswith(p):
+            return why
+    e = EXEMPT.get(rel)
+    if not e:
+        return None
+    verbs, why = e
+    return why if verbs == "*" or verb in verbs else None
+
+
+def exempt_list_problems() -> list:
+    problems = []
+    if sorted(EXEMPT_PREFIXES) != ["account/", "auth/", "billing/", "cron/"]:
+        problems.append("exempt prefixes are not exactly auth/, billing/, account/, cron/")
+    for rel, (verbs, why) in EXEMPT.items():
+        if why not in ALLOWED_WHY:
+            problems.append(f"exempt {rel}: '{why}' is not Pay, Export, Settings or Delete account")
+    if EXEMPT["settings/export"][0] != ["GET"] or EXEMPT["user/delete"][0] != ["DELETE"]:
+        problems.append("Export must be GET only and Delete account DELETE only")
+    return problems
+
+
+def signed_in_routes() -> list:
+    out = []
+    for route in sorted(APP.rglob("route.ts")):
+        rel = route.parent.relative_to(APP).as_posix()
+        if SIGNED_IN.search(strip_comments(route.read_text(encoding="utf-8"))):
+            out.append(rel)
+    return out
+
+
+def jobs_skip_locked() -> list:
+    problems = []
+    jobs = {
+        "app/api/cron/outbox/route.ts": r"if\s*\(\s*e\.userId\s*&&\s*!\s*\(\s*await\s+ownerHasAccess\(\s*e\.userId\s*\)\s*\)\s*\)",
+        "app/api/cron/reminders/route.ts": r"if\s*\(\s*!\s*\(\s*await\s+ownerHasAccess\(\s*owner\s*\)\s*\)\s*\)\s*continue\s*;",
+        "lib/email/imap-worker.ts": r"for\s*\(\s*const\s+account\s+of\s+accounts\s*\)\s*\{\s*if\s*\(\s*!\s*accessFrom\(\s*account\.user\s*\)\.ok\s*\)\s*continue\s*;",
+    }
+    for rel, skip in jobs.items():
+        f = ACCORD / rel
+        src = strip_comments(f.read_text(encoding="utf-8")) if f.exists() else ""
+        m = re.search(skip, src)
+        if not src or not m:
+            problems.append(f"{rel} does not skip an account without access")
+            continue
+        if not re.search(r"select:\s*BILLING_SELECT\b", src) or "accessFrom(" not in src:
+            problems.append(f"{rel} does not read the user with BILLING_SELECT and ask accessFrom")
+        # Nothing is sent before the skip.
+        send = re.search(r"await\s+sendMail\(|imap\.connect\(|sendReminder\(", src)
+        if rel != "lib/email/imap-worker.ts" and send and send.start() < m.start():
+            problems.append(f"{rel} sends before it asks the access rule")
+    return problems
 
 
 def strip_comments(src: str) -> str:
@@ -260,11 +353,17 @@ def main() -> int:
     print("-----------------------------------------------------------------")
 
     failures = []
-    for p in self_check() + rule_is_one_place():
+    for p in self_check() + rule_is_one_place() + exempt_list_problems() + jobs_skip_locked():
         print(f"  FAIL  {p}")
         failures.append(p)
 
-    for rel in PAID_ROUTES:
+    discovered = signed_in_routes()
+    if len(discovered) < 60:
+        print(f"  FAIL  only {len(discovered)} signed-in routes found under {APP}")
+        failures.append("too few routes found")
+    # The 8 named paid routes, then every other signed-in route.
+    to_check = list(PAID_ROUTES) + [r for r in discovered if r not in PAID_ROUTES]
+    for rel in to_check:
         route = APP / rel / "route.ts"
         if not route.exists():
             print(f"  MISSING  {rel}/route.ts")
@@ -281,6 +380,9 @@ def main() -> int:
             failures.append(rel + " (tier)")
         helpers = access_helpers(src)
         for verb, body in hs.items():
+            if rel not in PAID_ROUTES and exempt(rel, verb):
+                print(f"  OPEN  {rel} {verb}: {exempt(rel, verb)}")
+                continue
             ok, why = handler_ok(body, helpers)
             print(f"  {'OK' if ok else 'UNGATED'}  {rel} {verb}: {why}")
             if not ok:
@@ -294,7 +396,7 @@ def main() -> int:
         print("")
     print(
         f"SUMMARY: {'PASS' if not failures else 'FAIL'} "
-        f"({len(PAID_ROUTES)} routes, {len(failures)} problems)"
+        f"({len(to_check)} routes, {len(failures)} problems)"
     )
     print("")
     return 0 if not failures else 1
