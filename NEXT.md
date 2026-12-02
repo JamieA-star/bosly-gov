@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-02 from PLAN.md
 
-**107 active: 9 in progress, 98 not started.**
+**108 active: 9 in progress, 99 not started.**
 
 ## Open items
 
@@ -27,6 +27,7 @@
 - [ ] accord.activity_log_keeps_typed_text — logInteraction stores the user's typed message (500 characters) and 200 characters of the reply in activityLog
 - [ ] accord.ai_small_findings — askModel falls back to retired claude-3-5-sonnet-20241022 if CLAUDE_MODEL is unset (it is set in production; make the fallback current or…
 - [ ] accord.bak_files_removed — Old .bak copies sit beside live code (components/workspace/FinancePill.tsx.bak-20261112-*)
+- [ ] accord.billing_gate_routes — billing-2: paid check on every ungated route and the mail sync; lock screen (Pay, Export, Settings, Delete only); terms and FAQ match
 - [ ] accord.chat_memory_route_errors — pm2 logs show a repeated stack trace from .next/server/app/api/chat/memory/route.js
 - [ ] accord.chat_says_why_it_failed — When askModel returns ok:false (not_configured, model_failed, accord_required), /api/chat logs nothing and shows the same 'I don't have a…
 - [ ] accord.client_side_calendar_join — The four pages a customer can check you against — Privacy, Terms, Safety, Support — must be true line by line, and the first pass through…
