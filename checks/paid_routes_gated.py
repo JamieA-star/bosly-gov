@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Check: every paid (Accord) route enforces the tier.
+Check: every paid (Accord) route refuses a user without access, first,
+using the one access rule.
 
 The free/paid boundary is drawn around features, not pills, and it
 cuts across prefixes. Finance is the clear case: manual invoicing
@@ -12,23 +13,51 @@ The inbox is NOT here. It is count-gated, not feature-gated: free
 for one connected account, up to five on Accord, enforced in
 /api/email-connection. See accord.free_paid_boundary in PLAN.md.
 
-A route is gated if it calls requireAccord (or the older
-hasAccord / hasAccordAccess / subscriptionTier read).
+billing-1 (2 Dec 2026). Access is no longer the tier. It is one rule,
+lib/billing/access.ts (accessFrom): subscription status, the 7-day
+grace after a failed payment, the refund/chargeback lock, the trial.
+The old check passed a route if the file merely contained one of
+"requireAccord", "hasAccord", "hasAccordAccess" or "subscriptionTier"
+anywhere, comments included: a tier read or a comment counted as a
+gate. It failed chat when chat moved from hasAccord(tier) to
+accessFrom(me), the same rule. Now, stricter:
+
+  1. The rule is one place: lib/billing/access.ts exports accessFrom
+     and reads no tier; requireAccord calls accessFrom on a row read
+     with BILLING_SELECT; hasAccord returns accessFrom(facts).ok.
+  2. Every exported handler (GET, POST, PUT, PATCH, DELETE) of a paid
+     route, comments removed, is gated BEFORE it reads the body or
+     touches any other data, in one of these forms:
+       a. const gate = await requireAccord(req); if (!gate.ok) ... return
+       b. the user read with BILLING_SELECT, then
+          const x = accessFrom(user); if (!x.ok) ... return
+          or if (!hasAccord(user)) / if (!<helper>(user)) ... return,
+          where <helper> in the same file returns hasAccord(...) or
+          accessFrom(...).ok.
+     The only exception is a handler that touches nothing: its whole
+     body is `return NextResponse.json({ ok: true });`.
+  3. No paid route decides on the tier (subscriptionTier compared to
+     "accord").
+  4. Self-check: the rules above refuse known bad shapes.
 
 Exit 0 if every listed route is gated, 1 otherwise.
 
 Run:
     python3 checks/paid_routes_gated.py
+    ACCORD_ROOT=/path/to/bosly-1.0 python3 checks/paid_routes_gated.py
 """
 
+import os
+import re
 import sys
 from pathlib import Path
 
-APP = Path("/home/bosly_accord/bosly-1.0/app/api")
+ACCORD = Path(os.environ.get("ACCORD_ROOT", "/home/bosly_accord/bosly-1.0"))
+APP = ACCORD / "app" / "api"
 
-# Routes that must enforce the Accord tier. Explicit, because the
-# boundary cuts across prefixes. Add a route here when it becomes
-# paid; remove it when it stops being paid.
+# Routes that must enforce Accord. Explicit, because the boundary cuts
+# across prefixes. Add a route here when it becomes paid; remove it when
+# it stops being paid.
 PAID_ROUTES = [
     "finance/categories",
     "finance/ftx",
@@ -40,40 +69,235 @@ PAID_ROUTES = [
     "chat",
 ]
 
-# A route is gated if it mentions any of these.
-GATE_MARKERS = ["requireAccord", "hasAccord", "hasAccordAccess", "subscriptionTier"]
+VERBS = ["GET", "POST", "PUT", "PATCH", "DELETE"]
+
+
+def strip_comments(src: str) -> str:
+    """Remove // and /* */ comments, keeping strings (and their slashes)."""
+    out = []
+    i, n, quote = 0, len(src), None
+    while i < n:
+        c = src[i]
+        d = src[i + 1] if i + 1 < n else ""
+        if quote:
+            out.append(c)
+            if c == "\\":
+                out.append(d)
+                i += 2
+                continue
+            if c == quote:
+                quote = None
+            i += 1
+            continue
+        if c in "\"'`":
+            quote = c
+            out.append(c)
+            i += 1
+            continue
+        if c == "/" and d == "/":
+            while i < n and src[i] != "\n":
+                i += 1
+            continue
+        if c == "/" and d == "*":
+            i += 2
+            while i < n and not (src[i] == "*" and i + 1 < n and src[i + 1] == "/"):
+                if src[i] == "\n":
+                    out.append("\n")
+                i += 1
+            i += 2
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def balanced(src: str, start: int) -> str:
+    pairs = {"(": ")", "{": "}"}
+    first = src[start] if start < len(src) else ""
+    close = pairs.get(first)
+    if not close:
+        return ""
+    depth = 0
+    for i in range(start, len(src)):
+        if src[i] == first:
+            depth += 1
+        elif src[i] == close:
+            depth -= 1
+            if depth == 0:
+                return src[start:i + 1]
+    return ""
+
+
+def handlers(src: str) -> dict:
+    """Exported route handlers: verb -> body text."""
+    out = {}
+    for verb in VERBS:
+        m = re.search(r"export\s+async\s+function\s+" + verb + r"\s*\(", src)
+        if not m:
+            if re.search(r"export\s+(?:const|let|var)\s+" + verb + r"\b", src):
+                out[verb] = None  # a form this check cannot read: fail it
+            continue
+        params = balanced(src, m.end() - 1)
+        brace = src.find("{", m.end() - 1 + len(params))
+        out[verb] = balanced(src, brace) if brace >= 0 else ""
+    return out
+
+
+TRIVIAL = re.compile(r"^\{\s*return\s+NextResponse\.json\(\s*\{\s*ok:\s*true\s*\}\s*\)\s*;?\s*\}$")
+# Anything that reads the request or touches data.
+WORK = re.compile(r"\breq\.(?:json|formData|text|arrayBuffer)\s*\(|\bprisma\.|\bfetch\s*\(|\bfs\.|\brun[A-Z]\w*\s*\(")
+BILLING_READ = re.compile(r"prisma\.user\.findUnique\(\s*\{[^;]*?select:\s*(?:BILLING_SELECT\b|\{[^}]*\.\.\.BILLING_SELECT\b)", re.S)
+
+
+def access_helpers(src: str) -> set:
+    """Local functions that return the one rule: hasAccord(...) or accessFrom(...).ok."""
+    names = set()
+    for m in re.finditer(r"function\s+(\w+)\s*\(", src):
+        params = balanced(src, m.end() - 1)
+        brace = src.find("{", m.end() - 1 + len(params))
+        body = balanced(src, brace) if brace >= 0 else ""
+        if re.fullmatch(r"\{\s*return\s+(?:hasAccord\(\s*\w+\s*\)|accessFrom\(\s*\w+\s*\)\.ok)\s*;?\s*\}", body):
+            names.add(m.group(1))
+    return names
+
+
+def gate_position(body: str, helpers: set):
+    """Index where the handler refuses a user without access, or None."""
+    m = re.search(r"const\s+(\w+)\s*=\s*await\s+requireAccord\(\s*req\s*\)\s*;\s*if\s*\(\s*!\s*\1\.ok\s*\)\s*\{?[^}]*?\breturn\b", body)
+    if m:
+        return m.start()
+    read = BILLING_READ.search(body)
+    if not read:
+        return None
+    after = body[read.end():]
+    forms = [
+        r"const\s+(\w+)\s*=\s*accessFrom\(\s*\w+\s*\)\s*;\s*if\s*\(\s*!\s*\1\.ok\s*\)\s*\{?[^}]*?\breturn\b",
+        r"if\s*\(\s*!\s*hasAccord\(\s*\w+\s*\)\s*\)\s*\{?[^}]*?\breturn\b",
+    ]
+    if helpers:
+        forms.append(r"if\s*\(\s*!\s*(?:" + "|".join(map(re.escape, helpers)) + r")\(\s*\w+\s*\)\s*\)\s*\{?[^}]*?\breturn\b")
+    for f in forms:
+        g = re.search(f, after, re.S)
+        if g:
+            return read.end() + g.start()
+    return None
+
+
+def handler_ok(body, helpers: set) -> tuple:
+    if body is None:
+        return False, "handler form not readable"
+    if TRIVIAL.match(body.strip()):
+        return True, "touches nothing"
+    at = gate_position(body, helpers)
+    if at is None:
+        return False, "no gate from the access rule"
+    # Nothing before the gate may read the request or touch data, except
+    # the one user read the rule needs.
+    before = body[:at]
+    before = BILLING_READ.sub("", before)
+    w = WORK.search(before)
+    if w:
+        return False, f"works before the gate: {w.group(0)}"
+    return True, "gated"
+
+
+def rule_is_one_place() -> list:
+    problems = []
+    access = ACCORD / "lib" / "billing" / "access.ts"
+    gate = ACCORD / "lib" / "requireAccord.ts"
+    usage = ACCORD / "lib" / "usage-tracking.ts"
+    if not access.exists():
+        return ["lib/billing/access.ts is missing"]
+    a = strip_comments(access.read_text(encoding="utf-8"))
+    if not re.search(r"export\s+function\s+accessFrom\s*\(", a):
+        problems.append("lib/billing/access.ts does not export accessFrom")
+    if "subscriptionTier" in a:
+        problems.append("lib/billing/access.ts reads subscriptionTier")
+    g = strip_comments(gate.read_text(encoding="utf-8")) if gate.exists() else ""
+    if not (re.search(r"select:\s*BILLING_SELECT\b", g) and re.search(r"accessFrom\(\s*user\s*\)\.ok", g)) or "subscriptionTier" in g:
+        problems.append("lib/requireAccord.ts does not decide by accessFrom on a BILLING_SELECT row")
+    u = strip_comments(usage.read_text(encoding="utf-8")) if usage.exists() else ""
+    if not re.search(r"export\s+function\s+hasAccord\s*\([^)]*\)[^{]*\{\s*return\s+accessFrom\(\s*\w+\s*\)\.ok\s*;?\s*\}", u):
+        problems.append("lib/usage-tracking.ts hasAccord does not return accessFrom(...).ok")
+    return problems
+
+
+def self_check() -> list:
+    """The rules must refuse known bad shapes and pass known good ones."""
+    good_require = "{ const gate = await requireAccord(req); if (!gate.ok) { return NextResponse.json({}, { status: 403 }); } const b = await req.json(); }"
+    good_access = "{ const me = await prisma.user.findUnique({ where: { id }, select: BILLING_SELECT }); const access = accessFrom(me); if (!access.ok) { return x; } const body = await req.json(); }"
+    good_helper = "{ const user = await prisma.user.findUnique({ where: { id }, select: { id: true, ...BILLING_SELECT } }); if (!check(user)) { return x; } await runFullScan(); }"
+    bad_tier = "{ const u = await prisma.user.findUnique({ where: { id }, select: { subscriptionTier: true } }); if (u.subscriptionTier !== 'accord') { return x; } }"
+    bad_late = "{ const body = await req.json(); const gate = await requireAccord(req); if (!gate.ok) { return x; } }"
+    bad_unchecked = "{ const gate = await requireAccord(req); const b = await req.json(); }"
+    bad_comment = "{ /* requireAccord */ // hasAccord(user)\n const b = await req.json(); }"
+    bad_no_select = "{ const me = await prisma.user.findUnique({ where: { id } }); const access = accessFrom(me); if (!access.ok) { return x; } }"
+    helpers = access_helpers("function check(u) { return hasAccord(u); }")
+    cases = [
+        ("requireAccord then return", good_require, True),
+        ("BILLING_SELECT read then accessFrom", good_access, True),
+        ("BILLING_SELECT read then a helper over hasAccord", good_helper, True),
+        ("a tier comparison", bad_tier, False),
+        ("the body read before the gate", bad_late, False),
+        ("requireAccord without a check", bad_unchecked, False),
+        ("only comments", bad_comment, False),
+        ("accessFrom on a row without BILLING_SELECT", bad_no_select, False),
+        ("a ping that touches nothing", "{ return NextResponse.json({ ok: true }); }", True),
+    ]
+    problems = []
+    for name, body, want in cases:
+        got, _ = handler_ok(strip_comments(body), helpers)
+        if got != want:
+            problems.append(f"self-check: {name}: expected {'pass' if want else 'fail'}")
+    if access_helpers("function check(u) { return u.subscriptionTier === 'accord'; }"):
+        problems.append("self-check: a tier helper was taken for the access rule")
+    return problems
 
 
 def main() -> int:
     print("")
-    print("Invariant: every paid route enforces the Accord tier")
-    print("----------------------------------------------------")
+    print("Invariant: every paid route refuses first, by the one access rule")
+    print("-----------------------------------------------------------------")
 
-    ungated = []
+    failures = []
+    for p in self_check() + rule_is_one_place():
+        print(f"  FAIL  {p}")
+        failures.append(p)
+
     for rel in PAID_ROUTES:
         route = APP / rel / "route.ts"
         if not route.exists():
             print(f"  MISSING  {rel}/route.ts")
-            ungated.append(rel + " (missing)")
+            failures.append(rel + " (missing)")
             continue
-        text = route.read_text(encoding="utf-8")
-        gated = any(m in text for m in GATE_MARKERS)
-        print(f"  {'OK' if gated else 'UNGATED'}  {rel}")
-        if not gated:
-            ungated.append(rel)
+        src = strip_comments(route.read_text(encoding="utf-8"))
+        hs = handlers(src)
+        if not hs:
+            print(f"  UNGATED  {rel}: no handler found")
+            failures.append(rel + " (no handler)")
+            continue
+        if re.search(r"subscriptionTier[^\n;]*[!=]==?\s*[\"']accord[\"']", src):
+            print(f"  UNGATED  {rel}: decides on the tier")
+            failures.append(rel + " (tier)")
+        helpers = access_helpers(src)
+        for verb, body in hs.items():
+            ok, why = handler_ok(body, helpers)
+            print(f"  {'OK' if ok else 'UNGATED'}  {rel} {verb}: {why}")
+            if not ok:
+                failures.append(f"{rel} {verb} ({why})")
 
     print("")
-    if ungated:
-        print(f"  FAIL: {len(ungated)} paid route(s) have no tier gate:")
-        for r in ungated:
+    if failures:
+        print(f"  FAIL: {len(failures)} problem(s):")
+        for r in failures:
             print(f"        {r}")
         print("")
     print(
-        f"SUMMARY: {'PASS' if not ungated else 'FAIL'} "
-        f"({len(PAID_ROUTES)} routes, {len(ungated)} ungated)"
+        f"SUMMARY: {'PASS' if not failures else 'FAIL'} "
+        f"({len(PAID_ROUTES)} routes, {len(failures)} problems)"
     )
     print("")
-    return 0 if not ungated else 1
+    return 0 if not failures else 1
 
 
 if __name__ == "__main__":
