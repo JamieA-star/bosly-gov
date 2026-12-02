@@ -1,6 +1,6 @@
-# TODO — generated 2026-12-01 from PLAN.md
+# TODO — generated 2026-12-02 from PLAN.md
 
-**108 active: 9 in progress, 99 not started.**
+**107 active: 9 in progress, 98 not started.**
 Parked and done items are not shown.
 
 ## In progress (9)
@@ -15,7 +15,7 @@ Parked and done items are not shown.
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [~] keep.price_cron_missing — Bosly Keep has no heartbeat  [STILL OPEN: nothing calls it — no cron line anywhere.]
 
-## Not started (99)
+## Not started (98)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -60,7 +60,6 @@ Parked and done items are not shown.
 - [ ] accord.inbox_encryption_on — Inbox messages are stored as plain text: the encryption code exists but the key-loading part is never switched on
 - [ ] accord.invoice_copy_to_sent — sent invoices do not appear in the IONOS Sent folder
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov
-- [ ] accord.invoice_number_unique_errors — 3x Unique constraint failed on (userId, invoiceNumber)
 - [ ] accord.look_parked — From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours
 - [ ] accord.mailbox_signature — FEATURE 28 Nov
 - [ ] accord.mask_names_in_rewrite — The email rewrite sends the decrypted client name and business name to Anthropic

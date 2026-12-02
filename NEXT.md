@@ -1,6 +1,6 @@
-# NEXT — generated 2026-12-01 from PLAN.md
+# NEXT — generated 2026-12-02 from PLAN.md
 
-**108 active: 9 in progress, 99 not started.**
+**107 active: 9 in progress, 98 not started.**
 
 ## Open items
 
@@ -51,7 +51,6 @@
 - [ ] accord.invoice_aggregates_client_appointments — The schema (invoicedAt + invoiceId on CalendarEvent and two composite indexes), a shared nextInvoiceNumber in lib/invoices/numbering.ts,…
 - [ ] accord.invoice_copy_to_sent — sent invoices do not appear in the IONOS Sent folder
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov
-- [ ] accord.invoice_number_unique_errors — 3x Unique constraint failed on (userId, invoiceNumber)
 - [ ] accord.look_parked — From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours
 - [ ] accord.mailbox_signature — FEATURE 28 Nov
 - [ ] accord.mask_names_in_rewrite — The email rewrite sends the decrypted client name and business name to Anthropic
