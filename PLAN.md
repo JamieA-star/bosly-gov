@@ -645,7 +645,7 @@ THE BUILD, IN ORDER
 [~] ops.client_department — FOUND 10 Nov. PART DONE 12 Nov. Its own department, next to the plan and the memory, not inside the scout. One profile per email, created when the scout finds it, holding the five lawful facts and the site-audit note. Every send, reply, opt-out, not-now, consultation, call and consent is a dated event on the profile; the status is derived from the events, not typed. The queue is a query: in sequence and due, not-now dates reached, replies that need the founder. Two layers: the suppression key (email + opted-out flag, kept indefinitely) and the contact data (kept while lawful, deletable on request). THE CHECK: a reply, an opt-out and a not-now are each recorded and each change the queue; an opted-out address can never be selected for send.
     PART DONE 12 Nov: routers/clients.py exists with open_profile, record_event, record_observation, confirm_observation, brief_for and draft_email. 30 profiles were created, all passing the door. STILL OPEN: the queue as a query, recording the send, recording the reply, and the suppression layer.
 
-[ ] ops.no_stale_patchers — FOUND 10 Nov. The agreement says a patcher is committed, run, verified, then deleted. Twenty-nine were sitting in the repo root. THE CHECK: any patch_*.py older than a day fails the tier.
+[x] ops.no_stale_patchers — DONE (q15-gov-no-stale-patchers). checks/no_stale_patchers.py in the gov fast tier: a patch_*.py older than a day in bosly-gov or bosly-1.0 fails. Was: FOUND 10 Nov. The agreement says a patcher is committed, run, verified, then deleted. Twenty-nine were sitting in the repo root. THE CHECK: any patch_*.py older than a day fails the tier.
     10 Nov: still open — the housekeeping ran, no check exists yet.
 
 
@@ -4191,7 +4191,7 @@ Then add more.
     make people buy.
 
 
-[ ] [LIVE] ops.journey_test_outbox_check — The retired bosly-journey-test
+[x] [LIVE] ops.journey_test_outbox_check — DONE, option (a) (q11-inbox-reply-one-minute). messages/send is gone (ebbc31b); tests/invariants/send-delay-claims-match-code.ts holds every queued email (Compose, assistant, Inbox reply) to SEND_DELAY_MS and the pages to the same number. Was: The retired bosly-journey-test
     had one unique check: that POST /api/messages/send returns
     { pending: true } (the outbox delay). The original plan was to
     fold it into scripts/e2e-full-test.ts — but that script was
@@ -4563,7 +4563,7 @@ of these closes one instance.
 [x] accord.apple_contacts_help_text — FOUND 1 Dec. Help says export CSV from Apple Contacts; Apple exports vCard. Fix wording (or add vCard import later). DONE 1 Dec (efdb17b contacts: add and delete show plain errors; import help text is accurate): help names Google, Outlook or a spreadsheet; says Apple exports vCard, not read yet.
 [x] accord.contacts_add_delete_silent_fail — FOUND 1 Dec. Add contact and Delete show nothing when the server refuses. DONE 1 Dec (efdb17b contacts: add and delete show plain errors; import help text is accurate): plain errors on refusal, nothing changes unless the save worked; test contacts-errors-shown.
 [ ] ops.rate_limit_per_ip_in_memory — FOUND 1 Dec. 200/min limit is per IP and per process memory; an office shares it.
-[ ] gov.route_integrity_dynamic_gap — FOUND 1 Dec. Route-integrity test misses a dead call when a dynamic route sits beside it.
+[x] gov.route_integrity_dynamic_gap — DONE (q14-route-integrity-gap). A typed segment no longer matches [id], and the path after a template value is checked; self-checks in the test. Was: FOUND 1 Dec. Route-integrity test misses a dead call when a dynamic route sits beside it.
 [ ] accord.stranger_run — before 27 Dec, once fixes settle: fresh customer account in a private window; sign up, add contact + invoice, sign in on phone; Forgot password (0d84020, not yet live-tested); chat rewrite of an invoice email sent to self (rewrite-html, needs a customer account); then the real £25 Stripe run and refund.
 [x] accord.invoice_number_unique_errors — FOUND 1 Dec in pm2 log: 3x Unique constraint failed on (userId, invoiceNumber). Find when they happened (before or after the 1 Dec number fixes) and whether any invoice save failed for a user. DONE 2 Dec (3542b01 invoices: per-user lock and retry on number clash; plain error; calendar double-click guard): per-user advisory lock + whole-transaction retry (5) in create and aggregate; plain error; Calendar busy from first press; take: 200 actually removed. Jamie tested double-click, two tabs and normal numbering live.
 [x] accord.badge_count_all_users — FOUND 2 Dec. The pushed badge count counts every user's conversations, not just the user's own. Scope it to the user. DONE 2 Dec (49b6e52 conversations: badge count per user; archived social reply code removed): badge count per user; test conversations-scoped.
@@ -4574,6 +4574,6 @@ of these closes one instance.
 
 [ ] accord.butler_moves_appointments — FOUND 3 Dec (founder feedback). The butler can only read the calendar, so it cannot move an appointment to another day and keep its time. Today the only route is delete and recreate. read_accord is read-only; a move needs an Accord action that edits the date and keeps the time. Friction item thing-1796295817424-440b. Related: thing-1796295715793-f2bb (cannot move an event in Accord).
 
-[ ] accord.chat_jump_to_latest — FOUND 3 Dec (founder feedback). Reopening the chat means scrolling a long way to reach the last message. Wanted: a small arrow tab that jumps straight to the latest entry. UI change in the chat drawer; the file is not yet located. Friction item thing-1796295817433-38bf.
+[x] accord.chat_jump_to_latest — DONE (q13-chat-jump-to-latest). The chat opens at the latest message; a ↓ Latest button when scrolled up. Cause: ChatShell scrolled only when messages changed, not on open. Test chat-jump-to-latest. Was: FOUND 3 Dec (founder feedback). Reopening the chat means scrolling a long way to reach the last message. Wanted: a small arrow tab that jumps straight to the latest entry. UI change in the chat drawer; the file is not yet located. Friction item thing-1796295817433-38bf.
 
 [ ] gov.orientation_findable_remote — FOUND 3 Dec. The founder wants the orientation (where things are and what is in them: the plan, the pile, the memory, the transcript, the checks, the repos) easy to find without being at the computer. Step: write one short orientation file in bosly-gov that lists each store, what it holds, and how to ask for it from the app or the phone, so the butler can read it first in any session.
