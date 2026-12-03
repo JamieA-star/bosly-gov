@@ -3824,7 +3824,7 @@ Then add more.
     effort. The Cloudflare check is the gate.
 
 
-[ ] [LIVE] accord.middleware_public_routes — The middleware's
+[x] [LIVE] accord.middleware_public_routes — DONE, option (b) (q10-public-pages-check). Test public-pages-are-public fails on a public page or crawler file left off the lists. Was: The middleware's
     isPublicRoute list is a manual enumeration of every public
     URL. It drifts as the app grows: /sitemap.xml was added as
     a route but never added to the list, so crawlers got
@@ -4430,7 +4430,7 @@ of these closes one instance.
 
 [ ] accord.founder_workspace_loads_slowly — FOUND 28 Nov (founder observation). Signing in to the founder account takes a long time to show data and often needs a refresh. Likely the vault boot: /me retried three times a second apart, then for the founder vault-key answers founder_excluded and boot falls through to the key-backup check, three more tries a second apart. Measure before changing.
 
-[ ] accord.home_screen_app_can_refresh — FOUND 28 Nov (founder observation). Saved to the home screen, the app has no way to refresh, so the founder deletes and re-adds it. Add pull-to-refresh or a reload control, and check the service worker serves the new build after a deploy (accord.stale_page_after_deploy).
+[x] accord.home_screen_app_can_refresh — DONE (q9-home-screen-reload; deploy side d041231). Reload button in the home-screen app; test home-screen-reload. Was: FOUND 28 Nov (founder observation). Saved to the home screen, the app has no way to refresh, so the founder deletes and re-adds it. Add pull-to-refresh or a reload control, and check the service worker serves the new build after a deploy (accord.stale_page_after_deploy).
 
 [x] accord.inbox_shows_mail — DONE 28 Nov. The code was fine: the crontab had lost every job but the backup and the outbox on or about 4 Nov, so mail sync never ran (lastSyncAt 2026-11-04). A hand-run sync fetched 8 messages with no errors; the crontab was restored from ~/audit/CRON.md (sync every 10 min, reminders hourly, state backup 03:30, monitor 03:15, checks 06:00 and 07:00), secrets filled from .env.production, never printed. Settings now shows every provider so a second IONOS mailbox can be added (45f2ded), and the duplicate /connections/email page, the dead AddAccountModal and their two routes are gone (a1ba546). Evidence: both mailboxes show lastSyncAt 2026-11-28 16:42; mail shows in the Inbox pill; contact@bosly.app added to the founder account from Settings. Was: FOUND 28 Nov (founder observation). No emails have appeared in the Inbox pill for a while. Check cron/sync-email (no secret, ROUTES.md), the connected-account password decrypt (sendMail falls back to ENCRYPTION_KEY), and the sync logs.
 
