@@ -4439,7 +4439,7 @@ of these closes one instance.
 
 [ ] ops.crontab_matches_the_list — FOUND 28 Nov. cron_sanity and cron_has_no_clashes compare the live crontab only against itself, so a deleted job passes both: the mail sync and waiting_well were gone for 24 days. Keep the intended crontab in the repo (from ~/audit/CRON.md) and add a check that fails when a listed job is missing from crontab -l.
 
-[ ] ops.cron_routes_fail_closed — FOUND 28 Nov (CRON.md). sync-email checks no secret, and anyone can trigger IMAP logins for every account; reminders fails open when CRON_SECRET is unset; Keep's /api/prices has no auth. Give all three the outbox's fail-closed check, and send the secret in a header, not ?secret=.
+[ ] ops.cron_routes_fail_closed — FOUND 28 Nov (CRON.md). sync-email checks no secret, and anyone can trigger IMAP logins for every account; reminders fails open when CRON_SECRET is unset; Keep's /api/prices has no auth. Give all three the outbox's fail-closed check, and send the secret in a header, not ?secret=. PROGRESS 3 Dec: crontab sends the secret in the x-cron-secret header only (via CRON_SECRET var); secret rotated after it was printed in chat. Batch 5 removes ?secret= from the routes.
 
 [ ] ops.night_build_and_leads_scheduled — DECISION 28 Nov. Gov's night build (every 10 min; it calls Claude, so it costs money) and the three lead-scout jobs were left out of the restored crontab on purpose. Jamie decides whether they come back.
 
