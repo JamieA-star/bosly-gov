@@ -4473,7 +4473,7 @@ of these closes one instance.
 
 [x] accord.tax_pack_export_true — DONE 28 Nov (ee611b9). The CSV export is built in the browser from decrypted records (the old server tax pack wrote 'Encrypted transaction' and blank categories; route deleted, gov check paid_routes_gated updated). Tax year (this or last) or this month; business only, with an Include personal tick; columns Date, Type, HMRC category, Description, Amount, Book; summary per HMRC category with Profit for tax from the same functions as the Quarterly tab (rangeTotals, profitForTax). Every field quoted; formula starts defused, plain numbers (a loss) kept as numbers. Proved by tests/invariants/finance-csv.ts; 69 checks green; tested in the app by the founder.
 
-[ ] accord.bak_files_removed — FOUND 28 Nov. Old .bak copies sit beside live code (components/workspace/FinancePill.tsx.bak-20261112-*). THE BUILD: list them (find . -name '*.bak*' -not -path './node_modules/*'), check none is imported, delete them, and add *.bak* to .gitignore. THE CHECK: find returns nothing.
+[x] accord.bak_files_removed — FOUND 28 Nov. Old .bak copies sit beside live code (components/workspace/FinancePill.tsx.bak-20261112-*). THE BUILD: list them (find . -name '*.bak*' -not -path './node_modules/*'), check none is imported, delete them, and add *.bak* to .gitignore. THE CHECK: find returns nothing. DONE 3 Dec: archived to ~/backups/bak-files-20261203.tgz, then deleted; find shows 0.
 
 [ ] accord.finance_simplified_expenses — FINANCE A7, size M. Mileage, use of home and cash-basis settings are missing.
 

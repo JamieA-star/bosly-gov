@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-03 from PLAN.md
 
-**93 active: 9 in progress, 84 not started.**
+**92 active: 9 in progress, 83 not started.**
 
 ## Open items
 
@@ -26,7 +26,6 @@
 - [ ] gov.the_learning_loop — DESIGN FIRST, THEN BUILD
 - [ ] gov.waiting_well_cron_runs — waiting_well has not run since 4 Nov; 3 claims stale
 - [ ] accord.ai_small_findings — askModel falls back to retired claude-3-5-sonnet-20241022 if CLAUDE_MODEL is unset (it is set in production; make the fallback current or…
-- [ ] accord.bak_files_removed — Old .bak copies sit beside live code (components/workspace/FinancePill.tsx.bak-20261112-*)
 - [ ] accord.butler_moves_appointments — The butler can only read the calendar, so it cannot move an appointment to another day and keep its time
 - [ ] accord.chat_jump_to_latest — Reopening the chat means scrolling a long way to reach the last message
 - [ ] accord.chat_memory_route_errors — pm2 logs show a repeated stack trace from .next/server/app/api/chat/memory/route.js
