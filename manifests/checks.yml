@@ -75,6 +75,9 @@ projects:
         - id: gov.unanswered_has_no_user
           severity: high
           command: python3 checks/unanswered_has_no_user.py
+        - id: gov.plan_ids_are_unique
+          severity: medium
+          command: python3 checks/plan_ids_are_unique.py
         - id: gov.claim_invariants
           severity: medium
           command: python3 checks/claim_invariants.py

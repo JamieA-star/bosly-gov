@@ -770,7 +770,7 @@ THE BUILD, IN ORDER
 
 [ ] gov.a_page_that_restates_a_mechanism_drifts — FOUND 16 Nov. Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies that were not cookies. THE CHECK: every cookie name in a legal page appears in app/ or lib/ as a set() call; every duration matches the constant it comes from; and no page names a feature that no workflow or route implements.
 
-[ ] accord.client_side_calendar_join — FOUND 26 Oct. The four pages a customer can check you against — Privacy, Terms, Safety, Support — must be true line by line, and the first pass through Privacy found six errors: 'name and hashed password' (signup collects no name and a link signup has no password), 'task lists' (Tasks is not a pill), 'hosting providers: cloud infrastructure providers' (the box is self-hosted, and §10 says so), 'bosly_uid: 1 year' and 'bosly_session: Session' (both are 24 hours in setSession), and 'session data: 14 days of inactivity' (24 hours). None was a copywriter's mistake; each was true when written. THE AUDIT: for every factual sentence on the four pages, point at the code or a mechanism that makes it true; where there is none, cut it or qualify it. Support has no claims and is done. Safety is rewritten and true except the encryption, which is conditional and stated as such. Privacy and Terms are part-audited: §4 (AI) and §5 (sharing) are true today and §4 changes the day the product chat calls an LLM. WHEN: before launch, and again in the same commit that connects the product chat to a model — because that commit changes §4, and a privacy page that is one deploy behind is the exact failure this week was about. THE CHECK: no page states a cookie duration, a retention period, or an encryption property that the code does not have; where it can, it reads the value from the code rather than restating it.
+[ ] accord.trust_pages_true — FOUND 26 Oct (renamed 3 Dec from accord.client_side_calendar_join, a duplicate id). The four pages a customer can check you against — Privacy, Terms, Safety, Support — must be true line by line, and the first pass through Privacy found six errors: 'name and hashed password' (signup collects no name and a link signup has no password), 'task lists' (Tasks is not a pill), 'hosting providers: cloud infrastructure providers' (the box is self-hosted, and §10 says so), 'bosly_uid: 1 year' and 'bosly_session: Session' (both are 24 hours in setSession), and 'session data: 14 days of inactivity' (24 hours). None was a copywriter's mistake; each was true when written. THE AUDIT: for every factual sentence on the four pages, point at the code or a mechanism that makes it true; where there is none, cut it or qualify it. Support has no claims and is done. Safety is rewritten and true except the encryption, which is conditional and stated as such. Privacy and Terms are part-audited: §4 (AI) and §5 (sharing) are true today and §4 changes the day the product chat calls an LLM. WHEN: before launch, and again in the same commit that connects the product chat to a model — because that commit changes §4, and a privacy page that is one deploy behind is the exact failure this week was about. THE CHECK: no page states a cookie duration, a retention period, or an encryption property that the code does not have; where it can, it reads the value from the code rather than restating it.
 
 [x] accord.the_password_is_the_gate — DONE 15 Nov. A product user turns on encryption from Settings → Security → 'Ready to start', which runs the ceremony at /settings/encrypt: a password (PUT /api/user/password), then the 24-word phrase. The key is stored under the account's cuid, the provider reads it back, and the invoice editor encrypts on save. Recovery is the PIN (or the phrase) via EncryptionReminder, which is now shown to anyone with a server backup and no browser key — setup stays founder-only, recovery does not. Sign-out no longer clears the keystore: signing out is not forgetting the key, and 'Forget this device' is an explicit action. KNOWN BUGS FOUND ON THE WAY, still open: the ceremony's password step returns 409 when a password already exists, so a half-set-up user cannot re-run it; the site still says 'encrypted' where a state should be named (ops.audit_the_footer_links); and the doc's own numbers need the same pass.
 
@@ -2466,7 +2466,7 @@ Then add more.
     the log showing it is time. Raised 10 Oct.
 
 
-[ ] [LIVE] accord.feedback_message_link — ChatDrawer.sendFeedback(msgIdx, text)
+[x] [LIVE] accord.feedback_message_link — DONE 3 Dec (q17, Jamie said yes). msgIdx sent; the feedback log keeps only rating, text, msgIdx, source, ip, ts; test feedback-names-the-reply. Was: ChatDrawer.sendFeedback(msgIdx, text)
     takes the index of the bot message being flagged, but never
     sends it. The feedback payload carries rating, text, ts, and
     source, but not msgIdx. So a flagged reply cannot be traced
@@ -3778,7 +3778,7 @@ Then add more.
     Raised 15 Oct, updated 16 Oct.
 
 
-[ ] [LIVE] accord.seo_ai_discoverability — Make Bosly discoverable
+[x] [LIVE] accord.seo_ai_discoverability — CLOSED 3 Dec (Jamie): steps 1-3 done (Cloudflare crawlers, public/llms.txt, JSON-LD in app/layout.tsx and the FAQ); no RSS until there is a blog. Was: Make Bosly discoverable
     to AI systems and search engines. Priority order, highest
     value first:
 
@@ -4355,7 +4355,7 @@ of these closes one instance.
 
 [ ] gov.executive_cache_route — FOUND 24 Nov (audit). routers/tools.py:689 calls /api/executive/cache, which Accord no longer has.
 
-[ ] gov.plan_ids_are_unique — FOUND 24 Nov. accord.client_side_calendar_join appears twice in TODO, both describing the four trust pages.
+[x] gov.plan_ids_are_unique — DONE 3 Dec (q22-gov). The trust-pages item is accord.trust_pages_true; checks/plan_ids_are_unique.py (gov fast tier) fails on any reused id. Was: FOUND 24 Nov. accord.client_side_calendar_join appears twice in TODO, both describing the four trust pages.
 
 
 [x] accord.update_key_writes_nothing — DONE 25 Nov (bae8dcf). update-key took userId or an email from the body and wrote publicKey and the salt with no session check, and /me handed that column to the browser. Its 404 confirmed which emails had accounts. Its callers send no key, so it is now a no-op. Evidence: POST with an unknown email and a key → {"ok":true}.
@@ -4494,7 +4494,7 @@ of these closes one instance.
 
 [ ] accord.inbox_easy_to_scan — FOUND 29 Nov. Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'. PARKED after Finance.
 
-[ ] accord.contacts_sorted — FOUND 29 Nov. Contacts need sorting (name, recent). PARKED after Finance.
+[x] accord.contacts_sorted — DONE 3 Dec (q19, Jamie unparked it). A to Z or Recent; test contacts-sorted. Was: FOUND 29 Nov. Contacts need sorting (name, recent). PARKED after Finance.
 
 [ ] accord.look_parked — FOUND 29 Nov. From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours. PARKED.
 
@@ -4506,7 +4506,7 @@ of these closes one instance.
 
 [x] accord.passkey_code_deleted — DONE 29 Nov (27bfbe1 ad57ed4). Passkey code removed; /api/auth/passkey answers 410 to every method; Face ID buttons gone. Columns kept (drop later). Test passkey-removed.
 
-[ ] accord.small_audit_findings — FOUND 29 Nov. google/callback passes proto as setSession's email argument; cron/reminders uses automationSettings.findFirst() for every user; calendar update/delete fetch by id then check owner (scope in the query); messages/send, preview and undo use prisma.message but schema.prisma has no Message model; WhatsApp webhook POST has no Meta signature check; cron logs have no newline between runs. PROGRESS 3 Dec (0266579): calendar edit/delete look up by id and owner together.
+[x] accord.small_audit_findings — DONE 3 Dec. google callback (760c812), reminders per owner (49b5eba), messages/* gone (ebbc31b), calendar scoped (q5), WhatsApp webhook removed (q18), cron log newline (curl -w in the new crontab). Was: FOUND 29 Nov. google/callback passes proto as setSession's email argument; cron/reminders uses automationSettings.findFirst() for every user; calendar update/delete fetch by id then check owner (scope in the query); messages/send, preview and undo use prisma.message but schema.prisma has no Message model; WhatsApp webhook POST has no Meta signature check; cron logs have no newline between runs. PROGRESS 3 Dec (0266579): calendar edit/delete look up by id and owner together.
 
 [x] accord.works_on_phone_and_desktop — DONE 29 Nov (17c8c88 841f14b bbc80b3 1724782 ea45a69 9c67a32 a491b22 5e15991). Audit ~/audit/MOBILE.md. Fixed every BREAKS: pinch-zoom allowed; safe areas (notch, home bar) for page, Ask Bosly, prompt, chat, banner; settings fields 16px; Inbox bar and Finance tabs wrap; invoice rows stack (Delete set apart) and line items two rows, PDF unchanged; inputs and grids shrink; briefing and Send invoice scroll, Send stays above the keyboard (visualViewport). Desktop: one centred column, settings centred, calendar capped, small day dot. Chat button dark, no glow. Also: unsafe email-HTML branch removed; EmailPreviewModal and three dead routes deleted. Jamie checked on his phone and desktop.
 
@@ -4536,7 +4536,7 @@ of these closes one instance.
 
 [ ] accord.mask_names_in_rewrite — FOUND 29 Nov, DEFERRED by Jamie. The email rewrite sends the decrypted client name and business name to Anthropic. Fix: placeholders before sending, restored in the browser. Disclosed on the privacy page meanwhile.
 
-[ ] accord.unknown_intents_without_user_id — FOUND 29 Nov, DEFERRED by Jamie. Unanswered question shapes go to the founder pile tagged with the customer's id; the founder copilot may send them to Anthropic. Fix: drop the id. Disclosed on the privacy page meanwhile.
+[x] accord.unknown_intents_without_user_id — DONE 3 Dec (q16 + q16-gov, Jamie said yes). Shape only, in the pile and the jsonl; privacy updated; test unanswered-has-no-account, check gov.unanswered_has_no_user. Old pile items still carry userId tags (data, not changed). Was: FOUND 29 Nov, DEFERRED by Jamie. Unanswered question shapes go to the founder pile tagged with the customer's id; the founder copilot may send them to Anthropic. Fix: drop the id. Disclosed on the privacy page meanwhile.
 
 [ ] accord.ai_small_findings — FOUND 29 Nov. askModel falls back to retired claude-3-5-sonnet-20241022 if CLAUDE_MODEL is unset (it is set in production; make the fallback current or fail loudly); Gov answer_cache calls /api/executive/cache which does not exist; lib/openai.ts and lib/analyzeTask.ts unused. PROGRESS 3 Dec (9bcd44d): no fallback to a retired model; unused OpenAI files removed.
 
