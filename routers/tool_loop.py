@@ -517,29 +517,10 @@ def run_with_tools(
         "content": _context_block() + "\n\n" + user_message,
     }]
 
-    # The learned-answer cache, before the model. A hit means no model
-    # call: the loop answers and returns. Deterministic — the model is
-    # never given the chance to skip it. A cache failure is a miss, not
-    # a dead butler: the try/except is the whole point.
-    try:
-        from routers.tools import answer_cache as _answer_cache
-        _cached = _answer_cache(user_message)
-        # ONE shape, ONE read. answer_cache returns {ok, result: {hit: {answer}}}.
-        # The old code logged a top-level "hit" (always absent, so always
-        # False) and read result.hit for the hit path — two keys, one of
-        # them wrong. Read the payload once and use it for both.
-        _hit_payload = (_cached.get("result") or {}).get("hit") if _cached.get("ok") else None
-        _hit_answer = (_hit_payload or {}).get("answer") if isinstance(_hit_payload, dict) else _hit_payload
-        logging.info(
-            "answer_cache hit=%s question=%s",
-            bool(_hit_answer), (user_message or "")[:80],
-        )
-        if _hit_answer:
-            yield {"type": "token", "text": str(_hit_answer)}
-            yield {"type": "done", "result": {"ok": True, "iterations": 0, "stop_reason": "cache"}}
-            return
-    except Exception as _ce:
-        logging.warning("answer_cache check failed: %s", _ce)
+    # The learned-answer cache call was removed 3 Dec 2026 (Jamie: remove
+    # the butler's answer_cache tool). It asked Accord's
+    # /api/executive/cache, which no longer exists, so every call was a
+    # miss that cost a round trip.
 
     # The live probe's trigger: deterministic, no API call, no tokens.
     # No real message is this string. It lets gov.the_check_proves_the_
