@@ -790,7 +790,7 @@ THE BUILD, IN ORDER
 
 [x] ops.the_consent_banner_is_gone — DONE 17 Nov. The banner asked about usage tracking and marketing attribution, both archived; the only tracking left is the AI-call cap, which is billing. It also appeared every time because two copies of the component wrote the same cookie-consent key. Deleted both copies, the key, the lib/tracking.ts writer, and the two privacy rows that named them. Evidence: commit d841079, 5 files, 293 deletions, and a clean npx tsc --noEmit.
 
-[ ] accord.the_email_failure_says_what_to_fix — FOUND 21 Nov. The invoice send returned 'Invalid login: 535 Authentication credentials invalid' to the founder, who had no idea what it meant and changed nothing. A user should never see an SMTP code. THE FIX: catch the send error, log the raw message, return a stable code (email_auth_failed, email_unreachable, email_sender_rejected, email_failed); the UI maps the code to one sentence that names the action. THE CHECK: a failed send returns a code, not a raw error string, and the UI shows no SMTP number.
+[x] accord.the_email_failure_says_what_to_fix — DONE 30 Nov (a6137a7). plainSendError gives a sentence and a short code (EAUTH, ECONNECTION, RCPT_nnn...), not the plan names: lib/invoices/sendFailure.ts:72; used by invoice send, Inbox reply and the outbox. Was: FOUND 21 Nov. The invoice send returned 'Invalid login: 535 Authentication credentials invalid' to the founder, who had no idea what it meant and changed nothing. A user should never see an SMTP code. THE FIX: catch the send error, log the raw message, return a stable code (email_auth_failed, email_unreachable, email_sender_rejected, email_failed); the UI maps the code to one sentence that names the action. THE CHECK: a failed send returns a code, not a raw error string, and the UI shows no SMTP number.
 
 [ ] ops.the_action_call_sites_fire — PART DONE 21 Nov. invoice_sent fires and is proven by one row: event invoice_sent, tool bosly, metadata {pill: finance}. The pattern is set: after the action succeeds, void prisma.analyticsEvent.create, tool bosly, metadata pill, never awaited. REMAINING: 26 call sites, mapping in this item. THE CHECK: a sent invoice records invoice_sent once — met. The catalogue's 27 actions are accepted by the allow-list but nothing fires them. Each is a one-line analytics call at its route, tool: "bosly", event from the catalogue. No decisions left; mechanical. THE CHECK: a sent invoice records invoice_sent once. THE MAPPING: finance → transaction_added, transaction_imported, receipt_uploaded, statement_parsed, category_set, tax_position_viewed, invoice_created, invoice_sent, invoice_marked_paid, invoice_feedback; contacts → contact_created, contact_updated, contact_enriched; calendar → event_created, event_updated, event_deleted, ics_imported; inbox → email_read, email_reply_sent, email_deleted; active → card_created, card_completed. Each call carries metadata: { pill: "<pill>" }; "is the pill used" is the count of its actions, not a view. NOT TRACKED: health, dataHealth, invoiceAnalytics — no actions, render only when expanded; auth, billing and internal routes — not product signals.
 
@@ -3304,7 +3304,7 @@ Then add more.
     Home machine runs it; cloud trains it, occasionally.
 
 
-[ ] [LIVE] accord.invoice_mobile_layout — The line-item row in
+[x] [LIVE] accord.invoice_mobile_layout — DONE 29 Nov (138c0a6). Line items in two rows on phones; preview table scrolls. Was: The line-item row in
     the Accord invoice editor is squished on mobile. It stacks
     (flex-col sm:flex-row, patched 19 Oct), but each input is
     still tight and the columns are hard to read on a phone.
@@ -4232,7 +4232,7 @@ Then add more.
     current schema if it is ever worth configuring. Raised 3 Oct.
 
 
-[ ] [LIVE] accord.password_reset_ui — A signed-out user who has
+[x] [LIVE] accord.password_reset_ui — DONE 1 Dec (0d84020). Forgot password? link: app/signin/page.tsx:188; test password-reset-flow. Not yet live-tested (accord.stranger_run). Was: A signed-out user who has
     forgotten their password cannot recover. The API exists and
     works: POST /api/auth/password-reset generates a token and
     emails it; PUT verifies and sets a new password. The token is
@@ -4337,13 +4337,13 @@ of these closes one instance.
 
 [x] accord.stripe_price_is_25 — OBSERVED 27 Nov: the founder ran the Stripe payment loop and it charged £25. An observation, not a check. Was: FOUND 24 Nov. JOURNAL.md:1088 says £15; .env.example lists three old tiers and not STRIPE_PRICE_ACCORD, which the code uses. Check the live price in Stripe.
 
-[ ] accord.google_session_email — FOUND 24 Nov. google/callback calls setSession(res, uid, proto): the session's email is the protocol. One line.
+[x] accord.google_session_email — DONE 29 Nov (760c812). setSession gets the Google email: app/api/auth/google/callback/route.ts:124. Was: FOUND 24 Nov. google/callback calls setSession(res, uid, proto): the session's email is the protocol. One line.
 
 [x] accord.signup_link_existing_user — DONE 26 Nov (df993a5). The home page's only link button calls signup-link, which sent nothing to an existing address: returning users could not sign in from the front door. It now sends a sign-in link, founder excluded. Evidence: +test4 signs in from a private window. Was: FOUND 24 Nov. An existing address on the signup form gets no email; it should get a sign-in link. login-link and login comments say the account is created on the click; signup-link creates it on the request.
 
 [ ] accord.fewer_doors — FOUND 24 Nov. Nine sign-in routes: signup, signup-link, signin, login, login-link, passkey, google, facebook, nextauth. Close the ones no page uses.
 
-[ ] accord.one_session_reader — FOUND 24 Nov. lib/auth/session.ts repeats lib/session.ts; only app/api/user uses it.
+[x] accord.one_session_reader — DONE 29 Nov (760c812). lib/auth/session.ts deleted; lib/session.ts is the only reader. Was: FOUND 24 Nov. lib/auth/session.ts repeats lib/session.ts; only app/api/user uses it.
 
 [x] accord.prisma_has_no_shared_user — FOUND 24 Nov. lib/prisma.ts setCurrentUserId keeps the user in one module variable shared by every request; its comment claims database RLS. Find callers; delete or prove. DONE 3 Dec (batch q1-q6, 7efe5c0..263e585).
 
@@ -4362,7 +4362,7 @@ of these closes one instance.
 
 [ ] accord.update_key_callers_gone — FOUND 25 Nov. settings/encrypt/page.tsx:247 and signin/recover/page.tsx:77 still call the no-op update-key. Remove the calls, then the route.
 
-[ ] accord.raw_keys_on_the_server — FOUND 25 Nov. The encrypt page's PIN backup sends the raw AES key (encrypt/page.tsx:357) and key-backup stores it in publicKey (key-backup/route.ts:76) and returns it on GET (:39). Users who finished that setup were never zero-access. Count them, then fix inside the Option 1 build.
+[x] accord.raw_keys_on_the_server — DONE 30 Nov in code (04feead, 1b13085): key-backup route gone; test no-raw-key-on-server. Database: pin-cleanup.sql (~/audit/PIN-FIX-1.md). Was: FOUND 25 Nov. The encrypt page's PIN backup sends the raw AES key (encrypt/page.tsx:357) and key-backup stores it in publicKey (key-backup/route.ts:76) and returns it on GET (:39). Users who finished that setup were never zero-access. Count them, then fix inside the Option 1 build.
 
 [x] accord.option1_decisions — DECIDED 26 Nov: (1) a separate encryption password plus the 24-word phrase; (2) the same key at opt-in, with Bosly's copy deleted and the backups that still hold it named plainly; (3) existing device-only users stay zero-access and are offered a Bosly copy only if they agree; (4) the founder is left out. Was: OPEN 25 Nov. The terminal Claude's report is ~/audit/OPTION1.md on the claude-audit user: no pill code changes (ContactsPill reads the key at :45, POSTs encryptedData at :223); 7 changes to unblock; the key is made on first workspace load, not at signup-link. Four decisions wait: a separate encryption password?; the same key at opt-in?; existing device-only users; the founder left out?
 
@@ -4373,15 +4373,15 @@ of these closes one instance.
 
 [x] accord.signup_cannot_delete_by_email — DONE 25 Nov (59ea114): signup and create-profile switched off (410); nothing called them. Evidence: curl POST to both → 410; a fresh sign-up by email link still arrives (jr-arnott+test2). Was: auth/signup/route.ts:52-55 deletes an account named by the email in the request, with no session, if it is older than 10 minutes with a "pending" key. Email-link accounts are not hit.
 
-[ ] accord.inbox_delete_checks_owner — FOUND 25 Nov (ROUTES.md, unverified). inbox/delete:83 does not check who owns the account it deletes from.
+[x] accord.inbox_delete_checks_owner — DONE 29 Nov (a1e6325). Mailbox found with userId in the where: app/api/inbox/delete/route.ts:40; test email-owner-scoped. Was: FOUND 25 Nov (ROUTES.md, unverified). inbox/delete:83 does not check who owns the account it deletes from.
 
-[ ] accord.cron_routes_need_a_secret — FOUND 25 Nov (ROUTES.md, unverified). cron/sync-email:6 has no secret; smtp/deliver:50 and two cron routes are open if their secret is unset. Check .env, then fail closed when a secret is missing.
+[x] accord.cron_routes_need_a_secret — DONE 29 Nov (a1e6325 sync-email; cf0e0d5 reminders and internal/smtp/deliver). All fail closed when the secret is unset; test public-routes-guarded. Was: FOUND 25 Nov (ROUTES.md, unverified). cron/sync-email:6 has no secret; smtp/deliver:50 and two cron routes are open if their secret is unset. Check .env, then fail closed when a secret is missing.
 
 [x] accord.transcript_write_is_founder_only — DONE 27 Nov (82ace98). Worse than found: the browser decrypted invoices to answer, then posted that reply and the raw message to /api/transcript, which Gov wrote in plain text with no user id, for every trial and paid customer. Non-founder posts are now accepted and dropped. Evidence: Gov's chat-transcript-2026-W48.jsonl stayed at 26 lines while +test4 chatted. Was: FOUND 25 Nov (ROUTES.md, unverified). transcript:24 lets any trial or paying user write to Gov's transcript.
 
 [x] accord.no_sign_in_before_the_email_is_proved — DONE 25 Nov (59ea114): signup and create-profile switched off (410); nothing called them. Evidence: curl POST to both → 410; a fresh sign-up by email link still arrives (jr-arnott+test2). Was: signup and create-profile sign a person in before the email is proved, so a stranger can pre-register someone's address and keep the password. Joins accord.fewer_doors.
 
-[ ] accord.sessions_expire_on_the_server — FOUND 25 Nov (ROUTES.md). The signed token has iat, but the server never refuses an old one; only the cookie's one-day maxAge ends it.
+[x] accord.sessions_expire_on_the_server — DONE 29 Nov (760c812). verifySession refuses a token without a live UserSession row (expiresAt, revokedAt): lib/session.ts:53-61. Was: FOUND 25 Nov (ROUTES.md). The signed token has iat, but the server never refuses an old one; only the cookie's one-day maxAge ends it.
 
 [~] accord.send_is_bounded — PART DONE 28 Nov (b4c46b0). cron/outbox sent every queued email from noreply@bosly.app; it now sends through sendMail from the user's own connected mailbox, fails closed without CRON_SECRET, and skips cancelled entries. Inbox replies now carry to, text and userId (the cron had been dropping them). CRON_SECRET was rotated (it was printed into a chat). Evidence: cron with no secret → 401, new secret → 200.  [STILL OPEN: the founder's real send test (Inbox reply and assistant email arrive from his own address), a daily cap per user, and telling the user at queue time when no mailbox is connected.] Was: FOUND 25 Nov (ROUTES.md). Any signed-in user can send any text from Bosly's address via POST /api/messages/send; cancelling may not stop a queued send. Rate limit, sender rules, and an honest cancel.
 
@@ -4396,7 +4396,7 @@ of these closes one instance.
 
 [ ] ops.server_key_kept_apart — FOUND 26 Nov. BOSLY_SERVER_KEY is in .env.production, which the build copies into .next/standalone, and deploy-safe backs up .next/standalone. Find where those backups go; the key must not sit next to the database backups. The founder holds a copy off the server.
 
-[ ] accord.stale_page_after_deploy — FOUND 26 Nov. A cached copy of the home page sent sign-up requests that never reached the server until a hard refresh. Check the service worker's caching so a deploy reaches returning visitors.
+[x] accord.stale_page_after_deploy — DONE 29 Nov (d041231). sw.js per build, never cached, old caches cleared, pages network-first; test pwa-service-worker. Was: FOUND 26 Nov. A cached copy of the home page sent sign-up requests that never reached the server until a hard refresh. Check the service worker's caching so a deploy reaches returning visitors.
 
 [ ] ops.test_accounts_marked — NOTE 26 Nov. jr-arnott+test2 holds the public BIP39 test phrase (abandon … art): a throwaway. +test4 is the working test account (there is no +test3). Remove both before launch.
 
@@ -4421,7 +4421,7 @@ of these closes one instance.
 
 [ ] ops.old_transcripts_cleaned — FOUND 27 Nov. Gov's chat-transcript-*.jsonl files from before 82ace98 may hold customers' decrypted client names and totals, mixed with the founder's. Check which entries are not the founder's, and delete them. Keeping what we should not have is a UK GDPR problem.
 
-[ ] accord.activity_log_keeps_typed_text — FOUND 27 Nov. logInteraction stores the user's typed message (500 characters) and 200 characters of the reply in activityLog. A typed client name is kept in plain text. Store the shape, or less.
+[x] accord.activity_log_keeps_typed_text — DONE 29 Nov (dae1795). logInteraction takes no text: lib/chat/helpers.ts:62; test chat-log-has-no-words. Was: FOUND 27 Nov. logInteraction stores the user's typed message (500 characters) and 200 characters of the reply in activityLog. A typed client name is kept in plain text. Store the shape, or less.
 
 [x] ops.anthropic_dpa_checked — DONE 29 Nov. Anthropic's DPA (with SCCs and the UK Addendum) is automatically part of the Commercial Terms that cover API keys; nothing to sign (support.claude.com article 7996862; anthropic.com/legal/data-processing-addendum). UK customers contract with Anthropic Ireland. Anthropic may not train on API customer content.
 
@@ -4450,11 +4450,11 @@ of these closes one instance.
 
 [ ] accord.mailbox_signature — FEATURE 28 Nov. Mail sent through Bosly has no signature: the founder's Green Gayte signature lives in IONOS webmail, which adds it there and not over SMTP. Add a signature per connected mailbox in Settings → Connections, appended by sendMail. Decide at the same time whether customers' mail carries the 'Sent with Bosly' footer.
 
-[ ] accord.reply_says_sent_when_it_failed — FOUND 28 Nov (COMPOSE.md step 9). The Inbox Reply says sent even when the send fails.
+[x] accord.reply_says_sent_when_it_failed — DONE 2 Dec (ad4e39c). InboxPill shows sent only when the route answers ok; test user-mail-one-path. Was: FOUND 28 Nov (COMPOSE.md step 9). The Inbox Reply says sent even when the send fails.
 
 [x] accord.undo_cancels_queued_email — FOUND 28 Nov (COMPOSE.md step 8). Undo cannot cancel an email queued by compose or the assistant; the compose box tells the user to ask Bosly to cancel it instead. DONE 3 Dec (batch q1-q6, 7efe5c0..263e585).
 
-[ ] accord.email_preview_modal_deleted — DECIDED 28 Nov. EmailPreviewModal is used nowhere; delete it in its own commit.
+[x] accord.email_preview_modal_deleted — DONE 29 Nov (d6588dc; its dead routes ebbc31b). Was: DECIDED 28 Nov. EmailPreviewModal is used nowhere; delete it in its own commit.
 
 
 [x] accord.finance_words_true — DONE 28 Nov (080ff31). Pages said finance records were encrypted; only descriptions and categories are. The terms page claimed MTD record-keeping assistance and tax estimates; the button said Tax Pack (PDF) for a CSV. All now say what is true. Evidence: ~/audit/FINANCE.md; git apply --check clean; 69 green.
@@ -4553,7 +4553,7 @@ of these closes one instance.
 [x] accord.delete_route_refuses_token — FOUND 30 Nov (pin-fix-2). /api/user/delete accepts the founder service token, so that token can delete the founder account. Make it session-only, like vault-key and key-backup. DONE 1 Dec (6080b89): delete, export, password, email-connection removal and revoke-managed refuse any Authorization header; test delete-routes-session-only.
 [x] accord.remove_pin_path — FOUND 30 Nov. No account uses the PIN backup now (0 rows). Remove the PIN unlock and PIN-backup code so no account can depend on it again. Test: no route or page offers a PIN. DONE 30 Nov (1b13085, gov vault rules updated): PIN unlock, PIN backup and key-backup route removed; test no-pin-path; live sign-in checked.
 [ ] accord.executive_route_allowlist — FOUND 1 Dec (delete-token). Every route accepts the founder service token. Make the Executive use an allow-list of routes; item deletes (inbox, calendar, invoice, contact, card), grant-managed and reinvite-managed still accept it.
-[ ] accord.email_connect_session_check — FOUND 1 Dec. /api/email/connect has no session check; only runs if BOSLY_ENABLE_EMAIL_CONNECT=1. Add the check or delete the route.
+[x] accord.email_connect_session_check — DONE 2 Dec (40b28ea). Route and component deleted; test email-connect-guarded. Was: FOUND 1 Dec. /api/email/connect has no session check; only runs if BOSLY_ENABLE_EMAIL_CONNECT=1. Add the check or delete the route.
 [x] accord.invoice_email_escape_name — FOUND 1 Dec. The invoice email puts the client name into HTML unescaped. Escape it. DONE 1 Dec (email-escape): shared escapeHtml/textToHtml/safeUrl; every outgoing template escapes user values; javascript: logo bug closed; test emails-escape-user-text.
 [x] accord.contacts_upload_route_missing — FOUND 1 Dec. The Contacts page calls /api/contacts/upload, which does not exist. Import is broken for new customers. DONE 1 Dec (contacts-import): CSV parsed and encrypted in the browser, saved via the existing create route; Google/Outlook columns; 1 MB / 500 rows; bad rows and duplicate emails reported; test contacts-import-client-side.
 [x] accord.active_mark_done_invoice_dead — FOUND 1 Dec. Active 'Mark done and invoice' saves a draft nothing reads. DONE 1 Dec: opens the invoice pre-filled; card marked done only after the invoice saves; invoice offered only on jobs, personal reminders get plain Mark done. Jamie tested live. 3ce97b8 active: done only after the invoice saves; invoice only offered on jobs;cd83b1f active: mark done and invoice opens the invoice; event edit saves and reports errors;
