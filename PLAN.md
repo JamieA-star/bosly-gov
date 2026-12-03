@@ -4345,7 +4345,7 @@ of these closes one instance.
 
 [ ] accord.one_session_reader — FOUND 24 Nov. lib/auth/session.ts repeats lib/session.ts; only app/api/user uses it.
 
-[ ] accord.prisma_has_no_shared_user — FOUND 24 Nov. lib/prisma.ts setCurrentUserId keeps the user in one module variable shared by every request; its comment claims database RLS. Find callers; delete or prove.
+[x] accord.prisma_has_no_shared_user — FOUND 24 Nov. lib/prisma.ts setCurrentUserId keeps the user in one module variable shared by every request; its comment claims database RLS. Find callers; delete or prove. DONE 3 Dec (batch q1-q6, 7efe5c0..263e585).
 
 [x] accord.data_dir_not_in_git — DONE 29 Nov (737e774 → rewritten). .data (170 files: a calendar, email logs, activity, April session transcripts, old OAuth client secrets) untracked and ignored, kept on disk. History rewritten with git filter-repo (tree identical before and after), force-pushed; old copilot/* branches deleted on GitHub; local tags refreshed; stale stash cleared. 0 commits touching .data anywhere. Backup of the old history: ~/backups/git/bosly-1.0-before-rewrite-20261129.git (local, mode 700). Old-to-new commit map: docs/commit-map-bosly-1.0-20261129.txt. .next.backup also ignored now. Only Jamie ever had repo access.
 
@@ -4412,7 +4412,7 @@ of these closes one instance.
 [ ] accord.duress_verified — FOUND 27 Nov. DuressSettings is shown on the Security tab, but nobody has verified that a duress phrase unlocks a decoy, or what it means for a default user under Option 1. The FAQ answer was removed until it is proven.
 
 
-[ ] accord.chat_says_why_it_failed — FOUND 27 Nov. When askModel returns ok:false (not_configured, model_failed, accord_required), /api/chat logs nothing and shows the same 'I don't have a way to answer that yet' as an unknown question. Three faults hid behind that one sentence. Log the reason, and tell the user when the model is unavailable rather than unknown.
+[x] accord.chat_says_why_it_failed — FOUND 27 Nov. When askModel returns ok:false (not_configured, model_failed, accord_required), /api/chat logs nothing and shows the same 'I don't have a way to answer that yet' as an unknown question. Three faults hid behind that one sentence. Log the reason, and tell the user when the model is unavailable rather than unknown. DONE 3 Dec (batch q1-q6, 7efe5c0..263e585).
 
 [ ] ops.env_one_source — FOUND 27 Nov. pm2's saved environment overrides .env.production for any key it already holds: process.env wins in getEnvVar and in Next's env loading. The revoked CLAUDE_API_KEY and claude-sonnet-5 stayed live after the file changed. Until fixed, a secret change needs its value loaded into the shell before deploy (set -a; eval the line; restart --update-env; pm2 save). Fix: recreate the processes so secrets come only from .env.production.
 
@@ -4452,7 +4452,7 @@ of these closes one instance.
 
 [ ] accord.reply_says_sent_when_it_failed — FOUND 28 Nov (COMPOSE.md step 9). The Inbox Reply says sent even when the send fails.
 
-[ ] accord.undo_cancels_queued_email — FOUND 28 Nov (COMPOSE.md step 8). Undo cannot cancel an email queued by compose or the assistant; the compose box tells the user to ask Bosly to cancel it instead.
+[x] accord.undo_cancels_queued_email — FOUND 28 Nov (COMPOSE.md step 8). Undo cannot cancel an email queued by compose or the assistant; the compose box tells the user to ask Bosly to cancel it instead. DONE 3 Dec (batch q1-q6, 7efe5c0..263e585).
 
 [ ] accord.email_preview_modal_deleted — DECIDED 28 Nov. EmailPreviewModal is used nowhere; delete it in its own commit.
 
@@ -4483,7 +4483,7 @@ of these closes one instance.
 
 [ ] accord.mtd_submission — FINANCE B, size L. No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition. Until it exists, Bosly must not claim MTD compatibility. The honest offer is records and quarterly totals ready for an accountant or MTD software. UPDATE 29 Nov: HMRC paused new MTD IT production access for 2026/27 while it revises its access model; more info expected early 2027 (AccountingWEB, 6 Oct 2026). Needs: OAuth, fraud-prevention headers, quarterly updates AND final return, privacy policy and terms. DECISION FIRST: the server would see category totals at submission (zero-access tension). Revisit early 2027. Until then, never claim MTD compatibility.
 
-[ ] accord.terms_pension_claim — CHECK 28 Nov. The terms page lists pension contribution tracking and planning. Confirm it exists, or remove it.
+[x] accord.terms_pension_claim — CHECK 28 Nov. The terms page lists pension contribution tracking and planning. Confirm it exists, or remove it. DONE 3 Dec (batch q1-q6, 7efe5c0..263e585).
 
 
 [x] accord.founder_has_accord_in_app — DONE 28 Nov (61230a4). /me worked out hasAccord from the stored tier and the trial, without the founder rule, so the Finance pill told the founder to upgrade to Accord for transactions the server allowed. It now uses the effective tier. Evidence: the founder sees transactions.
@@ -4506,7 +4506,7 @@ of these closes one instance.
 
 [x] accord.passkey_code_deleted — DONE 29 Nov (27bfbe1 ad57ed4). Passkey code removed; /api/auth/passkey answers 410 to every method; Face ID buttons gone. Columns kept (drop later). Test passkey-removed.
 
-[ ] accord.small_audit_findings — FOUND 29 Nov. google/callback passes proto as setSession's email argument; cron/reminders uses automationSettings.findFirst() for every user; calendar update/delete fetch by id then check owner (scope in the query); messages/send, preview and undo use prisma.message but schema.prisma has no Message model; WhatsApp webhook POST has no Meta signature check; cron logs have no newline between runs.
+[ ] accord.small_audit_findings — FOUND 29 Nov. google/callback passes proto as setSession's email argument; cron/reminders uses automationSettings.findFirst() for every user; calendar update/delete fetch by id then check owner (scope in the query); messages/send, preview and undo use prisma.message but schema.prisma has no Message model; WhatsApp webhook POST has no Meta signature check; cron logs have no newline between runs. PROGRESS 3 Dec (0266579): calendar edit/delete look up by id and owner together.
 
 [x] accord.works_on_phone_and_desktop — DONE 29 Nov (17c8c88 841f14b bbc80b3 1724782 ea45a69 9c67a32 a491b22 5e15991). Audit ~/audit/MOBILE.md. Fixed every BREAKS: pinch-zoom allowed; safe areas (notch, home bar) for page, Ask Bosly, prompt, chat, banner; settings fields 16px; Inbox bar and Finance tabs wrap; invoice rows stack (Delete set apart) and line items two rows, PDF unchanged; inputs and grids shrink; briefing and Send invoice scroll, Send stays above the keyboard (visualViewport). Desktop: one centred column, settings centred, calendar capped, small day dot. Chat button dark, no glow. Also: unsafe email-HTML branch removed; EmailPreviewModal and three dead routes deleted. Jamie checked on his phone and desktop.
 
@@ -4538,7 +4538,7 @@ of these closes one instance.
 
 [ ] accord.unknown_intents_without_user_id — FOUND 29 Nov, DEFERRED by Jamie. Unanswered question shapes go to the founder pile tagged with the customer's id; the founder copilot may send them to Anthropic. Fix: drop the id. Disclosed on the privacy page meanwhile.
 
-[ ] accord.ai_small_findings — FOUND 29 Nov. askModel falls back to retired claude-3-5-sonnet-20241022 if CLAUDE_MODEL is unset (it is set in production; make the fallback current or fail loudly); Gov answer_cache calls /api/executive/cache which does not exist; lib/openai.ts and lib/analyzeTask.ts unused.
+[ ] accord.ai_small_findings — FOUND 29 Nov. askModel falls back to retired claude-3-5-sonnet-20241022 if CLAUDE_MODEL is unset (it is set in production; make the fallback current or fail loudly); Gov answer_cache calls /api/executive/cache which does not exist; lib/openai.ts and lib/analyzeTask.ts unused. PROGRESS 3 Dec (9bcd44d): no fallback to a retired model; unused OpenAI files removed.
 
 [x] accord.invoice_fixes_30nov — DONE 30 Nov. Found while sending November invoices. Client name shown instead of "[encrypted]" (placeholder from contacts API no longer passed on); contact picker in the editor; honest send errors (never a false "sent"); editable To box, corrected address saved after a good send; every line gets its own id (missing ids made one edit change all lines and delete remove all); each calendar line keeps its own appointment date; success says "Handed to your email provider for <masked>". Live check passed. November invoices sent. Commits: 5c2c4fc fix(invoices): unique line ids, per-line calendar dates, honest send wording; 8618c25 Invoices: To box editable in Send with contact picker; corrected address saved after a good send; a6137a7 Invoices: never show Sent when it failed; plain masked errors; status only after delivery; dce4856 Invoices: contact route scoped to the user in the query (test accepts the stronger form); b06214d Invoices: pick a saved contact in the editor; [encrypted] drafts fill from their contact; 0ad6f90 Fix: Create invoice from To invoice used the encrypted placeholder name and empty email; now passes the decrypted contact; refuses to save '[encrypted]'
 [x] accord.invoice_save_renumbers — saving an edited draft gives it a new number. Fix next on invoices. DONE 1 Dec: number assigned once at creation; next number continues INV-NNN (old odd numbers ignored, no 200-invoice window); edits keep the issue date; all invoice dates shown as UK dates. Jamie checked live. Commits: 1f2a4d6 invoices: dates shown as UK dates everywhere;28fead8 invoices: next number continues INV-NNN; edits keep the issue date; no 200-invoice window;ccfd5f6 invoices: number assigned once at creation; edits never change it;
