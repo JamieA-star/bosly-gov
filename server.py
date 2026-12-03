@@ -726,15 +726,18 @@ class BoslyHandler(BaseHTTPRequestHandler):
         except ValueError as e:
             self._send_json({"ok": False, "error": str(e)}, status=HTTPStatus.BAD_REQUEST)
             return
-        user_id = str(data.get("userId", "")).strip()
+        # accord.unknown_intents_without_user_id (Jamie, 3 Dec 2026): the
+        # pile holds the shape only. A userId, if one is still sent, is
+        # ignored and never stored: the founder's tools may send pile
+        # items to Anthropic.
         message = str(data.get("message", "")).strip()
         # Two kinds only: the clients' unanswered questions, and the
         # founder's own questions (the product roadmap). Anything else
         # falls back to "unanswered" — this is not a general write door.
         _kind = str(data.get("kind", "")).strip()
         kind = _kind if _kind in ("unanswered", "founder_question") else "unanswered"
-        if not user_id or not message:
-            self._send_json({"ok": False, "error": "userId, message required"}, status=HTTPStatus.BAD_REQUEST)
+        if not message:
+            self._send_json({"ok": False, "error": "message required"}, status=HTTPStatus.BAD_REQUEST)
             return
         try:
             from routers.things import save_thing
@@ -746,7 +749,7 @@ class BoslyHandler(BaseHTTPRequestHandler):
             title=message[:120],
             body=message,
             status="active",
-            tags=f"userId:{user_id}",
+            tags="",
         )
         if not r.get("ok"):
             self._send_json({"ok": False, "error": r.get("error", "save_thing failed")}, status=HTTPStatus.INTERNAL_SERVER_ERROR)

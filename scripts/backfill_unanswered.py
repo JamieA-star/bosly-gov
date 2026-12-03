@@ -16,7 +16,9 @@ for line in open(SRC, encoding="utf-8"):
     if not line:
         continue
     r = json.loads(line)
-    h = hashlib.sha1((r["ts"] + r["userId"] + r["message"]).encode()).hexdigest()[:16]
+    # Old lines carry a userId (kept in the hash so ids stay stable); new
+    # lines have none. Either way it is never stored (Jamie, 3 Dec 2026).
+    h = hashlib.sha1((r["ts"] + r.get("userId", "") + r["message"]).encode()).hexdigest()[:16]
     tag = f"backfill:{h}"
     if find_things(query=tag, limit=1)["result"]["things"]:
         skipped += 1
@@ -26,7 +28,7 @@ for line in open(SRC, encoding="utf-8"):
         title=r["message"][:120],
         body=r["message"],
         status="active",
-        tags=f"userId:{r['userId']} {tag}",
+        tags=tag,
     )
     if not res.get("ok"):
         print("FAIL", h, res.get("error")); sys.exit(1)

@@ -72,6 +72,9 @@ projects:
         - id: gov.no_stale_patchers
           severity: medium
           command: python3 checks/no_stale_patchers.py
+        - id: gov.unanswered_has_no_user
+          severity: high
+          command: python3 checks/unanswered_has_no_user.py
         - id: gov.claim_invariants
           severity: medium
           command: python3 checks/claim_invariants.py
