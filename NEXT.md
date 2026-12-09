@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-09 from PLAN.md
 
-**78 active: 9 in progress, 69 not started.**
+**79 active: 9 in progress, 70 not started.**
 
 ## Open items
 
@@ -53,6 +53,7 @@
 - [ ] ops.client_department — PART DONE 12 Nov
 - [ ] ops.cron_routes_fail_closed — md)
 - [ ] ops.crontab_matches_the_list — cron_sanity and cron_has_no_clashes compare the live crontab only against itself, so a deleted job passes both: the mail sync and…
+- [ ] ops.dependency_audit — 9 Dec: 15 unused packages removed (all 4 criticals, next-auth gone), pnpm lockfile deleted
 - [ ] ops.deploy_applies_migrations_first — Clauses 1 and 2 are closed: prisma generate now runs before the build (commit c7169f1), and the order is documented here
 - [ ] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [ ] ops.duplicate_mailbox_removed — NOTE 28 Nov
