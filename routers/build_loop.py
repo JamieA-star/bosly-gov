@@ -93,7 +93,7 @@ def _parse_question(text: str) -> Optional[Dict[str, Any]]:
     return {"question": question, "options": options}
 
 
-def run_build(name: str, max_attempts: int = 2, max_steps: int = 20, use_batch: bool = False) -> Dict[str, Any]:
+def run_build(name: str, max_attempts: int = 2, max_steps: int = 20, use_batch: Optional[bool] = None) -> Dict[str, Any]:
     """Run a build until it is done, stuck, or needs the founder.
 
     Returns the final state. The caller (a tool, or the night job) reads
@@ -105,6 +105,11 @@ def run_build(name: str, max_attempts: int = 2, max_steps: int = 20, use_batch: 
     spec = loaded["result"]["spec"]
     steps = loaded["result"]["steps"]
     state = loaded["result"]["state"]
+    # The batch choice is the policy's (build.should_batch), unless the
+    # caller says otherwise. Recorded in the log and in the result.
+    if use_batch is None:
+        use_batch = build.should_batch(steps)
+    logging.info("build %s: %d steps, %s", name, len(steps), "batch" if use_batch else "sync")
 
     if state.get("status") in ("done", "needs_founder", "stuck"):
         return {"ok": True, "result": {"state": state, "stopped": state.get("status")}}
@@ -253,4 +258,4 @@ def run_build(name: str, max_attempts: int = 2, max_steps: int = 20, use_batch: 
             break
 
     final = build.load_build(name).get("result", {}).get("state", state)
-    return {"ok": True, "result": {"state": final, "stopped": final.get("status")}}
+    return {"ok": True, "result": {"state": final, "stopped": final.get("status"), "use_batch": use_batch}}

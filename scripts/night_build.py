@@ -46,12 +46,10 @@ def main() -> int:
         print(f"{BUILD}: {state.get('status')}; nothing to do")
         return 0
 
-    # Sync by default: a batch of one request sits in a queue, and a
-    # step that waits an hour is a night that builds nothing. Batch is
-    # for a large job, not a single turn.
-    # The night build has nothing waiting on a turn: batch is half the
-    # rate. A short max_wait and the sync fallback handle a slow queue.
-    r = run_build(BUILD, use_batch=True)
+    # Batch only a long build (gov.the_batch_is_a_policy_not_a_flag): a
+    # batch of one request sits in a queue, and a step that waits an hour
+    # is a night that builds nothing. Same rule as run_build.
+    r = run_build(BUILD, use_batch=_build.should_batch(loaded["result"]["steps"]))
     st = r.get("result", {}).get("state", {})
     status = st.get("status")
 

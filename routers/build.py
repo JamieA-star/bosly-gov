@@ -189,6 +189,18 @@ def has_spec(name: str) -> bool:
         return False
 
 
+# gov.the_batch_is_a_policy_not_a_flag (9 Dec 2026). Batch is half the
+# rate but waits in a queue; a build turn is one request. Only a long
+# build (more than BATCH_MIN_STEPS steps) batches. One rule, used by
+# run_build and the night job, so the threshold is not decoration.
+BATCH_MIN_STEPS = 10
+
+
+def should_batch(steps: Optional[List[Any]]) -> bool:
+    """True when a build has more than BATCH_MIN_STEPS steps."""
+    return len(steps or []) > BATCH_MIN_STEPS
+
+
 def budget_rule(quote_pence: float) -> float:
     """Twice the quote, rounded up to the next penny.
 
