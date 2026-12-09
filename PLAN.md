@@ -495,7 +495,7 @@ THE BUILD, IN ORDER
     read until morning. THE CHECK: gov.build_has_a_spec, and the
     step-title rule is proven by the next build's usage log.
 
-[ ] gov.batch_is_for_many_turns — FOUND 5 Nov. Batch is 50% off and
+[x] gov.batch_is_for_many_turns — DONE 9 Dec (q37-gov). Sync for a 3-step build, batch for an 11-step one, the choice in the log and in run_build's result; check gov.a_long_build_batches. Was: FOUND 5 Nov. Batch is 50% off and
     designed for ASYNCHRONOUS WORK — large evaluations, bulk content,
     thousands of requests. A build turn is ONE request, and a batch of
     one is a queue of one: it waits, and the sync fallback is the
@@ -575,7 +575,7 @@ THE BUILD, IN ORDER
     step, 80p budget, ticked on the check's output. Evidence: 60906bc,
     tier 59/1 at the time; accord.invariants closed 7 Nov.
 
-[ ] gov.the_batch_is_a_policy_not_a_flag — FOUND 5 Nov. The night job sets
+[x] gov.the_batch_is_a_policy_not_a_flag — DONE 9 Dec (q37-gov). build.should_batch (more than 10 steps) decides for run_build and night_build; check gov.a_long_build_batches. Was: FOUND 5 Nov. The night job sets
     use_batch=True for every build, so a three-step build batches and the
     loop's threshold is decoration. THE FIX: should_batch(steps) in
     routers/build.py — len(steps) > 10 — called by both run_build and
@@ -768,7 +768,7 @@ THE BUILD, IN ORDER
 
 [x] ops.audit_the_footer_links_against_the_code — DONE 16 Nov. All six named errors fixed: name/hashed password and hosting providers in a001819; 'task lists' removed; the cookie table rewritten from the code — it listed two cookies that were not cookies (bosly_tracking is localStorage, bosly_analytics_consent never existed) and missed oauth_state; the two durations now match setSession's one day. The Safety and FAQ pages were rewritten earlier. REMAINING HABIT: a page that restates a mechanism will drift again — see gov.a_page_that_restates_a_mechanism_drifts.
 
-[ ] gov.a_page_that_restates_a_mechanism_drifts — FOUND 16 Nov. Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies that were not cookies. THE CHECK: every cookie name in a legal page appears in app/ or lib/ as a set() call; every duration matches the constant it comes from; and no page names a feature that no workflow or route implements.
+[ ] gov.a_page_that_restates_a_mechanism_drifts — FOUND 16 Nov. Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies that were not cookies. THE CHECK: every cookie name in a legal page appears in app/ or lib/ as a set() call; every duration matches the constant it comes from; and no page names a feature that no workflow or route implements. PROGRESS 9 Dec (q32): fewer-doors checks every cookie the privacy page names is set in the code.
 
 [ ] accord.trust_pages_true — FOUND 26 Oct (renamed 3 Dec from accord.client_side_calendar_join, a duplicate id). The four pages a customer can check you against — Privacy, Terms, Safety, Support — must be true line by line, and the first pass through Privacy found six errors: 'name and hashed password' (signup collects no name and a link signup has no password), 'task lists' (Tasks is not a pill), 'hosting providers: cloud infrastructure providers' (the box is self-hosted, and §10 says so), 'bosly_uid: 1 year' and 'bosly_session: Session' (both are 24 hours in setSession), and 'session data: 14 days of inactivity' (24 hours). None was a copywriter's mistake; each was true when written. THE AUDIT: for every factual sentence on the four pages, point at the code or a mechanism that makes it true; where there is none, cut it or qualify it. Support has no claims and is done. Safety is rewritten and true except the encryption, which is conditional and stated as such. Privacy and Terms are part-audited: §4 (AI) and §5 (sharing) are true today and §4 changes the day the product chat calls an LLM. WHEN: before launch, and again in the same commit that connects the product chat to a model — because that commit changes §4, and a privacy page that is one deploy behind is the exact failure this week was about. THE CHECK: no page states a cookie duration, a retention period, or an encryption property that the code does not have; where it can, it reads the value from the code rather than restating it.
 
@@ -3535,7 +3535,7 @@ Then add more.
     Raised 1 Oct.
 
 
-[~] accord.cross_pill_propagation — PARTIAL 2 Oct. Half (b) is done. Writes in one pill do
+[x] accord.cross_pill_propagation — DONE 9 Dec (q34). Every emitDataChanged names a kind (FinancePill sent none four times), every emitted kind has a listener, CalendarPill hears calendar, ContactsPill hears contacts; test data-events-reach. Was: PARTIAL 2 Oct. Half (b) is done. Writes in one pill do
     not update readers in another, or even elsewhere in the same
     pill, until a full page reload. Seen 30 Sept: a calendar-created
     invoice did not appear in Finance until reload (fixed with a
@@ -4262,7 +4262,7 @@ Then add more.
     locked out, so this matters before the offer grows.
 
 
-[ ] [LIVE] accord.legacy_js_audit — there is a substantial body of
+[x] accord.legacy_js_audit — DONE 9 Dec (q33). 19 dead .js files deleted (nothing imported them); robots.txt and sitemap.xml routes are now .ts; test no-stray-js; gov orphaned_routes exempts robots.txt (q33-gov). Was: there is a substantial body of
     .js code tracked in the repo alongside the .ts/.tsx source:
     app/config/*.js, app/sw-client.js, lib/imap.js, lib/user.js,
     lib/social.js, lib/social/*.js, lib/inboxStore.js,
@@ -4341,7 +4341,7 @@ of these closes one instance.
 
 [x] accord.signup_link_existing_user — DONE 26 Nov (df993a5). The home page's only link button calls signup-link, which sent nothing to an existing address: returning users could not sign in from the front door. It now sends a sign-in link, founder excluded. Evidence: +test4 signs in from a private window. Was: FOUND 24 Nov. An existing address on the signup form gets no email; it should get a sign-in link. login-link and login comments say the account is created on the click; signup-link creates it on the request.
 
-[ ] accord.fewer_doors — FOUND 24 Nov. Nine sign-in routes: signup, signup-link, signin, login, login-link, passkey, google, facebook, nextauth. Close the ones no page uses.
+[x] accord.fewer_doors — DONE 9 Dec (q32). Google sign-in (route and callback), the NextAuth stub, lib/oauth.ts, lib/nextauth.ts and lib/auth.ts authOptions removed; the privacy page no longer lists oauth_state; passkey stays a 410; test fewer-doors. Was: FOUND 24 Nov. Nine sign-in routes: signup, signup-link, signin, login, login-link, passkey, google, facebook, nextauth. Close the ones no page uses.
 
 [x] accord.one_session_reader — DONE 29 Nov (760c812). lib/auth/session.ts deleted; lib/session.ts is the only reader. Was: FOUND 24 Nov. lib/auth/session.ts repeats lib/session.ts; only app/api/user uses it.
 
@@ -4388,7 +4388,7 @@ of these closes one instance.
 
 [ ] accord.option1_part_b — OPEN 26 Nov. Opt-in zero-access, from ~/audit/OPTION1.md: B1 encrypt page shows the existing words and never makes a new key (it makes one at encrypt/page.tsx:222 today, which would make a default user's data unreadable), B2 password not PIN and no exportedKey in the blob, B3 key-backup in one transaction nulls boslyWrappedKey and publicKey and sets keyMode, B4 recovery asks for the password, B5 Settings shows default / zero-access / locked, B7 recover signs in first. Until B ships, keep /settings/encrypt away from default users.
 
-[ ] accord.option1_words_everywhere — OPEN 26 Nov. C1 changed safety and FAQ only. Still to say Option 1: docs/ACCORD.md, the welcome email, TrustDashboard, WORKING_AGREEMENT.md:132, lib/managed.ts:8, schema.prisma:69. And A5: replace the endless "Unlocking your data…" with retry or recover.
+[ ] accord.option1_words_everywhere — OPEN 26 Nov. C1 changed safety and FAQ only. Still to say Option 1: docs/ACCORD.md, the welcome email, TrustDashboard, WORKING_AGREEMENT.md:132, lib/managed.ts:8, schema.prisma:69. And A5: replace the endless "Unlocking your data…" with retry or recover. PROGRESS 9 Dec (q35): A5 done, the workspace says why it is locked and offers Try again; lib/managed.ts and schema.prisma comments say Option 1; test vault-locked-says-why. LEFT: docs/ACCORD.md and WORKING_AGREEMENT.md:132, which need Jamie's words.
 
 [x] accord.faq_is_true — DONE 27 Nov (868838a). The FAQ said free indefinitely, no external AI, a free tier after cancelling, and described a duress phrase; the safety page said backups were GPG-encrypted. Now: £25 after a seven-day trial; questions go to Claude as a shape, email rewrites send the draft; the duress answer is removed until verified; backups are not yet separately encrypted. Was: FOUND 26 Nov. The FAQ says five pills are free indefinitely (Accord is £25 after the trial), the chatbot uses no cloud AI (chat goes to Anthropic: accord.privacy_names_anthropic), and describes a duress phrase. The safety page says backups are AES-256 GPG encrypted; today's dump is a plain .sql.gz. Make every line true.
 
@@ -4548,7 +4548,7 @@ of these closes one instance.
 [x] accord.pin_accounts_check — FOUND 30 Nov (claims-1 audit). Older accounts keep a key backup locked by a 6-digit PIN; a million PINs can be tried quickly. Find which accounts have one; if only founder and test accounts, move them to the current method and remove the PIN path. PROGRESS 30 Nov: 2 accounts (founder + test), both with the raw key in publicKey and inside the backup. pin-fix-1 04feead blocks new raw keys (test no-raw-key-on-server); live sign-in checked. Still to do: clean data on both accounts; founder method decision (suggested wrapped like everyone); reset test account; old backups hold both raw keys (founder new key after first paying user). Founder has 24 words plus an offline key copy. DONE 30 Nov: founder wrapped (pin-fix-2 ffcf51f), test account deleted, verified backup taken, pin-cleanup.sql committed: raw keys 0, PIN backups 0. Founder opens data without PIN in a private window. Server key and founder key copied off the box to Jamie's Mac.
 [ ] accord.inbox_encryption_on — FOUND 30 Nov (claims-1 audit). Inbox messages are stored as plain text: the encryption code exists but the key-loading part is never switched on. Switch it on or remove it. Site wording already says inbox is not encrypted.
 [x] accord.encrypt_page_new_key_trap — FOUND 30 Nov (pin-fix-1). Any signed-in user can open /settings/encrypt and make a new key; their existing data will not open with it. Data-loss trap for customers. Fix before advertising. DONE 30 Nov (df1674b, gov 2b5e10b): setup only runs when the server confirms the account has no key; phrase registered with the server before saving; Settings never says Ready to start on a failed check; dead /signup/keys link removed; test encrypt-never-replaces-a-key; gov rule 4 now checks the real risk. Live check passed.
-[ ] accord.recover_phrase_check — FOUND 30 Nov (encrypt-trap). The recover page saves any 24 valid words without checking them against the account, and the checksum is never checked, so one wrong word gives a different key (data will not open; not lost). Own job, careful not to refuse a right phrase.
+[ ] accord.recover_phrase_check — FOUND 30 Nov (encrypt-trap). The recover page saves any 24 valid words without checking them against the account, and the checksum is never checked, so one wrong word gives a different key (data will not open; not lost). Own job, careful not to refuse a right phrase. PROGRESS 9 Dec (q36): the checksum is checked up front with a plain message (it was only checked inside deriveAESFromPhrase, as a vague error); test phrase-checksum-checked. LEFT: checking the phrase against the account.
 [x] accord.pill_palette_richer — DONE 30 Nov. Jamie's palette: Active cream #EBDAAE, Inbox dark emerald #0A4434, Calendar purple #5B3A9E, Contacts navy #1F3A6E, Finance gold #B08D3F. Full header bands tried and rejected as cheap; final look is dark cards with coloured borders, lighter shade of each hue for text, stat tiles matched. Test pill-palette. Jamie checked live. Commits: d5f751f look: back to dark cards with coloured borders; stat tiles match the palette;430247d look: richer pill palette as header bands; readable text shades; palette test;
 [x] accord.delete_route_refuses_token — FOUND 30 Nov (pin-fix-2). /api/user/delete accepts the founder service token, so that token can delete the founder account. Make it session-only, like vault-key and key-backup. DONE 1 Dec (6080b89): delete, export, password, email-connection removal and revoke-managed refuse any Authorization header; test delete-routes-session-only.
 [x] accord.remove_pin_path — FOUND 30 Nov. No account uses the PIN backup now (0 rows). Remove the PIN unlock and PIN-backup code so no account can depend on it again. Test: no route or page offers a PIN. DONE 30 Nov (1b13085, gov vault rules updated): PIN unlock, PIN backup and key-backup route removed; test no-pin-path; live sign-in checked.
