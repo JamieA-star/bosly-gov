@@ -31,7 +31,8 @@ SERVER_ONLY = [
     "api/cron",             # run by cron
     "api/billing/webhook",  # called by Stripe
     "api/health",           # called by monitoring
-    "api/auth",             # OAuth callbacks and NextAuth
+    "api/auth",             # sign-in routes; some are reached only from email links
+    "robots.txt",           # fetched by search engines (a .ts route since q33)
     "api/inbox/webhooks",   # called by email providers
     "api/internal",         # called by cron scripts
     "api/uploads",          # served to the browser directly
