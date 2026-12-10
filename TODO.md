@@ -1,6 +1,6 @@
 # TODO — generated 2026-12-10 from PLAN.md
 
-**65 active: 7 in progress, 58 not started.**
+**66 active: 7 in progress, 59 not started.**
 Parked and done items are not shown.
 
 ## In progress (7)
@@ -13,7 +13,7 @@ Parked and done items are not shown.
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [~] keep.price_cron_missing — Bosly Keep has no NOTE 10 Dec (q45): the open /api/prices route is deleted; scripts/update-prices.ts is the only way to update prices, by…  [STILL OPEN: nothing calls it — no cron line anywhere.]
 
-## Not started (58)
+## Not started (59)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -57,6 +57,7 @@ Parked and done items are not shown.
 - [ ] ops.github_cached_refs — LOW
 - [ ] ops.ico_fee — A UK controller must pay the ICO data protection fee unless exempt: tier 1 is £52 (£47 by direct debit), and the fixed penalty for not…
 - [ ] ops.inbox_encryption_migration — PARKED 12 Nov
+- [ ] ops.keep_local_and_signin — Keep has no sign-in; keep.bosly.app and gov.bosly.app are behind Cloudflare Access (login), so not open to strangers
 - [ ] ops.offsite_backup — Every backup is on the same server; a dead disk loses everything
 - [ ] ops.old_transcripts_cleaned — Gov's chat-transcript-*.jsonl files from before 82ace98 may hold customers' decrypted client names and totals, mixed with the founder's
 - [ ] ops.one_butler_capabilities_as_products — THE PRINCIPLE
