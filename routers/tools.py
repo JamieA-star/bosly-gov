@@ -754,6 +754,24 @@ def find_things(kind: str = "", status: str = "",
         return {"ok": False, "error": f"find_things raised: {e}"}
 
 
+def enquiries_open() -> Dict[str, Any]:
+    """Open consultancy enquiries (routers/enquiries.py): nothing personal."""
+    try:
+        from routers.enquiries import open_enquiries
+        return open_enquiries()
+    except Exception as e:
+        return {"ok": False, "error": f"enquiries unavailable: {e}"}
+
+
+def enquiry_mark_handled(ts: str) -> Dict[str, Any]:
+    """Mark one consultancy enquiry handled, by its ts (gov.enquiry_status_clears)."""
+    try:
+        from routers.enquiries import mark_handled
+        return mark_handled(ts, by="butler")
+    except Exception as e:
+        return {"ok": False, "error": f"enquiries unavailable: {e}"}
+
+
 def link_things(from_id: str, to_id: str,
                 relation: str = "related") -> Dict[str, Any]:
     if _link_things_impl is None:
@@ -1899,6 +1917,30 @@ TOOLS = [
             },
         },
         "fn": find_things,
+    },
+    {
+        "name": "enquiries_open",
+        "description": (
+            "The consultancy enquiries still open (not replied to, not "
+            "marked handled), oldest first: ts, business, the sender's "
+            "email domain, days waiting. Never the name, address or message."
+        ),
+        "input_schema": {"type": "object", "properties": {}},
+        "fn": enquiries_open,
+    },
+    {
+        "name": "enquiry_mark_handled",
+        "description": (
+            "Mark one consultancy enquiry handled, so it stops showing as "
+            "new. ts is the enquiry's ts from enquiries_open. Only when "
+            "the founder says so."
+        ),
+        "input_schema": {
+            "type": "object",
+            "properties": {"ts": {"type": "string", "description": "The enquiry's ts, from enquiries_open."}},
+            "required": ["ts"],
+        },
+        "fn": enquiry_mark_handled,
     },
     {
         "name": "plan_query",

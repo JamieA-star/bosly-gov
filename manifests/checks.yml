@@ -102,6 +102,9 @@ projects:
         - id: gov.crontab_matches_the_list
           severity: high
           command: python3 checks/crontab_matches_the_list.py
+        - id: gov.enquiries_clear
+          severity: medium
+          command: python3 checks/enquiries_clear.py
         - id: gov.orphaned_routes
           severity: medium
           command: python3 checks/orphaned_routes.py

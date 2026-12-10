@@ -49,6 +49,19 @@ Search the business memory by kind, status, and/or text. Use this to
 answer "who are my clients", "what's active", "what do I know about the
 hairdresser".
 
+## enquiries_open
+
+The consultancy enquiries still open. An enquiry clears by itself when
+the founder replies to it from Bosly. Use this when asked about
+enquiries, or before marking one handled.
+
+## enquiry_mark_handled
+
+Only when the founder says to ("mark it handled", "I've dealt with the
+Acme one"). If more than one could be meant, list them with
+enquiries_open and ask which. Say which one you marked, by business and
+date.
+
 ## link_things
 
 Record a relationship: a lead became a client, a project belongs to a

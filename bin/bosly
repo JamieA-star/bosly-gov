@@ -109,15 +109,29 @@ PYWQ
 fi
 ENQUIRIES_FILE="/mnt/bosly/bosly-data/.data/governor/consultancy-enquiries.jsonl"
 if [ -f "$ENQUIRIES_FILE" ]; then
-  new_enq=$(python3 - "$ENQUIRIES_FILE" <<'PYWE'
+  # Open = status "new" and not in the handled file (a reply from Bosly
+  # or the butler's enquiry_mark_handled): gov.enquiry_status_clears.
+  new_enq=$(python3 - "$ENQUIRIES_FILE" "${ENQUIRIES_FILE%.jsonl}-handled.jsonl" <<'PYWE'
 import json, sys
+done = set()
+try:
+    for line in open(sys.argv[2]):
+        try:
+            ts = json.loads(line).get("enquiry_ts")
+            if isinstance(ts, str) and ts:
+                done.add(ts)
+        except Exception:
+            pass
+except OSError:
+    pass
 n = 0
 for line in open(sys.argv[1]):
     line = line.strip()
     if not line:
         continue
     try:
-        if json.loads(line).get("status") == "new":
+        r = json.loads(line)
+        if r.get("status") == "new" and r.get("ts") not in done:
             n += 1
     except Exception:
         pass
