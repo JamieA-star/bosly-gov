@@ -1,0 +1,23 @@
+# The intended crontab for bosly_accord: one job per line, exactly as
+# `crontab -l` shows it, with every secret written as ***.
+# checks/crontab_matches_the_list.py fails when a job here is missing
+# from the live crontab, or the live crontab has a job not listed here.
+# Change the crontab and this file together.
+#
+# Source: Jamie's `crontab -l` with the secrets cut out, 10 Dec 2026
+# (~/audit/crontab-safe.txt). Not here on purpose (Jamie, 10 Dec 2026,
+# ops.night_build_and_leads_scheduled): Gov's night build and the three
+# lead-scout jobs. They cost money; they come back only when a build
+# needs them. Keep's price update is run by hand (scripts/update-prices.ts).
+#
+# Lines starting with # and blank lines are ignored. Variable lines in the
+# live crontab (NAME=value) are ignored and never printed.
+
+0 3 * * * /bin/bash /home/bosly_accord/bosly-gov/scripts/backup_full.sh >> /home/bosly_accord/backups/backup.log 2>&1
+* * * * * curl -H "x-cron-secret: ***" -s -o /dev/null "http://localhost:3100/api/cron/outbox"
+*/10 * * * * curl -H "x-cron-secret: ***" -fsS "http://127.0.0.1:3100/api/cron/sync-email" >> /home/bosly_accord/logs/cron-sync-email.log 2>&1
+5 * * * * curl -fsS -H "x-cron-secret: ***" http://127.0.0.1:3100/api/cron/reminders >> /home/bosly_accord/logs/cron-reminders.log 2>&1
+30 3 * * * cd /home/bosly_accord/bosly-gov && python3 scripts/backup_state.py >> /home/bosly_accord/logs/backup-state.log 2>&1
+0 6 * * * cd /home/bosly_accord/bosly-gov && bash -lc 'python3 runners/run_checks.py --tier slow' >> /home/bosly_accord/logs/checks-slow.log 2>&1
+0 7 * * * cd /home/bosly_accord/bosly-gov && bash -lc 'python3 runners/run_checks.py --tier fast' >> /home/bosly_accord/logs/checks-fast.log 2>&1
+15 3 * * * /usr/local/bin/bosly-monitor >> /home/bosly_accord/logs/monitor.log 2>&1

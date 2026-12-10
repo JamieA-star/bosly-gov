@@ -44,10 +44,8 @@ SERVER_ONLY = [
 DELIBERATE_NO_CALLER = [
     "api/finance/gifts",         # future feature — built, not yet wired up
     "api/finance/mtd",           # future feature
-    "api/finance/overview",      # future feature
     "api/finance/pension",       # future feature
     "api/finance/status",        # future feature
-    "api/finance/tax-position",  # future feature
     "api/account/reinvite-managed",  # the client's re-invite route, built 21 Oct;
                                      # no caller until the re-invite flow, December work
 ]

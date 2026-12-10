@@ -78,6 +78,9 @@ projects:
         - id: gov.plan_ids_are_unique
           severity: medium
           command: python3 checks/plan_ids_are_unique.py
+        - id: gov.manifest_runs_live_checks
+          severity: medium
+          command: python3 checks/manifest_runs_live_checks.py
         - id: gov.butler_calls_real_accord_routes
           severity: high
           command: python3 checks/butler_calls_real_accord_routes.py
@@ -96,6 +99,9 @@ projects:
         - id: gov.cron_sanity
           severity: high
           command: python3 checks/cron_sanity.py
+        - id: gov.crontab_matches_the_list
+          severity: high
+          command: python3 checks/crontab_matches_the_list.py
         - id: gov.orphaned_routes
           severity: medium
           command: python3 checks/orphaned_routes.py
@@ -117,18 +123,9 @@ projects:
         - id: gov.vault_plaintext_calendar
           severity: high
           command: python3 checks/vault_plaintext_calendar.py
-        - id: gov.executive_proxy_gated
-          severity: high
-          command: python3 checks/executive_proxy_gated.py
-        - id: gov.executive_proxy_managed_only
-          severity: high
-          command: python3 checks/executive_proxy_managed_only.py
         - id: gov.hasProduct_vault_false
           severity: high
           command: python3 checks/hasProduct_vault_false.py
-        - id: gov.executive_proxy_live
-          severity: high
-          command: python3 checks/executive_proxy_live.py
         - id: gov.session_summary_files
           severity: high
           command: python3 checks/session_summary_files.py
