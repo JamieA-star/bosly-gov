@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-10 from PLAN.md
 
-**69 active: 7 in progress, 62 not started.**
+**65 active: 7 in progress, 58 not started.**
 
 ## Open items
 
@@ -9,7 +9,6 @@
 - [ ] gov.build_quote_learns_from_real_builds — The quote calibrates turns-per-step from builds in the log, and the first build was not attributed (every turn said 'conversation')
 - [ ] gov.checks_name_behaviour_not_paths — Six checks went red or silent in one week because their subject moved: a route directory renamed, two routes deleted, a component split, a…
 - [ ] gov.corrections_become_checks — The founder is the tester
-- [ ] gov.enquiry_status_clears — Nothing moves a consultancy enquiry off "new": a test sent 10 Nov showed as "1 new enquiry" in every orientation for 14 days
 - [ ] gov.evolve_loop_feedback — The unknown-intents digest is live: lib/intent_classify.py labels each question bug / feature / question / other, evolve_feedback.py groups…
 - [ ] gov.ingest_summary — The founder works in a chat session as well as with the butler, and the chat writes summaries the butler never sees
 - [ ] gov.jarvis_shape — THE DESTINATION, named so the next sessions point at it and do not re-derive it
@@ -36,7 +35,6 @@
 - [ ] accord.mtd_submission — FINANCE B, size L
 - [ ] accord.option1_words_everywhere — OPEN 26 Nov
 - [ ] accord.passkey_rebuilt — PARKED 24 Nov
-- [ ] accord.recover_phrase_check — The recover page saves any 24 valid words without checking them against the account, and the checksum is never checked, so one wrong word…
 - [ ] accord.send_is_bounded — cron/outbox sent every queued email from noreply@bosly.app; it now sends through sendMail from the user's own connected mailbox, fails…
 - [ ] accord.stranger_run — before 27 Dec, once fixes settle: fresh customer account in a private window; sign up, add contact + invoice, sign in on phone; Forgot…
 - [ ] accord.the_question_log_is_the_backlog — data/llm-questions.jsonl records every shape that reached the model
@@ -44,7 +42,6 @@
 - [ ] ops.accord_manage_is_a_pa — The audit found the product: calendar, contacts, tasks, reminders and briefing are live
 - [ ] ops.backups_encrypted — backup_full.sh does no encryption; the database dumps and the env copies (now holding BOSLY_SERVER_KEY) are plain files
 - [ ] ops.client_department — PART DONE 12 Nov
-- [ ] ops.cron_routes_fail_closed — md)
 - [ ] ops.dependency_audit — 9 Dec: 15 unused packages removed (all 4 criticals, next-auth gone), pnpm lockfile deleted
 - [ ] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [ ] ops.duplicate_mailbox_removed — NOTE 28 Nov
@@ -59,7 +56,6 @@
 - [ ] ops.old_transcripts_cleaned — Gov's chat-transcript-*.jsonl files from before 82ace98 may hold customers' decrypted client names and totals, mixed with the founder's
 - [ ] ops.one_butler_capabilities_as_products — THE PRINCIPLE
 - [ ] ops.one_place_says_what_the_product_is — The old product was described in eight files — privacy, safety, terms, the FAQ three times, the layout schema, settings, billing and the…
-- [ ] ops.rate_limit_per_ip_in_memory — 200/min limit is per IP and per process memory; an office shares it
 - [ ] ops.read_the_question_log_weekly — data/llm-questions.jsonl records every shape that reached the model
 - [ ] ops.reboot_brings_bosly_back — REOPENED 27 Nov
 - [ ] ops.revoke_old_oauth_secrets — Old Google, Microsoft and Facebook OAuth client secrets were in the .data history (not the current ones)
@@ -72,4 +68,4 @@
 - [ ] ops.the_first_send — The loop is not closed until an email goes and the reply is recorded
 - [ ] ops.the_invoicing_case_study — The founder's own use, with numbers from the database: 13 invoices from 5 Oct to 3 Nov, 11 paid, 2 outstanding; 25 minutes each before…
 - [ ] ops.the_legal_check_is_built — The legal pages are true as of 39f7c9c; nothing keeps them true as the code moves
-- [ ] keep.price_cron_missing — Bosly Keep has no heartbeat
+- [ ] keep.price_cron_missing — Bosly Keep has no NOTE 10 Dec (q45): the open /api/prices route is deleted; scripts/update-prices.ts is the only way to update prices, by…
