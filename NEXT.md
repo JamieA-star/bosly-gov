@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-10 from PLAN.md
 
-**75 active: 8 in progress, 67 not started.**
+**69 active: 7 in progress, 62 not started.**
 
 ## Open items
 
@@ -14,7 +14,6 @@
 - [ ] gov.ingest_summary — The founder works in a chat session as well as with the butler, and the chat writes summaries the butler never sees
 - [ ] gov.jarvis_shape — THE DESTINATION, named so the next sessions point at it and do not re-derive it
 - [ ] gov.orientation_findable_remote — The founder wants the orientation (where things are and what is in them: the plan, the pile, the memory, the transcript, the checks, the…
-- [ ] gov.plan_has_a_status_view — The founder felt anxiety at "86 open items"
 - [ ] gov.sonnet_turns_are_decisions — The first build cost £2.98: Haiku 5.5 ran 155 turns for 26p, Sonnet ran 21 turns for 272p — 91% of the bill on 12% of the calls
 - [ ] gov.the_corpus_is_outside_git — PART DONE 7 Nov: the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245…
 - [ ] gov.the_learning_loop — DESIGN FIRST, THEN BUILD
@@ -28,7 +27,6 @@
 - [ ] accord.finance_simplified_expenses — FINANCE A7, size M
 - [ ] accord.founder_workspace_loads_slowly — Signing in to the founder account takes a long time to show data and often needs a refresh
 - [ ] accord.inbox_easy_to_scan — Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'
-- [ ] accord.inbox_encryption_on — Inbox messages are stored as plain text: the encryption code exists but the key-loading part is never switched on
 - [ ] accord.invoice_aggregates_client_appointments — The schema (invoicedAt + invoiceId on CalendarEvent and two composite indexes), a shared nextInvoiceNumber in lib/invoices/numbering.ts,…
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov
 - [ ] accord.look_parked — From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours
@@ -36,7 +34,6 @@
 - [ ] accord.mask_names_in_rewrite — The email rewrite sends the decrypted client name and business name to Anthropic
 - [ ] accord.mobile_polish_parked — From ~/audit/MOBILE.md, not done: tap sizes for transaction Edit/Delete, Contacts links, notification buttons, chat Close; tooltips that…
 - [ ] accord.mtd_submission — FINANCE B, size L
-- [ ] accord.option1_part_b — OPEN 26 Nov
 - [ ] accord.option1_words_everywhere — OPEN 26 Nov
 - [ ] accord.passkey_rebuilt — PARKED 24 Nov
 - [ ] accord.recover_phrase_check — The recover page saves any 24 valid words without checking them against the account, and the checksum is never checked, so one wrong word…
@@ -48,9 +45,7 @@
 - [ ] ops.backups_encrypted — backup_full.sh does no encryption; the database dumps and the env copies (now holding BOSLY_SERVER_KEY) are plain files
 - [ ] ops.client_department — PART DONE 12 Nov
 - [ ] ops.cron_routes_fail_closed — md)
-- [ ] ops.crontab_matches_the_list — cron_sanity and cron_has_no_clashes compare the live crontab only against itself, so a deleted job passes both: the mail sync and…
 - [ ] ops.dependency_audit — 9 Dec: 15 unused packages removed (all 4 criticals, next-auth gone), pnpm lockfile deleted
-- [ ] ops.deploy_applies_migrations_first — Clauses 1 and 2 are closed: prisma generate now runs before the build (commit c7169f1), and the order is documented here
 - [ ] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 - [ ] ops.duplicate_mailbox_removed — NOTE 28 Nov
 - [ ] ops.encryption_is_a_choice — onboarding_is_email_and_password)
@@ -60,7 +55,6 @@
 - [ ] ops.github_cached_refs — LOW
 - [ ] ops.ico_fee — A UK controller must pay the ICO data protection fee unless exempt: tier 1 is £52 (£47 by direct debit), and the fixed penalty for not…
 - [ ] ops.inbox_encryption_migration — PARKED 12 Nov
-- [ ] ops.night_build_and_leads_scheduled — DECISION 28 Nov
 - [ ] ops.offsite_backup — Every backup is on the same server; a dead disk loses everything
 - [ ] ops.old_transcripts_cleaned — Gov's chat-transcript-*.jsonl files from before 82ace98 may hold customers' decrypted client names and totals, mixed with the founder's
 - [ ] ops.one_butler_capabilities_as_products — THE PRINCIPLE
