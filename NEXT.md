@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-10 from PLAN.md
 
-**66 active: 7 in progress, 59 not started.**
+**65 active: 6 in progress, 59 not started.**
 
 ## Open items
 
@@ -69,4 +69,3 @@
 - [ ] ops.the_first_send — The loop is not closed until an email goes and the reply is recorded
 - [ ] ops.the_invoicing_case_study — The founder's own use, with numbers from the database: 13 invoices from 5 Oct to 3 Nov, 11 paid, 2 outstanding; 25 minutes each before…
 - [ ] ops.the_legal_check_is_built — The legal pages are true as of 39f7c9c; nothing keeps them true as the code moves
-- [ ] keep.price_cron_missing — Bosly Keep has no NOTE 10 Dec (q45): the open /api/prices route is deleted; scripts/update-prices.ts is the only way to update prices, by…

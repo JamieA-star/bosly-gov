@@ -1,9 +1,9 @@
 # TODO — generated 2026-12-10 from PLAN.md
 
-**66 active: 7 in progress, 59 not started.**
+**65 active: 6 in progress, 59 not started.**
 Parked and done items are not shown.
 
-## In progress (7)
+## In progress (6)
 
 - [~] gov.evolve_loop_feedback — The unknown-intents digest is live: lib/intent_classify.py labels each question bug / feature / question / other, evolve_feedback.py groups…
 - [~] gov.the_corpus_is_outside_git — PART DONE 7 Nov: the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245…
@@ -11,7 +11,6 @@ Parked and done items are not shown.
 - [~] accord.send_is_bounded — cron/outbox sent every queued email from noreply@bosly.app; it now sends through sendMail from the user's own connected mailbox, fails…  [STILL OPEN: the founder's real send test (Inbox reply and assistant email arrive from his own address).]
 - [~] ops.client_department — PART DONE 12 Nov  [STILL OPEN: the queue as a query, recording the send, recording the reply, and the suppression layer.]
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
-- [~] keep.price_cron_missing — Bosly Keep has no NOTE 10 Dec (q45): the open /api/prices route is deleted; scripts/update-prices.ts is the only way to update prices, by…  [STILL OPEN: nothing calls it — no cron line anywhere.]
 
 ## Not started (59)
 
