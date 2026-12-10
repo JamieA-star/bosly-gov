@@ -1,4 +1,4 @@
-# TODO — generated 2026-12-09 from PLAN.md
+# TODO — generated 2026-12-10 from PLAN.md
 
 **75 active: 8 in progress, 67 not started.**
 Parked and done items are not shown.

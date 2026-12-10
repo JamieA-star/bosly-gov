@@ -1,4 +1,4 @@
-# NEXT — generated 2026-12-09 from PLAN.md
+# NEXT — generated 2026-12-10 from PLAN.md
 
 **75 active: 8 in progress, 67 not started.**
 
