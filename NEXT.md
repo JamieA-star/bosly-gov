@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-11 from PLAN.md
 
-**65 active: 6 in progress, 59 not started.**
+**64 active: 6 in progress, 58 not started.**
 
 ## Open items
 
@@ -30,7 +30,6 @@
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov
 - [ ] accord.look_parked — From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours
 - [ ] accord.mailbox_signature — FEATURE 28 Nov
-- [ ] accord.mask_names_in_rewrite — The email rewrite sends the decrypted client name and business name to Anthropic
 - [ ] accord.mobile_polish_parked — From ~/audit/MOBILE.md, not done: tap sizes for transaction Edit/Delete, Contacts links, notification buttons, chat Close; tooltips that…
 - [ ] accord.mtd_submission — FINANCE B, size L
 - [ ] accord.option1_words_everywhere — OPEN 26 Nov
