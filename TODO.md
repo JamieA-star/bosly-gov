@@ -1,6 +1,6 @@
 # TODO — generated 2026-12-15 from PLAN.md
 
-**69 active: 6 in progress, 63 not started.**
+**70 active: 6 in progress, 64 not started.**
 Parked and done items are not shown.
 
 ## In progress (6)
@@ -12,7 +12,7 @@ Parked and done items are not shown.
 - [~] ops.client_department — PART DONE 12 Nov  [STILL OPEN: the queue as a query, recording the send, recording the reply, and the suppression layer.]
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 
-## Not started (63)
+## Not started (64)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -46,6 +46,7 @@ Parked and done items are not shown.
 - [ ] accord.mtd_submission — FINANCE B, size L
 - [ ] accord.option1_words_everywhere — OPEN 26 Nov
 - [ ] accord.passkey_rebuilt — PARKED 24 Nov
+- [ ] accord.receipt_pdf — IDEA 15 Dec (after launch): accept PDF receipts
 - [ ] accord.stranger_run — before 27 Dec, once fixes settle: fresh customer account in a private window; sign up, add contact + invoice, sign in on phone; Forgot…
 - [ ] accord.the_question_log_is_the_backlog — data/llm-questions.jsonl records every shape that reached the model
 - [ ] accord.trust_pages_true — client_side_calendar_join, a duplicate id)

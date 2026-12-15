@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-15 from PLAN.md
 
-**69 active: 6 in progress, 63 not started.**
+**70 active: 6 in progress, 64 not started.**
 
 ## Open items
 
@@ -39,6 +39,7 @@
 - [ ] accord.mtd_submission — FINANCE B, size L
 - [ ] accord.option1_words_everywhere — OPEN 26 Nov
 - [ ] accord.passkey_rebuilt — PARKED 24 Nov
+- [ ] accord.receipt_pdf — IDEA 15 Dec (after launch): accept PDF receipts
 - [ ] accord.send_is_bounded — cron/outbox sent every queued email from noreply@bosly.app; it now sends through sendMail from the user's own connected mailbox, fails…
 - [ ] accord.stranger_run — before 27 Dec, once fixes settle: fresh customer account in a private window; sign up, add contact + invoice, sign in on phone; Forgot…
 - [ ] accord.the_question_log_is_the_backlog — data/llm-questions.jsonl records every shape that reached the model
