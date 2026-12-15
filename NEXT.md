@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-15 from PLAN.md
 
-**65 active: 6 in progress, 59 not started.**
+**68 active: 6 in progress, 62 not started.**
 
 ## Open items
 
@@ -11,6 +11,7 @@
 - [ ] gov.corrections_become_checks — The founder is the tester
 - [ ] gov.drives_terminal_claude — IDEA 12 Dec (after launch): Gov hands plan items to the terminal Claude, collects QUEUE files and reports batches to Jamie through the…
 - [ ] gov.evolve_loop_feedback — The unknown-intents digest is live: lib/intent_classify.py labels each question bug / feature / question / other, evolve_feedback.py groups…
+- [ ] gov.hmrc_rules_watch — IDEA 15 Dec (after launch): a Bosly Gov check, not a Claude scheduled task, that compares the HMRC rules file against GOV.UK on a schedule…
 - [ ] gov.ingest_summary — The founder works in a chat session as well as with the butler, and the chat writes summaries the butler never sees
 - [ ] gov.jarvis_shape — THE DESTINATION, named so the next sessions point at it and do not re-derive it
 - [ ] gov.orientation_findable_remote — The founder wants the orientation (where things are and what is in them: the plan, the pile, the memory, the transcript, the checks, the…
@@ -25,7 +26,9 @@
 - [ ] accord.finance_amounts_encrypted — DECISION, FINANCE
 - [ ] accord.finance_more_than_one_business — FINANCE A8, size L
 - [ ] accord.finance_simplified_expenses — FINANCE A7, size M
+- [ ] accord.finance_tax_gaps — OPEN 15 Dec, Jamie chooses
 - [ ] accord.founder_workspace_loads_slowly — Signing in to the founder account takes a long time to show data and often needs a refresh
+- [ ] accord.hmrc_rules_one_file — IDEA 15 Dec (after launch): every HMRC figure Bosly uses (mileage, use of home, deadlines) in one file, each with its GOV.UK source and a…
 - [ ] accord.inbox_easy_to_scan — Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'
 - [ ] accord.invoice_aggregates_client_appointments — The schema (invoicedAt + invoiceId on CalendarEvent and two composite indexes), a shared nextInvoiceNumber in lib/invoices/numbering.ts,…
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov

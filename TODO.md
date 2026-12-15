@@ -1,6 +1,6 @@
 # TODO — generated 2026-12-15 from PLAN.md
 
-**65 active: 6 in progress, 59 not started.**
+**68 active: 6 in progress, 62 not started.**
 Parked and done items are not shown.
 
 ## In progress (6)
@@ -12,7 +12,7 @@ Parked and done items are not shown.
 - [~] ops.client_department — PART DONE 12 Nov  [STILL OPEN: the queue as a query, recording the send, recording the reply, and the suppression layer.]
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 
-## Not started (59)
+## Not started (62)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -20,6 +20,7 @@ Parked and done items are not shown.
 - [ ] gov.checks_name_behaviour_not_paths — Six checks went red or silent in one week because their subject moved: a route directory renamed, two routes deleted, a component split, a…
 - [ ] gov.corrections_become_checks — The founder is the tester
 - [ ] gov.drives_terminal_claude — IDEA 12 Dec (after launch): Gov hands plan items to the terminal Claude, collects QUEUE files and reports batches to Jamie through the…
+- [ ] gov.hmrc_rules_watch — IDEA 15 Dec (after launch): a Bosly Gov check, not a Claude scheduled task, that compares the HMRC rules file against GOV.UK on a schedule…
 - [ ] gov.ingest_summary — The founder works in a chat session as well as with the butler, and the chat writes summaries the butler never sees
 - [ ] gov.jarvis_shape — THE DESTINATION, named so the next sessions point at it and do not re-derive it
 - [ ] gov.orientation_findable_remote — The founder wants the orientation (where things are and what is in them: the plan, the pile, the memory, the transcript, the checks, the…
@@ -33,7 +34,9 @@ Parked and done items are not shown.
 - [ ] accord.finance_amounts_encrypted — DECISION, FINANCE
 - [ ] accord.finance_more_than_one_business — FINANCE A8, size L
 - [ ] accord.finance_simplified_expenses — FINANCE A7, size M
+- [ ] accord.finance_tax_gaps — OPEN 15 Dec, Jamie chooses
 - [ ] accord.founder_workspace_loads_slowly — Signing in to the founder account takes a long time to show data and often needs a refresh
+- [ ] accord.hmrc_rules_one_file — IDEA 15 Dec (after launch): every HMRC figure Bosly uses (mileage, use of home, deadlines) in one file, each with its GOV.UK source and a…
 - [ ] accord.inbox_easy_to_scan — Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov
 - [ ] accord.look_parked — From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours
