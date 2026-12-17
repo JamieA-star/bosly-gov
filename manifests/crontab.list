@@ -21,3 +21,4 @@
 0 6 * * * cd /home/bosly_accord/bosly-gov && bash -lc 'python3 runners/run_checks.py --tier slow' >> /home/bosly_accord/logs/checks-slow.log 2>&1
 0 7 * * * cd /home/bosly_accord/bosly-gov && bash -lc 'python3 runners/run_checks.py --tier fast' >> /home/bosly_accord/logs/checks-fast.log 2>&1
 15 3 * * * /usr/local/bin/bosly-monitor >> /home/bosly_accord/logs/monitor.log 2>&1
+50 * * * * cd /home/bosly_accord/bosly-gov && python3 runners/watch_jobs.py >> /home/bosly_accord/logs/watch-jobs.log 2>&1

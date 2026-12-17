@@ -99,6 +99,9 @@ projects:
         - id: gov.secrets_audit
           severity: high
           command: python3 checks/secrets_audit.py
+        - id: gov.stopped_jobs_are_told
+          severity: critical
+          command: python3 checks/stopped_jobs_are_told.py
         - id: gov.cron_has_no_clashes
           severity: medium
           command: python3 checks/cron_has_no_clashes.py
