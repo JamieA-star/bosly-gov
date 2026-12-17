@@ -4505,6 +4505,8 @@ of these closes one instance.
 
 [x] accord.coaching_page — DONE 15 Dec (q104, QUEUE-23). Jamie, 15 Dec: the consultancy page (website repair, a day rate, maintenance from 50 pounds) became AI coaching for small businesses: two hours one to one, in Brighton or online, a cheat sheet and a 30-minute follow-up, 195 pounds. One page at /coaching and /consulting (canonical /coaching), both public and in the sitemap; the enquiry form is the call to action, Book a free 15-minute call, on the same route. llms.txt says the same. THE CHECKS: test coaching-page (both addresses, the copy, the price, the form, no old wording left).
 
+[x] accord.active_three_sections — DONE 17 Dec (Jamie, q129, QUEUE-28). Active has Today, Ready to invoice (jobs from the last 30 days not on an invoice, newest first) and Coming up (7 days, Edit only), then Tasks. Today's job no longer goes when it starts. The Calendar's panel has the same Prepare invoice, for today and past jobs. An invoice made from a job is kept under the month of the work. Test active-three-sections.
+
 [x] accord.mailbox_comes_back — DONE 17 Dec (q127, QUEUE-27). One failed check, even a network fault, marked a mailbox as not working and it was never tried again. Only a refused sign-in marks it now, and it is tried every hour. Test mailbox-comes-back.
 
 [x] accord.lock_screen_ways_out — DONE 17 Dec (q114, QUEUE-26). After paying, the lock screen can check again, and asks by itself when the person comes back. Delete account opens the right place. Test lock-screen-ways-out.
