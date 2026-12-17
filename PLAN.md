@@ -4505,6 +4505,8 @@ of these closes one instance.
 
 [x] accord.coaching_page — DONE 15 Dec (q104, QUEUE-23). Jamie, 15 Dec: the consultancy page (website repair, a day rate, maintenance from 50 pounds) became AI coaching for small businesses: two hours one to one, in Brighton or online, a cheat sheet and a 30-minute follow-up, 195 pounds. One page at /coaching and /consulting (canonical /coaching), both public and in the sitemap; the enquiry form is the call to action, Book a free 15-minute call, on the same route. llms.txt says the same. THE CHECKS: test coaching-page (both addresses, the copy, the price, the form, no old wording left).
 
+[x] gov.ai_writes_need_approval — DONE 17 Dec (Jamie, q132, QUEUE-32). write_file and patch_file only propose: Gov's page shows the exact diff, and nothing is written until Jamie approves it there, once, within an hour. Folders whose files are run are refused for good. Only committed code is run, by the AI and by the daily runner. Every attempt is in the Gov report. Also closed: grep_file read any file, .env included; plan_write took any file; /fix wrote to live files before approval. Check gov.ai_writes_need_approval.
+
 [x] accord.outlook_in_the_words — DONE 17 Dec (Jamie, q131, QUEUE-30). public/llms-full.txt names Outlook, Hotmail and Live with the other mailboxes, and says work and school accounts are not supported yet. Nowhere else listed only the first four. Test words-match-the-app.
 
 [x] accord.dont_invoice — DONE 17 Dec (Jamie, q130, QUEUE-29). Ready to invoice has Don't invoice, done at once with Undo. The job leaves To invoice too. Undo is also in the Calendar's panel, at any time. Kept as invoicedAt with no invoiceId, so a job on an invoice cannot be touched. Test dont-invoice.
@@ -4679,7 +4681,7 @@ of these closes one instance.
 
 [ ] [GATED] keep.splits_and_pence — Share splits and UK prices in pence are counted right. Stage 1 (read). A split changed trades made after it; UK shares were not counted as pounds. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
-[ ] [GATED] keep.gov_ai_kept_out — Gov's AI cannot write to Keep, run its code, reach its port, or read its database or key. Stage 1 (read). Today it can write files there with no approval and run them as a test. Before the broker key goes in. In Gov. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+[ ] [GATED] keep.gov_ai_kept_out — Gov's AI cannot write to Keep, run its code, reach its port, or read its database or key. Stage 1 (read). Today it can write files there with no approval and run them as a test. Before the broker key goes in. In Gov. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027. PROGRESS 17 Dec (q132): the AI can no longer write to Keep without approval, write into its scripts at all, run uncommitted code, or read .env. LEFT: its port, and its database and README figures.
 
 [ ] [GATED] keep.paper_and_real_apart — Paper and real are fully apart, and every page says which. Stage 1 (read). The paper trades so far never mix with the real account. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
