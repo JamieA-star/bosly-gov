@@ -4505,6 +4505,8 @@ of these closes one instance.
 
 [x] accord.coaching_page — DONE 15 Dec (q104, QUEUE-23). Jamie, 15 Dec: the consultancy page (website repair, a day rate, maintenance from 50 pounds) became AI coaching for small businesses: two hours one to one, in Brighton or online, a cheat sheet and a 30-minute follow-up, 195 pounds. One page at /coaching and /consulting (canonical /coaching), both public and in the sitemap; the enquiry form is the call to action, Book a free 15-minute call, on the same route. llms.txt says the same. THE CHECKS: test coaching-page (both addresses, the copy, the price, the form, no old wording left).
 
+[x] accord.outlook_in_the_words — DONE 17 Dec (Jamie, q131, QUEUE-30). public/llms-full.txt names Outlook, Hotmail and Live with the other mailboxes, and says work and school accounts are not supported yet. Nowhere else listed only the first four. Test words-match-the-app.
+
 [x] accord.dont_invoice — DONE 17 Dec (Jamie, q130, QUEUE-29). Ready to invoice has Don't invoice, done at once with Undo. The job leaves To invoice too. Undo is also in the Calendar's panel, at any time. Kept as invoicedAt with no invoiceId, so a job on an invoice cannot be touched. Test dont-invoice.
 
 [x] accord.active_three_sections — DONE 17 Dec (Jamie, q129, QUEUE-28). Active has Today, Ready to invoice (jobs from the last 30 days not on an invoice, newest first) and Coming up (7 days, Edit only), then Tasks. Today's job no longer goes when it starts. The Calendar's panel has the same Prepare invoice, for today and past jobs. An invoice made from a job is kept under the month of the work. Test active-three-sections.
