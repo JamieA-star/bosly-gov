@@ -16,7 +16,8 @@ calibration. When False, a breach exits 1. A CHECK THAT CANNOT BE
 EVALUATED (no DATABASE_URL, DB unreachable, non-numeric output) ALWAYS
 EXITS 1 — an unevaluated invariant is not a passing invariant.
 
-DATABASE_URL is read from the environment only. No file fallback.
+DATABASE_URL comes from lib/db_url.py: the environment, then the app's
+.env.production, because cron starts the runner without it (q112).
 
 Run:
     python3 checks/hasProduct_vault_false.py
@@ -26,6 +27,9 @@ from __future__ import annotations
 import os
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from lib.db_url import database_url  # noqa: E402
 
 REPORT_ONLY = True
 
@@ -43,9 +47,9 @@ def main() -> int:
     print("Invariant: no vault user has an enabled ProductToggle")
     print("-" * 52)
 
-    db_url = os.environ.get("DATABASE_URL", "").strip()
+    db_url = database_url()
     if not db_url:
-        print("  COULD NOT EVALUATE: DATABASE_URL is not set in the environment")
+        print("  COULD NOT EVALUATE: no DATABASE_URL in the environment or .env.production")
         print("")
         print("SUMMARY: COULD NOT EVALUATE (hard fail)")
         print("")

@@ -6,12 +6,16 @@ Step 2 of accord.invoices_organised_by_month. The route
 (app/api/invoices/months/route.ts) groups a user's invoices by
 calendar month with:
 
-    SELECT to_char(date_trunc('month', "issueDate"), 'YYYY-MM') AS month,
+    SELECT COALESCE("workMonth", to_char(date_trunc('month', "issueDate"), 'YYYY-MM')) AS month,
            count(*) AS count
     FROM "Invoice"
     WHERE "userId" = <uid>
-GROUP BY to_char(date_trunc('month', "issueDate"), 'YYYY-MM')
+    GROUP BY the same expression
     ORDER BY 1 DESC
+
+the work month, or the issue month when there is none. Until q112 this
+check grouped by the issue month alone. It also reads the route and fails
+if the rule there has changed.
 
 This check proves that grouping against the real database, two ways,
 for a real user (the one with the most invoices, so the check
@@ -19,7 +23,7 @@ exercises real buckets rather than an empty or single-row case):
 
   1. MIRROR — the route's own query, run directly.
   2. INDEPENDENT — the same grouping computed a different way
-     (EXTRACT(YEAR/MONTH) + lpad, not date_trunc/to_char), so a bug
+     (CASE, EXTRACT and lpad, not COALESCE/date_trunc/to_char), so a bug
      shared between the route and a copy-pasted check would not
      hide behind agreement with itself.
 
@@ -34,8 +38,8 @@ breach exits 1. A CHECK THAT CANNOT BE EVALUATED (no DATABASE_URL,
 DB unreachable, no invoices, malformed output) ALWAYS EXITS 1 — an
 unevaluated invariant is not a passing invariant.
 
-DATABASE_URL is read from the environment only. There is no file
-fallback: one source of truth, and it is the one the runner carries.
+DATABASE_URL comes from lib/db_url.py: the environment, then the app's
+.env.production, because cron starts the runner without it (q112).
 
 Run:
     python3 checks/invoices_months_list.py
@@ -46,6 +50,9 @@ import os
 import re
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from lib.db_url import database_url  # noqa: E402
 
 REPORT_ONLY = True
 
@@ -63,23 +70,29 @@ FROM "Invoice"
 WHERE "userId" = '%(uid)s';
 """
 
-# Mirrors app/api/invoices/months/route.ts exactly.
-MIRROR_SQL = """
-SELECT to_char(date_trunc('month', "issueDate"), 'YYYY-MM') || '|' || count(*)
+ACCORD_ROOT = os.environ.get("ACCORD_ROOT", "/home/bosly_accord/bosly-1.0")
+ROUTE = os.path.join(ACCORD_ROOT, "app", "api", "invoices", "months", "route.ts")
+
+# As app/api/invoices/months/route.ts has it, in both SELECT and GROUP BY.
+ROUTE_MONTH = """COALESCE("workMonth", to_char(date_trunc('month', "issueDate"), 'YYYY-MM'))"""
+
+MIRROR_SQL = f"""
+SELECT {ROUTE_MONTH} || '|' || count(*)
 FROM "Invoice"
 WHERE "userId" = '%(uid)s'
-GROUP BY to_char(date_trunc('month', "issueDate"), 'YYYY-MM')
+GROUP BY {ROUTE_MONTH}
 ORDER BY 1 DESC;
 """
 
-# Computed a different way: EXTRACT + lpad, not date_trunc/to_char.
-INDEPENDENT_SQL = """
-SELECT (lpad(EXTRACT(YEAR FROM "issueDate")::text, 4, '0') || '-' ||
-        lpad(EXTRACT(MONTH FROM "issueDate")::text, 2, '0')) || '|' || count(*)
+# Computed a different way: CASE, EXTRACT and lpad.
+OTHER_MONTH = """CASE WHEN "workMonth" IS NOT NULL THEN "workMonth"
+  ELSE lpad(EXTRACT(YEAR FROM "issueDate")::text, 4, '0') || '-' || lpad(EXTRACT(MONTH FROM "issueDate")::text, 2, '0') END"""
+
+INDEPENDENT_SQL = f"""
+SELECT ({OTHER_MONTH}) || '|' || count(*)
 FROM "Invoice"
 WHERE "userId" = '%(uid)s'
-GROUP BY (lpad(EXTRACT(YEAR FROM "issueDate")::text, 4, '0') || '-' ||
-          lpad(EXTRACT(MONTH FROM "issueDate")::text, 2, '0'))
+GROUP BY ({OTHER_MONTH})
 ORDER BY 1 DESC;
 """
 
@@ -109,9 +122,22 @@ def main() -> int:
     print("Invariant: GET /api/invoices/months lists YYYY-MM with counts")
     print("-" * 52)
 
-    db_url = os.environ.get("DATABASE_URL", "").strip()
+    try:
+        with open(ROUTE, encoding="utf-8") as f:
+            same_rule = f.read().count(ROUTE_MONTH) == 2
+    except OSError:
+        same_rule = False
+    if not same_rule:
+        print("  FAIL: app/api/invoices/months/route.ts no longer groups by workMonth, then issueDate.")
+        print("  This check tests that rule: bring it up to date with the route.")
+        print("")
+        print("SUMMARY: FAIL")
+        print("")
+        return 1
+
+    db_url = database_url()
     if not db_url:
-        print("  COULD NOT EVALUATE: DATABASE_URL is not set in the environment")
+        print("  COULD NOT EVALUATE: no DATABASE_URL in the environment or .env.production")
         print("")
         print("SUMMARY: COULD NOT EVALUATE (hard fail)")
         print("")
