@@ -595,7 +595,7 @@ class BoslyHandler(BaseHTTPRequestHandler):
         return mine and self.headers.get("X-Bosly-Gov") == "1" and self.headers.get("Sec-Fetch-Site", "same-origin") == "same-origin"
 
     def handle_api_writes(self, action: str) -> None:
-        """What the AI wants to write (q132): the list, approve one, deny one."""
+        """What the AI wants to write (q132) or send (q135): the list, approve one, deny one."""
         if not self._from_this_page():
             self._send_json({"ok": False, "error": "Open Gov's own page for this."}, status=HTTPStatus.FORBIDDEN)
             return
@@ -611,7 +611,7 @@ class BoslyHandler(BaseHTTPRequestHandler):
             self._send_json({"ok": False, "error": str(e)}, status=HTTPStatus.BAD_REQUEST)
         except Exception as e:
             logging.exception("writes %s failed: %s", action, e)
-            self._send_json({"ok": False, "error": "That did not work. Look at the file before you try again."}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
+            self._send_json({"ok": False, "error": "That did not work. Check before you try again."}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
 
     def handle_api_metrics(self) -> None:
         if get_metrics is None:

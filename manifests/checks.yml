@@ -93,6 +93,9 @@ projects:
         - id: gov.ai_writes_need_approval
           severity: critical
           command: python3 checks/ai_writes_need_approval.py
+        - id: gov.ai_emails_need_approval
+          severity: critical
+          command: python3 checks/ai_emails_need_approval.py
         - id: gov.secrets_audit
           severity: high
           command: python3 checks/secrets_audit.py

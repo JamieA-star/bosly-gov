@@ -11,6 +11,7 @@ that cannot be recorded does not happen.
 
 import json
 import os
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -18,8 +19,13 @@ REPORTS_ROOT = Path("/mnt/bosly/bosly-data/reports")
 NAME = "ai-attempts.jsonl"
 
 
+def mask_addresses(text: str) -> str:
+    """j***@example.com: enough to know which one, not the address."""
+    return re.sub(r"([\w.+!#$%&'*/=?^`{|}~-])[\w.+!#$%&'*/=?^`{|}~-]*@", r"\1***@", str(text))
+
+
 def log_attempt(kind: str, outcome: str, target: str, why: str = "", **facts) -> None:
-    """kind: write, run or read. outcome: refused, waiting, approved, denied, started, passed, failed."""
+    """kind: write, email, run or read. outcome: refused, waiting, approved, denied, started, passed, failed."""
     now = datetime.now(timezone.utc)
     day = REPORTS_ROOT / now.strftime("%Y-%m-%d")
     day.mkdir(parents=True, exist_ok=True)

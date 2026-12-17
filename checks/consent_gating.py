@@ -166,6 +166,9 @@ if CONSENT.exists():
             f"{fn} only proposes: propose_write, and no write of its own",
             "return propose_write(" in body and not re.search(r"\.write_|open\s*\(|os\.replace", body),
         )
+    m = re.search(r"def send_email\(.*?(?=\n# ---)", tools, re.DOTALL)
+    check("send_email only proposes: propose_email, and no mail server of its own (q135)",
+          bool(m) and "return propose_email(" in m.group(0) and not re.search(r"alert|smtp|confirmed", m.group(0)))
     others = [py.name for py in ROUTERS.glob("*.py") if py.name != "consent_store.py" and "approve_write" in py.read_text(encoding="utf-8")]
     check("no router can approve a write; only Gov's page can", others == [], ", ".join(others))
 

@@ -18,7 +18,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from lib.ai_log import log_attempt
+from lib.ai_log import log_attempt, mask_addresses
 
 PENDING_DIR = Path("/mnt/bosly/bosly-data/governor/pending")
 PENDING_FILE = PENDING_DIR / "pending.json"
@@ -477,6 +477,15 @@ def deny_pending_action(token: str) -> Dict[str, Any]:
 # exact text that will be written. Nothing is written until it is approved,
 # once, with its token. The token is never given to the model.
 
+# bosly-lockdown (bin/bosly-lockdown, q137) leaves this while Bosly is locked:
+# nothing is written or sent, approved or not.
+LOCK_FLAG = Path("/mnt/bosly/bosly-data/.data/governor/lockdown.flag")
+LOCKED = "Bosly is locked down. Unlock it first: bosly-lockdown --unlock"
+EMAIL_LOG = Path("/mnt/bosly/bosly-data/.data/governor/email-sends.jsonl")
+MAX_EMAIL_CHARS = 50_000
+# One plain address. No list, no name in front, nothing a mail server could
+# read as a second address.
+ONE_ADDRESS = re.compile(r"[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@(?:[A-Za-z0-9-]+\.)+[A-Za-z0-9-]{2,}")
 WRITE_TTL_MINUTES = 60
 MAX_WAITING = 20
 MAX_REVIEW_BYTES = 400_000
@@ -522,7 +531,7 @@ def _read_write(wid: str) -> Optional[Dict[str, Any]]:
         if datetime.fromisoformat(d["expires_at"]) > _now():
             return d
         os.unlink(f)
-        log_attempt("write", "expired", d["path"], "nobody approved it in time", id=wid)
+        log_attempt(d.get("kind", "write"), "expired", mask_addresses(d["path"]), "nobody approved it in time", id=wid)
     except (OSError, ValueError, KeyError, TypeError):
         pass
     return None
@@ -532,7 +541,7 @@ def list_writes() -> List[Dict[str, Any]]:
     """What is waiting, oldest first, with the exact diff. For Gov's page only."""
     found = [_read_write(f.stem) for f in _writes_dir().glob("*.json")]
     keep = ("id", "token", "path", "new_file", "diff", "diff_sha", "created_at", "expires_at", "added", "removed")
-    return sorted(({k: d[k] for k in keep} for d in found if d), key=lambda d: d["created_at"])
+    return sorted(({**{k: d[k] for k in keep}, "kind": d.get("kind", "write")} for d in found if d), key=lambda d: d["created_at"])
 
 
 def propose_write(path: str, content: str) -> Dict[str, Any]:
@@ -579,6 +588,63 @@ def propose_write(path: str, content: str) -> Dict[str, Any]:
     }
 
 
+def propose_email(to: str, subject: str, body: str) -> Dict[str, Any]:
+    """Keep an email for Jamie to look at (q135). Sends nothing."""
+    to, subject = str(to or "").strip(), str(subject or "").strip()
+    if not ONE_ADDRESS.fullmatch(to):
+        return {"ok": False, "error": f"{to!r} is not one valid email address"}
+    if not subject or re.search(r"[\r\n]", subject):
+        return {"ok": False, "error": "subject is required, on one line"}
+    if not isinstance(body, str) or not body.strip():
+        return {"ok": False, "error": "body is empty"}
+    if len(body) > MAX_EMAIL_CHARS:
+        return {"ok": False, "error": f"body is {len(body)} characters (max {MAX_EMAIL_CHARS})"}
+    shown = "\n".join([f"To: {to}", f"Subject: {_plain(subject)}", "", *(_plain(x) for x in body.replace("\r\n", "\n").split("\n"))])
+    # What was read is what is sent: the fingerprint covers the real text too.
+    sha = _sha(json.dumps([to, subject, body, shown]).encode("utf-8"))
+    waiting = list_writes()
+    same = next((w for w in waiting if w["diff_sha"] == sha), None)
+    if same is None and len(waiting) >= MAX_WAITING:
+        return {"ok": False, "error": f"{MAX_WAITING} things are already waiting for Jamie. Ask for those first."}
+    wid = same["id"] if same else secrets.token_hex(8)
+    if same is None:
+        now = _now()
+        log_attempt("email", "waiting", mask_addresses(to), id=wid)
+        _atomic_write_json(_writes_dir() / f"{wid}.json", {
+            "kind": "email", "id": wid, "token": secrets.token_urlsafe(32), "path": f"Email to {to}", "new_file": False,
+            "to": to, "subject": subject, "body": body, "diff": shown, "diff_sha": sha, "added": 0, "removed": 0,
+            "created_at": now.isoformat(), "expires_at": (now + timedelta(minutes=WRITE_TTL_MINUTES)).isoformat(),
+        })
+    return {
+        "ok": False, "waiting": True,
+        "error": f"{WAITING}. Nothing has been sent. Jamie reads the whole email on Gov's page and sends or "
+                 "denies it there. Do not try again and do not say it is sent.",
+        "result": {"id": wid, "to": to},
+    }
+
+
+def _send_approved(d: Dict[str, Any]) -> Dict[str, Any]:
+    """Send one approved email. Only approve_write calls this, after the claim."""
+    from lib.alert import send_email
+    log_attempt("email", "approved", mask_addresses(d["to"]), id=d["id"])
+    status, why = "sent", ""
+    try:
+        send_email(to=d["to"], subject=d["subject"], body=d["body"])
+    except Exception as e:
+        status, why = "failed", type(e).__name__
+    try:
+        EMAIL_LOG.parent.mkdir(parents=True, exist_ok=True)
+        with EMAIL_LOG.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": _now_iso(), "to": d["to"], "subject": d["subject"], "body_chars": len(d["body"]),
+                                "body": d["body"], "status": status, "detail": why}) + "\n")
+    except OSError:
+        pass  # the approval is already in the day's report
+    if status == "failed":
+        log_attempt("email", "failed", mask_addresses(d["to"]), why, id=d["id"])
+        return {"ok": False, "error": f"The mail server did not take it ({why}). It has probably not gone. Ask for it again to retry.", "path": d["path"]}
+    return {"ok": True, "sent": True, "path": d["path"]}
+
+
 def _claim_write(wid: str, token: str) -> Optional[Dict[str, Any]]:
     """Take a proposal, once. The second of two presses gets None."""
     d = _read_write(wid)
@@ -591,33 +657,38 @@ def _claim_write(wid: str, token: str) -> Optional[Dict[str, Any]]:
     return d
 
 
-NOT_WAITING = "That is not waiting any more: it was used, denied or too old. Nothing was written."
+NOT_WAITING = "That is not waiting any more: it was used, denied or too old. Nothing was written or sent."
 
 
 def deny_write(wid: str, token: str) -> Dict[str, Any]:
     d = _claim_write(wid, token)
     if not d:
         return {"ok": False, "error": NOT_WAITING}
-    log_attempt("write", "denied", d["path"], id=wid)
+    log_attempt(d.get("kind", "write"), "denied", mask_addresses(d["path"]), id=wid)
     return {"ok": True, "denied": True, "path": d["path"]}
 
 
 def approve_write(wid: str, token: str, diff_sha: str) -> Dict[str, Any]:
-    """Write one approved file. Everything is checked again: time has passed.
+    """Write one approved file, or send one approved email. Everything is checked again: time has passed.
 
     diff_sha is the fingerprint of the diff that was on the page, so what is
     written is what was read.
     """
+    if LOCK_FLAG.exists():
+        return {"ok": False, "error": LOCKED}
     d = _claim_write(wid, token)
     if not d:
         return {"ok": False, "error": NOT_WAITING}
+    email = d.get("kind") == "email"
 
     def refuse(why: str) -> Dict[str, Any]:
-        log_attempt("write", "refused", d["path"], why, id=wid)
-        return {"ok": False, "error": f"Nothing was written: {why}", "path": d["path"]}
+        log_attempt("email" if email else "write", "refused", mask_addresses(d["path"]), why, id=wid)
+        return {"ok": False, "error": f"Nothing was {'sent' if email else 'written'}: {why}", "path": d["path"]}
 
     if not hmac.compare_digest(str(d["diff_sha"]).encode(), str(diff_sha or "").encode()):
-        return refuse("the diff on the page was not this one. Look again.")
+        return refuse("what was on the page was not this one. Look again.")
+    if email:
+        return _send_approved(d)
     target = Path(d["path"])
     ok, reason = _is_allowed_path(d["path"])
     if not ok or target.resolve() != target:

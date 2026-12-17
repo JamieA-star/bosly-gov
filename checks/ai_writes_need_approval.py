@@ -77,7 +77,7 @@ def main() -> int:
     for r in repos:
         git(r, "init", "-q"); git(r, "add", "-A"); git(r, "commit", "-qm", "base")
 
-    store.PENDING_DIR = base / "pending"
+    store.PENDING_DIR, store.LOCK_FLAG = base / "pending", base / "lock"
     store.ALLOWED_WRITE_ROOTS = repos
     ai_log.REPORTS_ROOT = runner.REPORTS_ROOT = base / "reports"
     runner.GOV_ROOT = gov

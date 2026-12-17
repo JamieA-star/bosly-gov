@@ -63,6 +63,7 @@ if os.path.exists(_ENV_FILE):
 
 # The tools registry. Imported once, at the top.
 sys.path.insert(0, "/home/bosly_accord/bosly-gov")
+from lib.ai_log import mask_addresses
 from routers.tools import TOOLS, dispatch  # noqa: E402
 
 # ---------------------------------------------------------------------------
@@ -698,7 +699,7 @@ def run_with_tools(
                 _u.get("output_tokens", "?"),
                 _u.get("cache_read_input_tokens", "?"),
                 _u.get("cache_creation_input_tokens", "?"),
-                json.dumps(args, default=str)[:120],
+                mask_addresses(json.dumps(args, default=str))[:120],
             )
             result_for_model = _truncate_for_model(result)
 

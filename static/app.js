@@ -602,12 +602,13 @@ async function streamChatMessage(message, onContext, onToken, onDone) {
 
   function writeCard(w) {
     const card = el("div", null, "write");
-    card.appendChild(el("h2", w.new_file ? "Bosly wants to add a file" : "Bosly wants to change a file"));
+    const email = w.kind === "email";
+    card.appendChild(el("h2", email ? "Bosly wants to send an email" : w.new_file ? "Bosly wants to add a file" : "Bosly wants to change a file"));
     card.appendChild(el("p", w.path));
-    card.appendChild(el("p", w.added + " line(s) added, " + w.removed + " removed. Nothing is written yet. Waits until " + formatTime(w.expires_at) + "."));
+    card.appendChild(el("p", (email ? "It goes from Bosly's address. Nothing is sent yet." : w.added + " line(s) added, " + w.removed + " removed. Nothing is written yet.") + " Waits until " + formatTime(w.expires_at) + "."));
     const pre = el("pre");
     w.diff.split("\n").forEach((line, i) => {
-      const cls = i < 2 || line.startsWith("@@") ? "at" : line.startsWith("+") ? "add" : line.startsWith("-") ? "del" : "";
+      const cls = email ? "" : i < 2 || line.startsWith("@@") ? "at" : line.startsWith("+") ? "add" : line.startsWith("-") ? "del" : "";
       pre.appendChild(el("span", line + "\n", cls));
     });
     card.appendChild(pre);
@@ -617,14 +618,14 @@ async function streamChatMessage(message, onContext, onToken, onDone) {
       try {
         const r = await fetch("/gov/api/writes/" + action, { method: "POST", headers: GOV, body: JSON.stringify({ id: w.id, token: w.token, diff_sha: w.diff_sha }) });
         const d = await r.json();
-        addMessage("system", d.ok ? (action === "approve" ? "Written: " : "Denied, not written: ") + w.path : safeText(d.error));
+        addMessage("system", d.ok ? (action === "approve" ? (email ? "Sent: " : "Written: ") : email ? "Denied, not sent: " : "Denied, not written: ") + w.path : safeText(d.error));
       } catch {
-        addMessage("system", "Gov did not answer. Check the file before you try again: " + w.path);
+        addMessage("system", (email ? "Gov did not answer. It may have gone. Do not send it again before you check: " : "Gov did not answer. Check the file before you try again: ") + w.path);
       }
       writesShown = null;
       loadWrites();
     };
-    for (const [label, action, cls] of [["Deny", "deny", "btn"], ["Approve and write", "approve", "btn active"]]) {
+    for (const [label, action, cls] of [["Deny", "deny", "btn"], [email ? "Send" : "Approve and write", "approve", "btn active"]]) {
       const b = el("button", label, cls);
       b.type = "button";
       b.addEventListener("click", answer(action));

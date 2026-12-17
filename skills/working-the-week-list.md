@@ -20,7 +20,8 @@ list", "draft this week's emails", or similar:
        template.
      - Send the draft to the founder with send_draft_to_me, and say
        which business it is for.
-     - Only send_email with confirmed=True after the founder says yes.
+     - Only call send_email after the founder says yes. It waits on
+       Gov's page, where they read it and press Send.
 
    ROUTE = "contact_page" (website, but no email found):
      - Do NOT draft an email; there is no address.
@@ -59,9 +60,9 @@ in the brief and do not cite the company details in a draft.
    - Send the draft to the founder with send_draft_to_me.
 4. Then tell the founder: "10 drafts sent to your phone. Say
    'send them' to send all, or name the ones to send."
-5. Only call send_email with confirmed=True after the founder's
-   explicit yes. One confirmation covers the batch if they say
-   "send them all"; a named list covers those only.
+5. Only call send_email after the founder's explicit yes, once per
+   email. "Send them all" covers the batch; a named list covers those
+   only. Each one then waits on Gov's page for them to press Send.
 
 Do not invent a business's details. If a row is thin (no CH match,
 no address), say so in the draft note to the founder.

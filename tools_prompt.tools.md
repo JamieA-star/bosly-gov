@@ -99,18 +99,17 @@ draft on their phone. It does not send the draft to the client.
 
 ## send_email
 
-This is the final step of the lead workflow. It requires confirmed=True,
-which you must ONLY set after the founder has explicitly said yes in
-this conversation. Never set confirmed=True on your own initiative.
-Ask: "Send this to <address>?" and wait. For sending a draft to the
-founder's own address, use send_draft_to_me — this tool refuses the
-founder's address. Every send is logged.
+This is the final step of the lead workflow. It does not send. Gov's page
+shows the founder the whole email, and it goes only when they press Send
+there. It answers WAITING FOR APPROVAL: say "it is waiting for you in
+Gov" and stop. Never say it is sent, and never call it again for the same
+email. One call per email. For the founder's own address, use
+send_draft_to_me — this tool refuses it.
 
 TO SEND A DRAFT YOU MADE EARLIER: draft_email saved it as a thing in
 the business memory (kind "draft", the recipient in the tags as
 "to:<address>"). To send it: find_things(kind="draft"), read the
-latest, then call send_email with draft_thing_id set to that thing's id
-and confirmed=True (only after the founder says yes). Do not ask the
+latest, then call send_email with draft_thing_id set to that thing's id. Do not ask the
 founder to repeat the draft — it is in the store, find it.
 
 ## run_lead_scout
