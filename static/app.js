@@ -586,6 +586,67 @@ async function streamChatMessage(message, onContext, onToken, onDone) {
     }
   }
 
+  // ---- What the AI wants to write (q132) ------------------------------
+  // Nothing is written until Approve is pressed here. textContent only: a
+  // diff is never read as HTML.
+  const writesBox = document.getElementById("writes");
+  const GOV = { "Content-Type": "application/json", "X-Bosly-Gov": "1" };
+  let writesShown = null;
+
+  function el(tag, text, cls) {
+    const n = document.createElement(tag);
+    if (text != null) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  }
+
+  function writeCard(w) {
+    const card = el("div", null, "write");
+    card.appendChild(el("h2", w.new_file ? "Bosly wants to add a file" : "Bosly wants to change a file"));
+    card.appendChild(el("p", w.path));
+    card.appendChild(el("p", w.added + " line(s) added, " + w.removed + " removed. Nothing is written yet. Waits until " + formatTime(w.expires_at) + "."));
+    const pre = el("pre");
+    w.diff.split("\n").forEach((line, i) => {
+      const cls = i < 2 || line.startsWith("@@") ? "at" : line.startsWith("+") ? "add" : line.startsWith("-") ? "del" : "";
+      pre.appendChild(el("span", line + "\n", cls));
+    });
+    card.appendChild(pre);
+    const row = el("div", null, "row");
+    const answer = (action) => async () => {
+      row.querySelectorAll("button").forEach((b) => (b.disabled = true));
+      try {
+        const r = await fetch("/gov/api/writes/" + action, { method: "POST", headers: GOV, body: JSON.stringify({ id: w.id, token: w.token, diff_sha: w.diff_sha }) });
+        const d = await r.json();
+        addMessage("system", d.ok ? (action === "approve" ? "Written: " : "Denied, not written: ") + w.path : safeText(d.error));
+      } catch {
+        addMessage("system", "Gov did not answer. Check the file before you try again: " + w.path);
+      }
+      writesShown = null;
+      loadWrites();
+    };
+    for (const [label, action, cls] of [["Deny", "deny", "btn"], ["Approve and write", "approve", "btn active"]]) {
+      const b = el("button", label, cls);
+      b.type = "button";
+      b.addEventListener("click", answer(action));
+      row.appendChild(b);
+    }
+    card.appendChild(row);
+    return card;
+  }
+
+  async function loadWrites() {
+    try {
+      const r = await fetch("/gov/api/writes", { headers: GOV });
+      const d = await r.json();
+      if (!d.ok) return;
+      // Redrawn only when the list changes, so a card never moves under a finger.
+      const now = d.writes.map((w) => w.id).join();
+      if (now === writesShown) return;
+      writesShown = now;
+      writesBox.replaceChildren(...d.writes.map(writeCard));
+    } catch {}
+  }
+
   async function onSubmit(e) {
     e.preventDefault();
     if (waiting) return;
@@ -652,6 +713,7 @@ async function streamChatMessage(message, onContext, onToken, onDone) {
       hideThinking();
       setWaiting(false);
       chatInput.focus();
+      loadWrites();
     }
   }
 
@@ -703,6 +765,8 @@ async function streamChatMessage(message, onContext, onToken, onDone) {
     renderChat();
     renderSaved();
     bind();
+    loadWrites();
+    setInterval(loadWrites, 10000);
     await checkHealth();
     chatInput.focus();
     if (!messageHistory.length) {

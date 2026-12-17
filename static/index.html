@@ -248,6 +248,16 @@
     }
     .send:disabled { opacity: .6; cursor: default; }
 
+    .writes { display: flex; flex-direction: column; gap: 12px; max-height: 60vh; overflow: auto; }
+    .writes:empty { display: none; }
+    .write { background: #17120b; border: 1px solid #f59e0b66; border-radius: var(--radius); padding: 14px 16px; }
+    .write h2 { margin: 0 0 4px; font-size: 1rem; color: #fbbf24; }
+    .write p { margin: 0 0 8px; overflow-wrap: anywhere; }
+    .write pre { max-height: 40vh; background: #0a0a0a; border: 1px solid var(--line); border-radius: 8px; padding: 10px; white-space: pre; }
+    .write .add { color: #34d399; } .write .del { color: #f87171; } .write .at { color: var(--muted); }
+    .write .row { display: flex; gap: 10px; margin-top: 10px; }
+    .write button { min-height: 44px; }
+
     .saved-empty { color: var(--muted); padding: 8px 4px; }
 
     @media (max-width: 640px) {
@@ -268,6 +278,9 @@
       <div id="statusText" class="status-text" aria-live="polite">Connecting</div>
     </header>
 
+    <!-- Files the AI wants to write. Empty means nothing is waiting. -->
+    <div id="writes" class="writes" role="region" aria-label="Waiting for your approval" aria-live="polite"></div>
+
     <section class="panel">
 
 
@@ -281,6 +294,6 @@
       </form>
     </footer>
   </div>
-  <script src="/gov/app.js?v=23"></script>
+  <script src="/gov/app.js?v=24"></script>
 </body>
 </html>

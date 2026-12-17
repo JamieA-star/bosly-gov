@@ -30,7 +30,18 @@ repo. .env and secrets are refused.
 ## run_check
 
 Run a check from manifests/checks.yml by id. Example: gov.memory_schema,
-gov.cron_sanity.
+gov.cron_sanity. Only committed code is run. "not run: ... not committed"
+is the answer, not something to work around: tell the founder.
+
+## write_file
+
+Never writes. It leaves a diff for the founder to approve in Gov. Tests,
+scripts, runners, checks, manifests, prisma, settings files and Gov's own
+code are terminal Claude's work and are refused for good.
+
+## patch_file
+
+The same as write_file: a diff for the founder to approve, nothing more.
 
 ## save_thing
 

@@ -92,7 +92,7 @@ def send_email(to: str, subject: str, body: str) -> None:
             s.send_message(msg)
 
 
-def send_failure_alert(failed_reports: list, run_tier: str, reports_dir: str) -> None:
+def send_failure_alert(failed_reports: list, run_tier: str, reports_dir: str, ai_lines: list = ()) -> None:
     """Send one email summarising all failures from a run."""
     cfg = _load_config()
 
@@ -107,7 +107,10 @@ def send_failure_alert(failed_reports: list, run_tier: str, reports_dir: str) ->
         "",
     ]
     for r in failed_reports:
-        lines.append(f"  [FAIL] {r['check_id']}")
+        refused = r["status"] == "refused"
+        lines.append(f"  [{'NOT RUN' if refused else 'FAIL'}] {r['check_id']}")
+        if refused:
+            lines.append(f"    why:      {r['stderr_tail'][:300]}")
         lines.append(f"    project:  {r['project']}")
         lines.append(f"    severity: {r['severity']}")
         lines.append(f"    duration: {r['duration_ms']}ms")
@@ -115,6 +118,9 @@ def send_failure_alert(failed_reports: list, run_tier: str, reports_dir: str) ->
             lines.append(f"    report:   {r['report_path']}")
         lines.append("")
 
+    lines.append(f"The AI, last 24 hours: {len(ai_lines)} line(s)")
+    lines += ["  " + x for x in list(ai_lines)[-40:]]
+    lines.append("")
     lines.append("Report directory: " + reports_dir)
     lines.append("")
     lines.append("— Bosly Gov")

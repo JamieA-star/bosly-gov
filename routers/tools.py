@@ -23,6 +23,7 @@ registry at the bottom is what the loop passes to the API.
 """
 from __future__ import annotations
 
+import functools
 import json
 import os
 import subprocess
@@ -37,6 +38,10 @@ from typing import Any, Dict
 # not the repo root.
 import sys as _sys
 _sys.path.insert(0, "/home/bosly_accord/bosly-gov")
+
+from lib.ai_log import log_attempt
+from lib.committed import not_committed
+from routers.consent_store import propose_write
 
 # ---------------------------------------------------------------------------
 # Roots and constants
@@ -64,10 +69,38 @@ FORBIDDEN_DIRS = {".git", "node_modules", ".next", "__pycache__"}
 FOUNDER_EMAIL = "jr-arnott@outlook.com"
 
 
+def _logged(kind: str, target_is: str = ""):
+    """Put every attempt in the Gov report, refused ones too, with bad
+    arguments and crashes. If it cannot be recorded, the answer is no.
+
+    target_is: for the plan tools, which write one fixed file straight away,
+    as before. Their writes are recorded first, as "asked"."""
+    def wrap(fn):
+        @functools.wraps(fn)
+        def run(*args, **kwargs):
+            target = target_is or str((args or tuple(kwargs.values()) or ("?",))[0])
+            try:
+                if target_is:
+                    log_attempt(kind, "asked", target, tool=fn.__name__)
+                out = fn(*args, **kwargs)
+            except Exception as e:
+                out = {"ok": False, "error": f"{type(e).__name__}: {e}"}
+            if not out.get("ok") and not out.get("recorded") and not out.get("waiting"):
+                try:
+                    log_attempt(kind, "refused", target, out.get("error", ""), tool=fn.__name__)
+                except Exception as e:
+                    return {"ok": False, "error": f"refused, and the Gov report could not be written: {e}"}
+            out.pop("recorded", None)
+            return out
+        return run
+    return wrap
+
+
 # ---------------------------------------------------------------------------
 # Tool 1 — append_plan_entry
 # ---------------------------------------------------------------------------
 
+@_logged("write", "PLAN.md or NEXT.md")
 def append_plan_entry(entry: str, item_id: str = "") -> Dict[str, Any]:
     """Append a new entry to PLAN.md, after the last non-empty line.
 
@@ -295,8 +328,9 @@ def _resolve_safe(rel_path: str) -> Path | None:
     if not inside:
         return None
 
-    # Forbidden names / suffixes / dirs
-    if resolved.name in FORBIDDEN_NAMES:
+    # Forbidden names / suffixes / dirs. Any .env file, not only the four
+    # names: a copy such as .env.production.old holds the same secrets.
+    if resolved.name in FORBIDDEN_NAMES or (resolved.name.startswith(".env") and resolved.name != ".env.example"):
         return None
     if resolved.suffix in FORBIDDEN_SUFFIXES:
         return None
@@ -367,38 +401,26 @@ def read_file(path: str, max_bytes: int = 400_000,
 # Tools 4a/4b — write_file and patch_file
 # ---------------------------------------------------------------------------
 
-def write_file(path: str, content: str) -> Dict[str, Any]:
-    """Write a file under one of the three repos.
+# q132: neither of these writes. Each leaves the exact diff on Gov's page
+# (routers/consent_store.py), and only Jamie's approval there writes it.
 
-    Guards: must resolve inside a repo; no .env/.key/.pem; no .git,
-    node_modules, .next (the same resolver as read_file). A .bak is
-    written before the change.
-    """
+@_logged("write")
+def write_file(path: str, content: str) -> Dict[str, Any]:
+    """Propose a new file or a full rewrite. Nothing is written until Jamie approves it."""
     resolved = _resolve_safe(path)
     if resolved is None:
         return {"ok": False, "error": f"path {path!r} is outside the repos or forbidden"}
     if resolved.exists() and not resolved.is_file():
         return {"ok": False, "error": f"{resolved} is not a regular file"}
-    if resolved.exists():
-        try:
-            resolved.with_suffix(resolved.suffix + ".bak-write").write_text(
-                resolved.read_text(encoding="utf-8"), encoding="utf-8")
-        except Exception as e:
-            return {"ok": False, "error": f"could not back up {resolved}: {e}"}
-    try:
-        resolved.parent.mkdir(parents=True, exist_ok=True)
-        resolved.write_text(content, encoding="utf-8")
-    except Exception as e:
-        return {"ok": False, "error": f"could not write {resolved}: {e}"}
-    return {"ok": True, "result": {"path": str(resolved), "bytes": len(content.encode("utf-8"))}}
+    return propose_write(str(resolved), content)
 
 
+@_logged("write")
 def patch_file(path: str, anchor: str, replacement: str) -> Dict[str, Any]:
-    """Replace ONE occurrence of anchor with replacement.
+    """Propose replacing ONE occurrence of anchor with replacement.
 
-    Aborts if the anchor is not found exactly once — never a partial
-    edit. A .bak is written before the change. This is the tool the
-    butler uses to patch the code.
+    Refused if the anchor is not found exactly once. Nothing is written
+    until Jamie approves it.
     """
     resolved = _resolve_safe(path)
     if resolved is None:
@@ -406,23 +428,29 @@ def patch_file(path: str, anchor: str, replacement: str) -> Dict[str, Any]:
     if not resolved.is_file():
         return {"ok": False, "error": f"{resolved} is not a regular file"}
     try:
-        src = resolved.read_text(encoding="utf-8")
-    except Exception as e:
+        src = resolved.read_bytes().decode("utf-8")
+    except (OSError, UnicodeError) as e:
         return {"ok": False, "error": f"could not read {resolved}: {e}"}
-    n = src.count(anchor)
+    n = src.count(anchor) if anchor else 0
     if n != 1:
         return {"ok": False, "error": f"anchor found {n} times, expected 1 — aborting, nothing changed"}
-    try:
-        resolved.with_suffix(resolved.suffix + ".bak-patch").write_text(src, encoding="utf-8")
-        resolved.write_text(src.replace(anchor, replacement, 1), encoding="utf-8")
-    except Exception as e:
-        return {"ok": False, "error": f"could not write {resolved}: {e}"}
-    return {"ok": True, "result": {"path": str(resolved), "replaced": True}}
+    return propose_write(str(resolved), src.replace(anchor, replacement, 1))
 
 
 # ---------------------------------------------------------------------------
 # Tool 5 — run_check
 # ---------------------------------------------------------------------------
+
+def _uncommitted_refusal(root) -> Dict[str, Any] | None:
+    """The refusal when this repo, or Gov itself, has code that is not committed."""
+    for repo in dict.fromkeys([str(root), str(REPOS["bosly-gov"])]):
+        files = not_committed(repo)
+        if files:
+            more = f" and {len(files) - 5} more" if len(files) > 5 else ""
+            return {"ok": False, "refused": True, "error": f"not run: {Path(repo).name} has files that are not "
+                    f"committed ({', '.join(files[:5])}{more}). Only committed code is run."}
+    return None
+
 
 def _load_checks() -> Dict[str, Dict[str, str]]:
     """Return {check_id: {command, cwd}} from the manifest.
@@ -468,10 +496,12 @@ def grep_file(path: str, pattern: str = "", limit: int = 40) -> Dict[str, Any]:
     read_file(path, offset=..., limit=...).
     """
     import re as _re
-    from pathlib import Path as _P
-    pth = _P(path)
-    if not str(pth).startswith("/"):
-        pth = REPOS["bosly-gov"] / pth
+    # q132: the same guard as read_file. Without it this read any file on the
+    # server, .env included, and gave it to the model.
+    first = (Path(path or "").parts or ("",))[0]
+    pth = _resolve_safe(path if first == "/" or first in REPOS else f"bosly-gov/{path}")
+    if pth is None:
+        return {"ok": False, "error": f"path {path!r} is outside the repos or forbidden"}
     try:
         text = pth.read_text(encoding="utf-8", errors="replace")
     except Exception as e:
@@ -492,11 +522,14 @@ def grep_file(path: str, pattern: str = "", limit: int = 40) -> Dict[str, Any]:
                                    "hits": hits, "lines": len(text.splitlines())}}
 
 
+@_logged("run")
 def run_check(check_id: str, timeout: int = 120) -> Dict[str, Any]:
     """Run a check registered in manifests/checks.yml.
 
     Guards: check_id must exist in the manifest. The command comes from
-    the manifest, never from the model. No arbitrary shell.
+    the manifest, never from the model. No arbitrary shell. And (q132) only
+    committed files are run: a check runs whole folders, so one new or
+    changed file there refuses it.
     """
     checks = _load_checks()
     if not checks:
@@ -509,6 +542,10 @@ def run_check(check_id: str, timeout: int = 120) -> Dict[str, Any]:
 
     spec = checks[check_id]
     cwd = spec.get("cwd") or str(REPOS["bosly-gov"])
+    refused = _uncommitted_refusal(cwd)
+    if refused:
+        return refused
+    log_attempt("run", "started", check_id, tool="run_check")
     try:
         proc = subprocess.run(
             spec["command"],
@@ -517,17 +554,19 @@ def run_check(check_id: str, timeout: int = 120) -> Dict[str, Any]:
             capture_output=True,
             text=True,
             timeout=timeout,
+            env={**os.environ, "BOSLY_IN_A_CHECK": "1"},
         )
     except subprocess.TimeoutExpired:
-        return {"ok": False, "error": f"check {check_id} timed out after {timeout}s"}
-    except Exception as e:
-        return {"ok": False, "error": f"could not run {check_id}: {e}"}
+        log_attempt("run", "failed", check_id, f"timed out after {timeout}s", tool="run_check")
+        return {"ok": False, "error": f"check {check_id} timed out after {timeout}s", "recorded": True}
+    log_attempt("run", "passed" if proc.returncode == 0 else "failed", check_id, tool="run_check")
 
     # ok must mean PASS, and the code and output must be readable at the
     # top level: the build loop ticks on the check's result, and a
     # nested exit_code made every check look like a pass.
     return {
         "ok": proc.returncode == 0,
+        "recorded": True,
         "exit_code": proc.returncode,
         "stdout": (proc.stdout or "")[:4000],
         "stderr": (proc.stderr or "")[:2000],
@@ -594,6 +633,7 @@ def read_thing(thing_id: str) -> Dict[str, Any]:
         return {"ok": False, "error": f"read_thing raised: {e}"}
 
 
+@_logged("write", "PLAN.md or NEXT.md")
 def plan_write(ids=None, target: str = "/home/bosly_accord/bosly-gov/NEXT.md",
                dry_run: bool = False, confirm: bool = False,
                missing_only: bool = False) -> Dict[str, Any]:
@@ -668,6 +708,12 @@ def plan_write(ids=None, target: str = "/home/bosly_accord/bosly-gov/NEXT.md",
     tgt.write_text(tgt_text.replace(marker, "\n" + block + marker, 1), encoding="utf-8")
     return {"ok": True, "written": True, "appended": len(lines),
             "skipped": skipped, "target": str(tgt)}
+
+
+def _plan_write_next(ids=None, dry_run: bool = False, confirm: bool = False, missing_only: bool = False) -> Dict[str, Any]:
+    """plan_write as the AI has it: NEXT.md and no other file (q132). The
+    target was the model's to choose, so it was a way round the approval."""
+    return plan_write(ids=ids, dry_run=dry_run, confirm=confirm, missing_only=missing_only)
 
 
 def plan_query(status: str = "open", missing_from: str = "", brief: bool = False) -> Dict[str, Any]:
@@ -905,6 +951,7 @@ SCOUT_CATEGORIES = {
 }
 
 
+@_logged("run")
 def run_lead_scout(category: str, area: str, timeout: int = 300) -> Dict[str, Any]:
     """Run scripts/lead_scout.py, then read and return the CSV.
 
@@ -937,6 +984,11 @@ def run_lead_scout(category: str, area: str, timeout: int = 300) -> Dict[str, An
         }
     if not SCOUT_SCRIPT.exists():
         return {"ok": False, "error": f"scout script not found at {SCOUT_SCRIPT}"}
+
+    refused = _uncommitted_refusal(REPOS["bosly-gov"])
+    if refused:
+        return refused
+    log_attempt("run", "started", "scripts/lead_scout.py", tool="run_lead_scout")
 
     import subprocess as _sp
     import json as _json
@@ -1587,6 +1639,7 @@ def env_keys(project: str = "accord") -> Dict[str, Any]:
     return {"ok": True, "result": {"project": project, "count": len(keys), "keys": keys}}
 
 
+@_logged("write", "PLAN.md or NEXT.md")
 def session_summary(
     memory: Optional[List[Dict[str, Any]]] = None,
     plan_ticks: Optional[List[Dict[str, Any]]] = None,
@@ -1975,13 +2028,12 @@ TOOLS = [
             "type": "object",
             "properties": {
                 "ids": {"type": "array", "items": {"type": "string"}},
-                "target": {"type": "string"},
                 "dry_run": {"type": "boolean"},
                 "confirm": {"type": "boolean"},
             },
             "required": ["ids"],
         },
-        "fn": plan_write,
+        "fn": _plan_write_next,
     },
     {
         "name": "link_things",
@@ -2192,11 +2244,11 @@ TOOLS = [
     {
         "name": "write_file",
         "description": (
-            "Write a file under one of the three repos. The same guards as "
-            "read_file: inside a repo, no .env/.key/.pem, no .git/"
-            "node_modules/.next. A .bak is written before the change. Use "
-            "this for a new file or a full rewrite; use patch_file for a "
-            "small anchored change."
+            "Propose a new file or a full rewrite. NOTHING IS WRITTEN: Jamie "
+            "sees the exact diff on Gov's page and approves or denies it "
+            "there. Refused for good: tests, scripts, runners, checks, "
+            "manifests, prisma, settings files, and in Gov anything but .md "
+            "and .txt. Use patch_file for a small anchored change."
         ),
         "input_schema": {
             "type": "object",
@@ -2211,17 +2263,12 @@ TOOLS = [
     {
         "name": "patch_file",
         "description": (
-            "Replace ONE occurrence of anchor with replacement in a file. "
-            "Aborts if the anchor is not found exactly once — never a "
-            "partial edit. A .bak is written before the change. This is the "
-            "tool for a small, anchored code change: read the file first, "
-            "pick a unique anchor, then patch. This includes the tools "
-            "themselves — routers/tools.py, and this tool's own schema and "
-            "read_accord's sections, are files like any other and can be "
-            "patched here. After patching, PROVE it: ask the question the "
-            "patch was meant to answer — the one the task was about — and "
-            "report the answer, not the diff. A patch that compiles is not a "
-            "patch that works."
+            "Propose replacing ONE occurrence of anchor with replacement. "
+            "Refused if the anchor is not found exactly once. NOTHING IS "
+            "WRITTEN: Jamie sees the exact diff on Gov's page and approves or "
+            "denies it there. Read the file first and pick a unique anchor. "
+            "The same folders are refused for good as in write_file, Gov's "
+            "own code included: that is terminal Claude's work."
         ),
         "input_schema": {
             "type": "object",

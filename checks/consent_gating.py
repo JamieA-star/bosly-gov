@@ -155,6 +155,21 @@ else:
     )
 
 
+# ─── 2b. The AI's tools never write (q132) ───────────────────────
+
+if CONSENT.exists():
+    tools = (ROUTERS / "tools.py").read_text(encoding="utf-8")
+    for fn in ("write_file", "patch_file"):
+        m = re.search(rf"def {fn}\([^)]*\)[^:]*:(.*?)(?=\n@|\ndef |\n# ---|\Z)", tools, re.DOTALL)
+        body = m.group(1) if m else ""
+        check(
+            f"{fn} only proposes: propose_write, and no write of its own",
+            "return propose_write(" in body and not re.search(r"\.write_|open\s*\(|os\.replace", body),
+        )
+    others = [py.name for py in ROUTERS.glob("*.py") if py.name != "consent_store.py" and "approve_write" in py.read_text(encoding="utf-8")]
+    check("no router can approve a write; only Gov's page can", others == [], ", ".join(others))
+
+
 # ─── 3. ALLOWED_WRITE_ROOTS covers all three repos ──────────────
 
 print("")

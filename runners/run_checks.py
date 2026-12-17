@@ -19,6 +19,7 @@ This is Phase 1 of the Gov plan. See PLAN.md.
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -28,7 +29,11 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lib.ai_log import attempts_since
 from lib.alert import send_failure_alert
+from lib.committed import not_committed
+
+GOV_ROOT = Path(__file__).resolve().parent.parent
 
 REPORTS_ROOT = Path("/mnt/bosly/bosly-data/reports")
 DEFAULT_MANIFEST = Path(__file__).resolve().parent.parent / "manifests" / "checks.yml"
@@ -46,6 +51,21 @@ def run_check(project_name: str, project: dict, check: dict) -> dict:
     cwd = project["root"]
 
     started = time.time()
+    # Only committed code is run (q132): a check runs whole folders, so one
+    # new or changed file there, whoever wrote it, refuses the check.
+    dirty = not_committed(cwd) or not_committed(GOV_ROOT)
+    if dirty:
+        return {
+            "check_id": check_id,
+            "project": project_name,
+            "status": "refused",
+            "severity": severity,
+            "exit_code": None,
+            "duration_ms": 0,
+            "stdout_tail": "",
+            "stderr_tail": "not run, files are not committed: " + ", ".join(dirty[:20]),
+            "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }
     try:
         result = subprocess.run(
             command,
@@ -54,6 +74,8 @@ def run_check(project_name: str, project: dict, check: dict) -> dict:
             capture_output=True,
             text=True,
             timeout=600,
+            # Some checks try the AI's tools. The report says it was a check.
+            env={**os.environ, "BOSLY_IN_A_CHECK": "1"},
         )
         exit_code = result.returncode
         stdout = result.stdout
@@ -89,6 +111,24 @@ def write_report(report: dict) -> Path:
     return path
 
 
+def ai_attempts_report() -> dict:
+    """What the AI tried to write and run in the last day, for the report (q132)."""
+    rows = attempts_since(24)
+    # Gov's own checks try the AI's tools every morning. All are in "attempts";
+    # the lines to read are the AI's.
+    tests = [r for r in rows if r.get("by") == "check"]
+    lines = [f"{r.get('ts', '')} {r.get('kind', '')} {r.get('outcome', '')}: {r.get('target', '')}"
+             + (f" ({r['why']})" if r.get("why") else "") for r in rows if r not in tests]
+    return {
+        "check_id": "gov.ai_attempts",
+        "project": "gov",
+        "status": "info",
+        "attempts": rows,
+        "lines": lines + ([f"and {len(tests)} from Gov's own tests"] if tests else []),
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--tier", default="fast", choices=["fast", "slow", "all"])
@@ -117,6 +157,9 @@ def main() -> int:
                 report["report_path"] = str(path)
                 all_reports.append(report)
 
+    ai = ai_attempts_report()
+    write_report(ai)
+
     if not args.quiet:
         print("")
         print("=" * 60)
@@ -124,7 +167,7 @@ def main() -> int:
         print(f"  {len(all_reports)} check(s)")
         print("=" * 60)
         for r in all_reports:
-            marker = "PASS" if r["status"] == "pass" else "FAIL"
+            marker = {"pass": "PASS", "refused": "NOT RUN"}.get(r["status"], "FAIL")
             print(f"  [{marker}] {r['check_id']} ({r['duration_ms']}ms)")
         print("")
 
@@ -132,6 +175,10 @@ def main() -> int:
     failed = sum(1 for r in all_reports if r["status"] != "pass")
 
     if not args.quiet:
+        print(f"  THE AI, LAST 24 HOURS: {len(ai['lines'])} line(s)")
+        for line in ai["lines"]:
+            print(f"    {line}")
+        print("")
         print("=" * 60)
         print(f"  SUMMARY: {passed} passed, {failed} failed")
         print("=" * 60)
@@ -145,7 +192,7 @@ def main() -> int:
             failed_reports = [r for r in all_reports if r["status"] != "pass"]
             day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
             reports_dir = str(REPORTS_ROOT / day)
-            send_failure_alert(failed_reports, args.tier, reports_dir)
+            send_failure_alert(failed_reports, args.tier, reports_dir, ai["lines"])
             if not args.quiet:
                 print(f"  alert sent to configured recipient")
                 print("")

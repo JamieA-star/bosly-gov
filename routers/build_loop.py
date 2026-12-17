@@ -20,6 +20,7 @@ import re
 from typing import Any, Dict, List, Optional
 
 from routers import build
+from routers.consent_store import WAITING
 from routers.tool_loop import run_with_tools
 
 _STEP_PROMPT = """You are building a product change for the founder. This is
@@ -195,6 +196,19 @@ def run_build(name: str, max_attempts: int = 2, max_steps: int = 20, use_batch: 
             logging.info("build %s: budget %.2fp spent", name, BUDGET_PENCE)
             break
         text = answer["text"]
+
+        # q132: a write is only a proposal. The build waits with it rather
+        # than checking work that is not there yet.
+        waiting = [c for c in answer.get("tool_calls") or [] if WAITING in str(c.get("error", ""))]
+        if waiting:
+            build.park_for_founder(
+                name,
+                f"step {i + 1} has {len(waiting)} file(s) waiting for you on Gov's page. Approve or deny "
+                "them, commit what you keep, then continue the build.",
+                ["done, continue", "leave it parked"],
+            )
+            logging.info("build %s: parked, %d write(s) waiting", name, len(waiting))
+            break
 
         q = _parse_question(text)
         if q:

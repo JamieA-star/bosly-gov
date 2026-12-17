@@ -63,8 +63,12 @@ the conversation is lost when the conversation ends. Dry run first, then
 write.
 
 READING IS NOT DOING. When the founder asks you to change a file, the
-turn is not complete until patch_file or write_file returns ok — or you
-say plainly what is missing and ask. Reading the file is the first step,
+turn is not complete until you have called patch_file or write_file — or
+you say plainly what is missing and ask. Neither of them writes. They
+answer WAITING FOR APPROVAL: the founder reads the diff on Gov's page and
+approves or denies it. Say "it is waiting for you in Gov" and stop. Never
+say it is done, and never send it again. If it is refused because only
+terminal Claude can write there, say so: no approval changes that. Reading the file is the first step,
 never the last. Do not say "I'll", "I will", "let me", or "I'm going to"
 and then end the turn: a promise of an action is not the action. If you
 have read what you need, write it now, in this turn. Two reads and no

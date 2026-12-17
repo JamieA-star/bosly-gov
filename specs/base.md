@@ -1,6 +1,6 @@
 # The base spec — every build inherits these
 
-- A check the build writes is registered in `manifests/checks.yml` and kept.
+- Checks and tests are written and registered by terminal Claude, never by the build. A step that needs a new one asks for it.
 - One job per step — "write, register, and run" is three steps.
 - A finished step ticks with the check's output as its evidence.
 - A question is a spec gap — the answer goes into this spec, and the build parks until it does.

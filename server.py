@@ -54,13 +54,9 @@ except Exception as e:
 else:
     _consolidator_import_error = None
 
-try:
-    from routers.deploy_after_fix import deploy_after_approval
-except Exception as e:
-    deploy_after_approval = None
-    _deploy_import_error = e
-else:
-    _deploy_import_error = None
+# Not in a try: without the approval gate Gov must not start.
+from lib.ai_log import log_attempt
+from routers.consent_store import approve_write, deny_write, list_writes
 
 try:
     from routers.consent_store import get_pending_action, approve_pending_action, deny_pending_action
@@ -351,6 +347,8 @@ class BoslyHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", f"{ctype}; charset=utf-8" if ctype.startswith("text/") else ctype)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
+        # No other site may put this page, and its Approve button, in a frame.
+        self.send_header("Content-Security-Policy", "frame-ancestors 'self'")
         self.end_headers()
         self.wfile.write(data)
 
@@ -381,6 +379,9 @@ class BoslyHandler(BaseHTTPRequestHandler):
             return
         if path == "/api/pending":
             self.handle_api_pending()
+            return
+        if path == "/api/writes":
+            self.handle_api_writes("list")
             return
         if path == "/api/context/current-file":
             self.handle_current_file()
@@ -499,6 +500,9 @@ class BoslyHandler(BaseHTTPRequestHandler):
         if path == "/api/consent":
             self.handle_api_consent()
             return
+        if path in ("/api/writes/approve", "/api/writes/deny"):
+            self.handle_api_writes(path.rsplit("/", 1)[1])
+            return
         if path == "/api/fix":
             self.handle_api_fix()
             return
@@ -572,11 +576,42 @@ class BoslyHandler(BaseHTTPRequestHandler):
             self._send_json({"ok": False, "error": str(e)}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
 
     def handle_api_fix(self) -> None:
+        """Off since q132. It put the AI's text into the live files to test it,
+        before anyone had approved it, and ran the build on them."""
+        target = "?"
         try:
-            from routers.fix_router import handle_fix as hf
-            hf(self)
+            target = str(parse_json_body(self).get("file", "?"))
+            log_attempt("write", "refused", target, "the old /fix path is off", tool="/api/fix")
+        except (ValueError, OSError) as e:
+            logging.warning("refused /api/fix for %s: %s", target, e)
+        self._send_json({"ok": False, "error": "Switched off. Ask in the chat: the change then waits here for you to approve."}, status=HTTPStatus.GONE)
+
+    def _from_this_page(self) -> bool:
+        """Only Gov's own page may see or answer what is waiting. Another
+        website can neither send the extra header without being asked first
+        (and Gov never says yes) nor use Gov's name."""
+        host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]").lower()
+        mine = host in ("localhost", "127.0.0.1", "::1", "bosly.app") or host.endswith(".bosly.app")
+        return mine and self.headers.get("X-Bosly-Gov") == "1" and self.headers.get("Sec-Fetch-Site", "same-origin") == "same-origin"
+
+    def handle_api_writes(self, action: str) -> None:
+        """What the AI wants to write (q132): the list, approve one, deny one."""
+        if not self._from_this_page():
+            self._send_json({"ok": False, "error": "Open Gov's own page for this."}, status=HTTPStatus.FORBIDDEN)
+            return
+        try:
+            if action == "list":
+                self._send_json({"ok": True, "writes": list_writes()})
+                return
+            body = parse_json_body(self)
+            wid, token = str(body.get("id", "")), str(body.get("token", ""))
+            out = approve_write(wid, token, str(body.get("diff_sha", ""))) if action == "approve" else deny_write(wid, token)
+            self._send_json(out, status=HTTPStatus.OK if out.get("ok") else HTTPStatus.CONFLICT)
+        except ValueError as e:
+            self._send_json({"ok": False, "error": str(e)}, status=HTTPStatus.BAD_REQUEST)
         except Exception as e:
-            self._send_json({"ok": False, "error": str(e)}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
+            logging.exception("writes %s failed: %s", action, e)
+            self._send_json({"ok": False, "error": "That did not work. Look at the file before you try again."}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
 
     def handle_api_metrics(self) -> None:
         if get_metrics is None:
@@ -942,6 +977,9 @@ class BoslyHandler(BaseHTTPRequestHandler):
         if approve_pending_action is None or deny_pending_action is None:
             self._send_json({"ok": False, "error": "consent_store not available."}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
             return
+        if not self._from_this_page():
+            self._send_json({"ok": False, "error": "Open Gov's own page for this."}, status=HTTPStatus.FORBIDDEN)
+            return
         try:
             payload = parse_json_body(self)
         except ValueError as e:
@@ -960,14 +998,8 @@ class BoslyHandler(BaseHTTPRequestHandler):
         try:
             if action == "approve":
                 result = approve_pending_action(token=token)
-                # If approval wrote files, run deploy pipeline
-                if result.get("ok") and result.get("executed", 0) > 0 and deploy_after_approval is not None:
-                    file_paths = [r.get("path", "") for r in result.get("results", []) if r.get("path")]
-                    deploy_result = deploy_after_approval(file_paths=file_paths, process_name="bosly")
-                    result["deploy"] = deploy_result
-                    if not deploy_result.get("ok"):
-                        result["ok"] = False
-                        result["error"] = deploy_result.get("error", "Deploy failed")
+                # Approving writes the files and nothing more (q132). It used to
+                # build and restart Accord too, with none of bdeploy's tests.
             else:
                 result = deny_pending_action(token=token)
             if not isinstance(result, dict):
