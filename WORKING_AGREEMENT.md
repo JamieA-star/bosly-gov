@@ -129,7 +129,7 @@ This applies to everything we write together.
 ## Conventions
 
 - TypeScript with strict types. No `any` unless it's a documented escape hatch.
-- **Zero-access encryption is non-negotiable.** The server never reads plaintext. If a feature needs content, it moves to the client or it retires.
+- **Say only what the encryption does.** Five pills are encrypted on the device, and Bosly keeps a locked copy of each user's key so they can recover their account (Option 1, 30 Nov 2026). Nothing claims zero-access. A new feature that needs encrypted content does the work in the browser where it can. It does not add a server path that opens the data.
 - **The Accord is the constitution.** It bends features, not the other way round.
 - **The LLM is a conductor, the browser is the executor.** The server relays; it doesn't compose.
 - **Transparency is a first-class principle.** The LLM explains what it can and can't do, fluidly, without lecturing.
