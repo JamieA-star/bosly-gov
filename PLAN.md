@@ -3935,7 +3935,7 @@ Then add more.
     CLOSED 8 Nov: parked — Keep, off the critical path
 
 
-[x] keep.udmy_404 — FOUND 16 Oct. Yahoo returns HTTP 404 for UDMY
+[ ] [GATED] keep.udmy_404 — A holding with no price must say so, never show £0 and a loss. Decide what to do with UDMY. Built with keep.old_prices_say_so. RE-OPENED 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027. The closing of 8 Nov below no longer stands. Was: FOUND 16 Oct. Yahoo returns HTTP 404 for UDMY
     (Udemy). One of 83 assets has no price. Every portfolio total
     either misvalues the position or omits it. Decide: delisted?
     Acquired? Remove from the screened universe, or hold and mark
@@ -3943,7 +3943,7 @@ Then add more.
     CLOSED 8 Nov: parked — Keep, off the critical path
 
 
-[x] keep.trade_idempotency — FOUND 16 Oct. /api/trades has no
+[ ] [GATED] keep.trade_idempotency — One real trade is recorded once. The 10-second check is in, but 5 copies sent at once were all saved, and so was one sent 11 seconds later. Use the broker's own trade id, unique in the database. RE-OPENED 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027. The closing of 8 Nov below no longer stands. Was: FOUND 16 Oct. /api/trades has no
     deduplication, and the "Execute Buy" button re-enables before the
     new signals land: fetchSignals() is not awaited and
     setExecuting(null) runs immediately after. A double-click, a
@@ -4655,5 +4655,42 @@ of these closes one instance.
 [ ] gov.orientation_findable_remote — FOUND 3 Dec. The founder wants the orientation (where things are and what is in them: the plan, the pile, the memory, the transcript, the checks, the repos) easy to find without being at the computer. Step: write one short orientation file in bosly-gov that lists each store, what it holds, and how to ask for it from the app or the phone, so the butler can read it first in any session.
 [ ] ops.dependency_audit — 9 Dec: 15 unused packages removed (all 4 criticals, next-auth gone), pnpm lockfile deleted. Next: step 2 upgrades (mailparser, imapflow, nodemailer, next 15.5.29, qs; sharp off). See ~/audit/DEPS.md. PROGRESS 9 Dec evening: mailparser 3.15.2, imapflow 2.12.2, nodemailer 10.6.3, next 15.5.29, qs updated, sharp out and image optimizer off (5c1c197); email send and receive tested live.
 [x] accord.inbox_reply_address — DONE 10 Dec: replies failed since the 1 Dec header helper because To was 'Name <addr>'; now parsed to a plain address (Reply-To first); outbox logs real codes; opening an email checks the mail server certificate. Jamie tested a reply live. 5e709f3 security: opening an email checks the mail server certificate;420a9a7 inbox: reply To parsed to a plain address; outbox logs the real error;
-[ ] ops.keep_local_and_signin — FOUND 10 Dec: Keep has no sign-in; keep.bosly.app and gov.bosly.app are behind Cloudflare Access (login), so not open to strangers. Keep listens on *:3101 (all interfaces): bind it to 127.0.0.1. Keep needs its own sign-in before Access is ever removed. PROGRESS 10 Dec (q57, q57-gov): Keep is off the Cloudflare tunnel (Jamie, QUEUE-9 Q1) and starts with next start -p 3101 -H 127.0.0.1 (ecosystem.config.cjs and npm start; Keep check verify-listens-locally); gov.one_process_per_port now fails if Keep listens anywhere but loopback. LEFT: Keep sign-in before Access is ever removed.
+[ ] ops.keep_local_and_signin — FOUND 10 Dec: Keep has no sign-in; keep.bosly.app and gov.bosly.app are behind Cloudflare Access (login), so not open to strangers. Keep listens on *:3101 (all interfaces): bind it to 127.0.0.1. Keep needs its own sign-in before Access is ever removed. PROGRESS 10 Dec (q57, q57-gov): Keep is off the Cloudflare tunnel (Jamie, QUEUE-9 Q1) and starts with next start -p 3101 -H 127.0.0.1 (ecosystem.config.cjs and npm start; Keep check verify-listens-locally); gov.one_process_per_port now fails if Keep listens anywhere but loopback. LEFT: Keep sign-in before Access is ever removed. DECIDED 17 Dec (Jamie): part of Keep stages 1 and 2 (read, then advise), AFTER LAUNCH, start 2 Jan 2027. Sign-in with 2FA and short sessions, 2 patches, before the broker key goes in.
+
+[ ] keep.start_2_jan — On 2 Jan 2027, take [GATED] off the Keep items below and start at the top. DECIDED 17 Dec (Jamie): read, then advise. Keep gets a read-only broker key and Jamie places every order in the broker's own app. Keep is an ADHD-friendly ethical investing guide that teaches and explains: plain English, one thing at a time, the why behind every suggestion, never pushy. Education and guidance, not personal advice, so a version for others stays possible. Long term: sell it, and pensions. The audit is ~/audit/KEEP-AUDIT.md. About 17 patches, smallest first. Nothing is built before then.
+
+[ ] [GATED] keep.sell_button_loses_cash — "Sell if you choose" takes the shares and gives no cash back. Stage 1 (read). It sends a trade of type review. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.old_packages — Update Next.js 15.5.24 and the other old packages. Stage 1 (read). 13 known problems, one critical. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.tests_off_the_real_database — Keep's tests use a throwaway database. Stage 1 (read). Every morning they add made-up trades to the real file and delete them again. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.refuse_other_websites — Keep refuses requests from other websites and other names. Stage 1 (read). One was accepted in a test. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.trades_are_checked — Every trade is checked on the server before it is saved. Stage 1 (read). Buy or sell only, real numbers, enough cash, enough shares; a warning for an excluded company, under £300, over 20% or over 20 positions. A real trade from the broker is always recorded, with the warning. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.trade_and_cash_together — Trade, cash and snapshot are saved together or not at all. Stage 1 (read). Cash types too: a dividend was taken away instead of added. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.safe_backups — Keep's backups fail loudly and are proved by a restore. Stage 1 (read). Today a plain copy of a live file, with errors hidden, kept 7 days. In Gov. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.old_prices_say_so — An old or missing price, or no exchange rate, is said on screen, and no suggestion is made from it. Stage 1 (read). Covers keep.udmy_404. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.excluded_holdings_are_told — A holding that fails the ethical rules stays in the total and is explained at once. Stage 2 (advise). Today it goes quiet. Also: a fund is not suggested until what is inside it is checked, and the two suggestions to sell because of price go (constraint 3). 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.splits_and_pence — Share splits and UK prices in pence are counted right. Stage 1 (read). A split changed trades made after it; UK shares were not counted as pounds. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.gov_ai_kept_out — Gov's AI cannot write to Keep, run its code, reach its port, or read its database or key. Stage 1 (read). Today it can write files there with no approval and run them as a test. Before the broker key goes in. In Gov. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.paper_and_real_apart — Paper and real are fully apart, and every page says which. Stage 1 (read). The paper trades so far never mix with the real account. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.log_only_added_to — A log that is only ever added to. Stage 1 (read). What the broker reported, what Keep suggested and why, and what Jamie did. The database refuses edits. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.broker_read_only — Read real cash, holdings and prices from the broker, with a key that can only read. Stage 1 (read). No trading, withdrawal or transfer permission, tied to the server's address if the broker allows it, kept encrypted, never in a log, a backup in the clear, or an AI. The broker is the truth: Keep compares and says when they differ. Jamie picks the broker and reads its API terms first. 2 patches. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.teach_and_guide — Explain every holding, screen and suggestion in plain words, with one next step at a time. Stage 2 (advise). The why behind each suggestion, the case against it, and that doing nothing is fine. No jargon without its meaning, no urgency, no nudging to trade. Written as education and guidance, not personal advice: what a thing is and how to think about it, not what this person should buy. The buy signals with an amount need rewriting for that. Put right the words that are not true: Learn says there is an 8% stop-loss, and the Trust and README promise encryption, daily audits and withdrawals that do not exist. To be split into patches on the day. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+
+[ ] [GATED] keep.regulatory_check — An FCA solicitor before anyone but Jamie uses Keep, even one friend, even free. OPEN 17 Dec (Jamie). GATED ON: the first thought of another user. Calling it guidance does not settle it: a suggestion about a particular share for a particular person can be advice. Ask about advice, the pooled fund, promotions and Bosly Ltd investing. Pensions need their own authorisation. Until then: one user, no sign-up, no public address, no signals sent to anyone, nothing about Keep on Bosly's site.
+
+[ ] [GATED] keep.places_orders — Stage 3, Keep places orders: PARKED 17 Dec (Jamie). GATED ON: a new decision by Jamie. Hard limits and a kill switch, a separate order service holding the key, the broker's demo account, a confirm screen and one id per order (KEEP-AUDIT.md, 13, 16 and 18, about 6 patches). Automatic trading is not planned.
+
 [ ] gov.drives_terminal_claude — IDEA 12 Dec (after launch): Gov hands plan items to the terminal Claude, collects QUEUE files and reports batches to Jamie through the butler. Keep the rule: terminal Claude writes patches; only Jamie applies and deploys.

@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-17 from PLAN.md
 
-**69 active: 5 in progress, 64 not started.**
+**70 active: 5 in progress, 65 not started.**
 
 ## Open items
 
@@ -73,3 +73,4 @@
 - [ ] ops.the_first_send — The loop is not closed until an email goes and the reply is recorded
 - [ ] ops.the_invoicing_case_study — The founder's own use, with numbers from the database: 13 invoices from 5 Oct to 3 Nov, 11 paid, 2 outstanding; 25 minutes each before…
 - [ ] ops.the_legal_check_is_built — The legal pages are true as of 39f7c9c; nothing keeps them true as the code moves
+- [ ] keep.start_2_jan — On 2 Jan 2027, take [GATED] off the Keep items below and start at the top

@@ -1,6 +1,6 @@
 # TODO — generated 2026-12-17 from PLAN.md
 
-**69 active: 5 in progress, 64 not started.**
+**70 active: 5 in progress, 65 not started.**
 Parked and done items are not shown.
 
 ## In progress (5)
@@ -11,7 +11,7 @@ Parked and done items are not shown.
 - [~] ops.client_department — PART DONE 12 Nov  [STILL OPEN: the queue as a query, recording the send, recording the reply, and the suppression layer.]
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 
-## Not started (64)
+## Not started (65)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -77,3 +77,4 @@ Parked and done items are not shown.
 - [ ] ops.the_first_send — The loop is not closed until an email goes and the reply is recorded
 - [ ] ops.the_invoicing_case_study — The founder's own use, with numbers from the database: 13 invoices from 5 Oct to 3 Nov, 11 paid, 2 outstanding; 25 minutes each before…
 - [ ] ops.the_legal_check_is_built — The legal pages are true as of 39f7c9c; nothing keeps them true as the code moves
+- [ ] keep.start_2_jan — On 2 Jan 2027, take [GATED] off the Keep items below and start at the top
