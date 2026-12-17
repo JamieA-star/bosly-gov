@@ -1,29 +1,28 @@
 #!/usr/bin/env python3
 """
-Check: no vault user's calendar row carries a plaintext title.
+Check: no calendar event is stored readable, except imported ones.
 
-The vault promise (PRODUCT DESIGN block, "ACCORD VAULT") says the
-developer is blind. That promise is only true if the server never
-reads plaintext. The calendar table stores both a plaintext title and
-an encryptedData blob; the list route selects the plaintext title with
-no mode check. Today there are no vault users, so nothing leaks — but
-the structure does not enforce it, and nothing watches it.
+An event added in Bosly is encrypted in the browser. The server stores the
+word "[encrypted]" as its title, and no notes, place or client. An event
+imported from a calendar file is stored readable for now, and Privacy,
+Safety and the FAQ say so (accord.encrypt_calendar_imports).
 
-This check answers one question against the real database: does any
-user with managedById IS NULL have a CalendarEvent with a non-empty
-title? Zero is the correct state. Any row is a breach.
+So, over every account nobody manages (managedById IS NULL):
+  - source 'ics-import': allowed, and counted as a fact.
+  - any other source with a readable title, notes, place, client name,
+    phone or email: FAIL.
 
-A vault row WITH ciphertext and WITHOUT a plaintext title is the
-correct state and is not counted.
+Until q113 (Jamie, 17 Dec 2026) this check counted "[encrypted]" as a
+readable title, so it was wrong on every correct event, and it exited 0
+even when it said FAIL. It now exits 1. Prices on a job (extras) are not
+counted: the public pages say they are not encrypted.
 
-REPORT_ONLY: when True, a breach is printed and the check exits 0,
-so it can be calibrated before it fails the pipeline. When False, a
-breach exits 1. A CHECK THAT CANNOT BE EVALUATED (no DATABASE_URL,
-DB unreachable, non-numeric output) ALWAYS EXITS 1 — an unevaluated
-invariant is not a passing invariant.
+It prints numbers and sources only, never the words it finds. A check that
+cannot be evaluated (no DATABASE_URL, database unreachable, output that
+makes no sense) exits 1: an unevaluated invariant is not a passing one.
 
-DATABASE_URL is read from the environment only. There is no file
-fallback: one source of truth, and it is the one the runner carries.
+DATABASE_URL comes from lib/db_url.py: the environment, then the app's
+.env.production, because cron starts the runner without it (q112).
 
 Run:
     python3 checks/vault_plaintext_calendar.py
@@ -34,67 +33,81 @@ import os
 import subprocess
 import sys
 
-REPORT_ONLY = True
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from lib.db_url import database_url  # noqa: E402
 
-SQL = """
-SELECT count(*)
+# app/api/calendar/ics/import/route.ts writes this source, and only it.
+ALLOWED_SOURCE = "ics-import"
+
+COLUMNS = ("title", "description", "location", "clientName", "clientPhone", "clientEmail")
+
+
+def readable(column: str) -> str:
+    """Something is there, and it is not the placeholder for a locked value."""
+    return f"""(btrim(coalesce(e."{column}", '')) NOT IN ('', '[encrypted]'))"""
+
+
+SQL = f"""
+SELECT e.source, count(*), {", ".join(f"count(*) FILTER (WHERE {readable(c)})" for c in COLUMNS)}
 FROM "CalendarEvent" e
 JOIN "User" u ON u.id = e."userId"
 WHERE u."managedById" IS NULL
-  AND e.title IS NOT NULL
-  AND e.title <> '';
+  AND ({" OR ".join(readable(c) for c in COLUMNS)})
+GROUP BY e.source
+ORDER BY 2 DESC;
 """
+
+
+def could_not(why: str) -> int:
+    print(f"  COULD NOT EVALUATE: {why}")
+    print("")
+    print("SUMMARY: COULD NOT EVALUATE (hard fail)")
+    print("")
+    return 1
 
 
 def main() -> int:
     print("")
-    print("Invariant: no vault plaintext in calendar")
+    print("Invariant: no readable calendar event, except imported ones")
     print("-" * 52)
 
-    db_url = os.environ.get("DATABASE_URL", "").strip()
+    db_url = database_url()
     if not db_url:
-        print("  COULD NOT EVALUATE: DATABASE_URL is not set in the environment")
-        print("")
-        print("SUMMARY: COULD NOT EVALUATE (hard fail)")
-        print("")
-        return 1
+        return could_not("no DATABASE_URL in the environment or .env.production")
 
-    r = subprocess.run(
-        ["psql", db_url, "-tAc", SQL],
-        capture_output=True, text=True,
-    )
+    r = subprocess.run(["psql", db_url, "-X", "-tA", "-F", "\t", "-c", SQL], capture_output=True, text=True)
     if r.returncode != 0:
-        first_line = (r.stderr.strip().splitlines() or ["(no stderr)"])[0]
-        print(f"  COULD NOT EVALUATE: psql failed — {first_line}")
-        print("")
-        print("SUMMARY: COULD NOT EVALUATE (hard fail)")
-        print("")
-        return 1
+        return could_not(f"psql failed — {(r.stderr.strip().splitlines() or ['(no stderr)'])[0]}")
 
     try:
-        count = int((r.stdout or "0").strip() or "0")
-    except ValueError:
-        print(f"  COULD NOT EVALUATE: psql returned non-numeric output: {r.stdout!r}")
-        print("")
-        print("SUMMARY: COULD NOT EVALUATE (hard fail)")
-        print("")
-        return 1
+        rows = [(f[0], [int(n) for n in f[1:]]) for f in (line.split("\t") for line in r.stdout.splitlines() if line)]
+        if any(len(n) != len(COLUMNS) + 1 for _, n in rows):
+            raise ValueError
+    except (ValueError, IndexError):
+        return could_not("psql gave output that makes no sense")
 
-    print(f"  vault calendar rows with a plaintext title: {count}")
+    imported = sum(n[0] for source, n in rows if source == ALLOWED_SOURCE)
+    bad = [(source, n) for source, n in rows if source != ALLOWED_SOURCE]
+    print(f"  imported events, readable and allowed: {imported}")
+    print(f"  any other readable events (should be 0): {sum(n[0] for _, n in bad)}")
+    for source, n in bad:
+        parts = ", ".join(f"{c} {k}" for c, k in zip(COLUMNS, n[1:]) if k)
+        print(f"    source {source or '(none)'}: {n[0]} events ({parts})")
     print("")
-    if count == 0:
-        print("  PASS: every vault calendar row is ciphertext-only")
+
+    if not bad:
+        print("  PASS: only imported events are readable")
         print("")
         print("SUMMARY: PASS")
         print("")
         return 0
 
-    print(f"  FAIL: {count} vault calendar row(s) carry a plaintext title")
-    print("  The vault promise says the developer is blind. This is a breach.")
+    print("  FAIL: events that did not come from an import are stored readable.")
+    print("  The public pages say these are encrypted.")
     print("")
     print("SUMMARY: FAIL")
     print("")
-    return 0 if REPORT_ONLY else 1
+    return 1
 
 
 if __name__ == "__main__":
