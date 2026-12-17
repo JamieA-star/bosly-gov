@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-17 from PLAN.md
 
-**70 active: 6 in progress, 64 not started.**
+**70 active: 5 in progress, 65 not started.**
 
 ## Open items
 
@@ -18,7 +18,7 @@
 - [ ] gov.sonnet_turns_are_decisions — The first build cost £2.98: Haiku 5.5 ran 155 turns for 26p, Sonnet ran 21 turns for 272p — 91% of the bill on 12% of the calls
 - [ ] gov.the_corpus_is_outside_git — PART DONE 7 Nov: the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245…
 - [ ] gov.the_learning_loop — DESIGN FIRST, THEN BUILD
-- [ ] gov.waiting_well_cron_runs — waiting_well has not run since 4 Nov; 3 claims stale
+- [ ] accord.accord_document_current — OPEN 17 Dec
 - [ ] accord.butler_moves_appointments — The butler can only read the calendar, so it cannot move an appointment to another day and keep its time
 - [ ] accord.calendar_job_transactions — IDEA 15 Dec (after launch): from a calendar appointment, add expenses or income linked to that job (materials, fuel, payment received)
 - [ ] accord.chat_memory_route_errors — pm2 logs show a repeated stack trace from .next/server/app/api/chat/memory/route.js
@@ -32,19 +32,18 @@
 - [ ] accord.founder_workspace_loads_slowly — Signing in to the founder account takes a long time to show data and often needs a refresh
 - [ ] accord.hmrc_rules_one_file — IDEA 15 Dec (after launch): every HMRC figure Bosly uses (mileage, use of home, deadlines) in one file, each with its GOV.UK source and a…
 - [ ] accord.inbox_easy_to_scan — Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'
-- [ ] accord.invoice_aggregates_client_appointments — The schema (invoicedAt + invoiceId on CalendarEvent and two composite indexes), a shared nextInvoiceNumber in lib/invoices/numbering.ts,…
 - [ ] accord.invoice_from_any_contact — FEATURE 28 Nov
 - [ ] accord.look_parked — From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours
 - [ ] accord.mailbox_signature — FEATURE 28 Nov
 - [ ] accord.mobile_polish_parked — From ~/audit/MOBILE.md, not done: tap sizes for transaction Edit/Delete, Contacts links, notification buttons, chat Close; tooltips that…
 - [ ] accord.mtd_submission — FINANCE B, size L
-- [ ] accord.option1_words_everywhere — OPEN 26 Nov
 - [ ] accord.passkey_rebuilt — PARKED 24 Nov
 - [ ] accord.receipt_pdf — IDEA 15 Dec (after launch): accept PDF receipts
 - [ ] accord.send_is_bounded — cron/outbox sent every queued email from noreply@bosly.app; it now sends through sendMail from the user's own connected mailbox, fails…
 - [ ] accord.stranger_run — before 27 Dec, once fixes settle: fresh customer account in a private window; sign up, add contact + invoice, sign in on phone; Forgot…
 - [ ] accord.the_question_log_is_the_backlog — data/llm-questions.jsonl records every shape that reached the model
 - [ ] ops.accord_manage_is_a_pa — The audit found the product: calendar, contacts, tasks, reminders and briefing are live
+- [ ] ops.backup_usb_drive — OPEN 17 Dec (Jamie)
 - [ ] ops.backups_encrypted — backup_full.sh does no encryption; the database dumps and the env copies (now holding BOSLY_SERVER_KEY) are plain files
 - [ ] ops.client_department — PART DONE 12 Nov
 - [ ] ops.dependency_audit — 9 Dec: 15 unused packages removed (all 4 criticals, next-auth gone), pnpm lockfile deleted
@@ -59,6 +58,7 @@
 - [ ] ops.inbox_encryption_migration — PARKED 12 Nov
 - [ ] ops.keep_local_and_signin — Keep has no sign-in; keep.bosly.app and gov.bosly.app are behind Cloudflare Access (login), so not open to strangers
 - [ ] ops.offsite_backup — Every backup is on the same server; a dead disk loses everything
+- [ ] ops.offsite_backup_b2 — OPEN 17 Dec (Jamie)
 - [ ] ops.old_transcripts_cleaned — Gov's chat-transcript-*.jsonl files from before 82ace98 may hold customers' decrypted client names and totals, mixed with the founder's
 - [ ] ops.one_butler_capabilities_as_products — THE PRINCIPLE
 - [ ] ops.one_place_says_what_the_product_is — The old product was described in eight files — privacy, safety, terms, the FAQ three times, the layout schema, settings, billing and the…

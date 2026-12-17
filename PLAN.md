@@ -2770,7 +2770,7 @@ Then add more.
     not the feature that's wrong, it's the proposal.
 
 
-[ ] [LIVE] ops.external_services_degrade_honestly — FOUND 19 Oct.
+[x] [LIVE] ops.external_services_degrade_honestly — DONE 17 Dec (q118, QUEUE-26) for sign-up, sign-in and forgot password: they say so when Bosly's mail server is down, instead of Check your email. Test says-when-email-fails. Was: FOUND 19 Oct.
     Three times today an external thing failed and the system lied
     about it:
 
@@ -3565,7 +3565,7 @@ Then add more.
     single fix. Raised 30 Sept.
 
 
-[~] accord.invoice_aggregates_client_appointments — READ SIDE TESTED 10 Oct,
+[x] accord.invoice_aggregates_client_appointments — DONE 17 Dec (q121, QUEUE-26). The write side is proven on a scratch database: 4 requests at once on one job make 1 invoice. Found and fixed: Active's Prepare invoice did not mark the job billed, deleting an invoice did not give its jobs back, and Suggested was a broken guess. Test one-job-one-invoice. Was: READ SIDE TESTED 10 Oct,
     The write side is unproven. The schema (invoicedAt + invoiceId on CalendarEvent and
     two composite indexes), a shared nextInvoiceNumber in
     lib/invoices/numbering.ts, the read route (GET
@@ -3622,7 +3622,7 @@ Then add more.
     does not match how invoicing is done. Raised 30 Sept.
 
 
-[ ] [LIVE] accord.invoice_sender_picker — The send dialog has a
+[x] [LIVE] accord.invoice_sender_picker — DONE 17 Dec (q115, QUEUE-26). The dialog read a field the route does not send, so the choice never showed. It does now, and no mailbox is said before Send. Test send-from-choice. Was: The send dialog has a
     sender picker, shown when more than one connected account
     exists. Built 30 Sept but only exercised with one account;
     the dropdown path is unverified. When a second account is
@@ -4131,7 +4131,7 @@ Then add more.
 
 
 
-[ ] [LIVE] ops.legal_compliance_payment — Legal basics for when
+[x] [LIVE] ops.legal_compliance_payment — DONE 17 Dec (q117 and q119, QUEUE-26). Price, cancelling, refund, Terms and Privacy are beside every pay button; a full refund if asked within 14 days of the first payment (Jamie). LEFT for Jamie: have a solicitor read the Terms. Test pay-terms-shown. Was: Legal basics for when
     Bosly takes payment. Not needed before 3 Oct, but on the
     plan so it doesn't become a panic when the first payment
     lands.
@@ -4351,7 +4351,7 @@ of these closes one instance.
 
 [x] gov.enquiry_status_clears — DONE 10 Dec (q50, q50-gov). A reply from the founder sent by Bosly clears an enquiry (Accord cron/outbox), and so does the butler tool enquiry_mark_handled; both append to consultancy-enquiries-handled.jsonl and the orientation leaves those out; test enquiry-cleared-by-reply, check gov.enquiries_clear. Was: FOUND 24 Nov. Nothing moves a consultancy enquiry off "new": a test sent 10 Nov showed as "1 new enquiry" in every orientation for 14 days. DECIDED 10 Dec (Jamie, Q15): a reply from Jamie clears an enquiry, or saying mark it handled to the butler. DECIDED 10 Dec (Jamie, QUEUE-9 Q2, Q3): the butler sees the business and email domain only; a reply from another mail app does not clear an enquiry, mark it handled does.
 
-[ ] gov.waiting_well_cron_runs — FOUND 24 Nov. waiting_well has not run since 4 Nov; 3 claims stale.
+[x] gov.waiting_well_cron_runs — DONE 17 Dec (q120, QUEUE-26). The check runs at 6am (manifests/crontab.list). The stale Psychiatry UK waits are updated from their page: no standard wait for an assessment, up to 60 to 65 weeks for titration. Review again by 16 Jan. Test waiting-well-figures-agree. Was: FOUND 24 Nov. waiting_well has not run since 4 Nov; 3 claims stale.
 
 [x] gov.executive_cache_route — DONE 3 Dec (q25-gov + q25-accord, Jamie: remove). The answer_cache tool, its tool-loop call and prompt line are gone; middleware lost its preflight exception for the route; checks gov.butler_calls_real_accord_routes and middleware-names-real-routes. Was: FOUND 24 Nov (audit). routers/tools.py:689 calls /api/executive/cache, which Accord no longer has.
 
@@ -4388,7 +4388,7 @@ of these closes one instance.
 
 [x] accord.option1_part_b — CLOSED 10 Dec (Jamie, Q14): no opt-in zero-access; /settings/encrypt stays for first setup only. Was: OPEN 26 Nov. Opt-in zero-access, from ~/audit/OPTION1.md: B1 encrypt page shows the existing words and never makes a new key (it makes one at encrypt/page.tsx:222 today, which would make a default user's data unreadable), B2 password not PIN and no exportedKey in the blob, B3 key-backup in one transaction nulls boslyWrappedKey and publicKey and sets keyMode, B4 recovery asks for the password, B5 Settings shows default / zero-access / locked, B7 recover signs in first. Until B ships, keep /settings/encrypt away from default users.
 
-[ ] accord.option1_words_everywhere — OPEN 26 Nov. C1 changed safety and FAQ only. Still to say Option 1: docs/ACCORD.md, the welcome email, TrustDashboard, WORKING_AGREEMENT.md:132, lib/managed.ts:8, schema.prisma:69. And A5: replace the endless "Unlocking your data…" with retry or recover. PROGRESS 9 Dec (q35): A5 done, the workspace says why it is locked and offers Try again; lib/managed.ts and schema.prisma comments say Option 1; test vault-locked-says-why. LEFT: docs/ACCORD.md and WORKING_AGREEMENT.md:132, which need Jamie's words. PROGRESS 10 Dec: Jamie said yes to rewriting docs/ACCORD.md 1.1 and WORKING_AGREEMENT.md:132 (Q10). Drafts in ~/audit/OPTION1-WORDS-DRAFT.md, waiting for Jamie to approve them before they go in.
+[x] accord.option1_words_everywhere — DONE 17 Dec (q124 and q125-gov, QUEUE-26). docs/ACCORD.md 1.1 and WORKING_AGREEMENT.md say Bosly keeps a locked copy of the key (Jamie approved). The rest of ACCORD.md is still out of date: accord.accord_document_current. Was: OPEN 26 Nov. C1 changed safety and FAQ only. Still to say Option 1: docs/ACCORD.md, the welcome email, TrustDashboard, WORKING_AGREEMENT.md:132, lib/managed.ts:8, schema.prisma:69. And A5: replace the endless "Unlocking your data…" with retry or recover. PROGRESS 9 Dec (q35): A5 done, the workspace says why it is locked and offers Try again; lib/managed.ts and schema.prisma comments say Option 1; test vault-locked-says-why. LEFT: docs/ACCORD.md and WORKING_AGREEMENT.md:132, which need Jamie's words. PROGRESS 10 Dec: Jamie said yes to rewriting docs/ACCORD.md 1.1 and WORKING_AGREEMENT.md:132 (Q10). Drafts in ~/audit/OPTION1-WORDS-DRAFT.md, waiting for Jamie to approve them before they go in.
 
 [x] accord.faq_is_true — DONE 27 Nov (868838a). The FAQ said free indefinitely, no external AI, a free tier after cancelling, and described a duress phrase; the safety page said backups were GPG-encrypted. Now: £25 after a seven-day trial; questions go to Claude as a shape, email rewrites send the draft; the duress answer is removed until verified; backups are not yet separately encrypted. Was: FOUND 26 Nov. The FAQ says five pills are free indefinitely (Accord is £25 after the trial), the chatbot uses no cloud AI (chat goes to Anthropic: accord.privacy_names_anthropic), and describes a duress phrase. The safety page says backups are AES-256 GPG encrypted; today's dump is a plain .sql.gz. Make every line true.
 
@@ -4407,7 +4407,7 @@ of these closes one instance.
 
 [x] accord.chat_misroutes — DONE 27 Nov (0b55bb7, 6551957). Advice questions skip the workflows; email-invoice needs the invoice. Behind it were three faults: the revoked key, pm2 holding the old key and model over .env.production, and claude-haiku-5-5 putting a thinking block before the text block, which askModel read as model_failed. Evidence: +test4 asked how to word an overdue-invoice reminder and got a written answer; llmCallsThisMonth 0 → 1. Was: FOUND 27 Nov. The built-in engine answers before the model and grabs too much: "How should I word a polite reminder for an overdue invoice?" and "What's a friendly way to open a business email to a new client?" both got invoice-chasing answers, and neither reached Claude (llmCallsThisMonth stayed 0). Match intents on the whole question, and fall through to the model when unsure.
 
-[ ] ops.backups_encrypted — FOUND 27 Nov. backup_full.sh does no encryption; the database dumps and the env copies (now holding BOSLY_SERVER_KEY) are plain files. The safety page now says so. Encrypt them, and keep the key away from the dumps (ops.server_key_kept_apart).
+[ ] ops.backups_encrypted — FOUND 27 Nov. backup_full.sh does no encryption; the database dumps and the env copies (now holding BOSLY_SERVER_KEY) are plain files. The safety page now says so. Encrypt them, and keep the key away from the dumps (ops.server_key_kept_apart). PROGRESS 17 Dec: Jamie makes a backup key on the Mac (BACKUP-KEY-MAC.md); only the public half goes on the server. The build waits for it. Found: the code archive also holds .env.production, so the server key is saved twice beside the database.
 
 [x] accord.duress_verified — DONE 16 Dec (q105, QUEUE-24). Checked: there was no decoy; nothing ever read the phrase. Removed from Settings, with Legacy (no contact was ever told) and the General switches nothing read. Test settings-only-what-works. Was: FOUND 27 Nov. DuressSettings is shown on the Security tab, but nobody has verified that a duress phrase unlocks a decoy, or what it means for a default user under Option 1. The FAQ answer was removed until it is proven.
 
@@ -4505,6 +4505,24 @@ of these closes one instance.
 
 [x] accord.coaching_page — DONE 15 Dec (q104, QUEUE-23). Jamie, 15 Dec: the consultancy page (website repair, a day rate, maintenance from 50 pounds) became AI coaching for small businesses: two hours one to one, in Brighton or online, a cheat sheet and a 30-minute follow-up, 195 pounds. One page at /coaching and /consulting (canonical /coaching), both public and in the sitemap; the enquiry form is the call to action, Book a free 15-minute call, on the same route. llms.txt says the same. THE CHECKS: test coaching-page (both addresses, the copy, the price, the form, no old wording left).
 
+[x] accord.lock_screen_ways_out — DONE 17 Dec (q114, QUEUE-26). After paying, the lock screen can check again, and asks by itself when the person comes back. Delete account opens the right place. Test lock-screen-ways-out.
+
+[x] accord.trial_says_when — DONE 17 Dec (q116, QUEUE-26). The workspace says when the free trial ends and how many days are left. Test trial-says-when.
+
+[x] accord.refund_stops_payments — DONE 17 Dec (q119, QUEUE-26). Jamie: a full refund cancels the subscription and locks; a part refund does neither. Test refund-stops-payments.
+
+[x] accord.first_steps — DONE 17 Dec (q122, QUEUE-26). An empty workspace shows four first steps: a client, a job, an invoice, connect email. Test first-steps.
+
+[x] accord.export_can_be_read — DONE 17 Dec (q123, QUEUE-26). Export my data opens the encrypted parts in the browser: a page to read, or JSON. Tasks were missing and are in it now. Test export-can-be-read.
+
+[x] accord.trial_emails — DONE 17 Dec (q126, QUEUE-26). A welcome email on the first sign-in, and one about 3 days before the free trial ends, in UK daytime, once each (words approved by Jamie). The second is sent by the hourly reminders job. Test account-emails.
+
+[ ] ops.backup_usb_drive — OPEN 17 Dec (Jamie). BEFORE ADS. Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before wipe, backs up /etc/fstab, adds the line only once, ends DRIVE OK); then build the nightly encrypted copy and the check that fails if the drive is missing or the last copy is older than 2 days. The copy is locked with the backup key (ops.backups_encrypted), so that key comes first. The script is written and tested with stand-ins, never on a real drive.
+
+[ ] ops.offsite_backup_b2 — OPEN 17 Dec (Jamie). AFTER LAUNCH, once Bosly is earning. Copy the encrypted backups off the site, to Backblaze B2. The USB drive (ops.backup_usb_drive) sits beside the server, so a fire or a theft could take both. THE CHECK: restore one from B2 onto a scratch database.
+
+[ ] accord.accord_document_current — OPEN 17 Dec. AFTER LAUNCH. docs/ACCORD.md outside section 1.1 still describes the old product: a free tier, ten pills, no cloud AI, a PIN backup. Rewrite it, or mark it as history.
+
 [x] accord.adhd_positioning — DONE 17 Dec (q111, QUEUE-25). Jamie, 17 Dec: Bosly is the admin app for self-employed people with ADHD. The front page, title, description, share text, structured data and llms.txt say so, from lib/positioning.ts. Never a health claim: built for, never treats, helps or manages. Test adhd-positioning.
 
 [x] accord.homepage_server_text — DONE 17 Dec (q111, QUEUE-25). The front page sent only a spinner until the browser had checked for a session. Its words are now in the HTML as sent; only the sign-in forms wait. Test adhd-positioning renders the page on the server.
@@ -4569,7 +4587,7 @@ of these closes one instance.
 
 [x] ops.backup_fails_loudly — DONE 29 Nov (aa636d3). backup_full.sh: set -uo pipefail; pg_dump and gzip exit codes checked; gzip -t on the dump; tar errors (other than files changed while reading) stop the backup; nothing old is deleted on failure. Real run: exit 0. Also: bosly_accord granted SELECT on UserSession and default SELECT on future tables, so pg_dump (runs as bosly_accord) covers new tables.
 
-[ ] ops.offsite_backup — FOUND 29 Nov. Every backup is on the same server; a dead disk loses everything. THE BUILD: a free off-site copy, encrypted before it leaves (the backup holds .env.production with BOSLY_SERVER_KEY next to the DB with wrapped keys: together they would undo Option 1). The encryption key must not travel with the backup. THE CHECK: restore one backup from off-site onto a scratch database.
+[ ] ops.offsite_backup — FOUND 29 Nov. Every backup is on the same server; a dead disk loses everything. THE BUILD: a free off-site copy, encrypted before it leaves (the backup holds .env.production with BOSLY_SERVER_KEY next to the DB with wrapped keys: together they would undo Option 1). The encryption key must not travel with the backup. THE CHECK: restore one backup from off-site onto a scratch database. DECIDED 17 Dec (Jamie): first an external USB drive on the server, ops.backup_usb_drive. Off the site: ops.offsite_backup_b2.
 
 [x] ops.reboot_and_updates — DONE 29 Nov. apt upgrade (29 packages incl. kernel 6.8.0-151), reboot 16:43; pm2 (enabled) restored bosly, bosly-gov, bosly-keep, cloudflared; sphere and voice stayed stopped; local health 200, bosly.app 200; no reboot required. Fresh verified backup taken first.
 
