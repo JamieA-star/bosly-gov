@@ -1,13 +1,12 @@
 # TODO — generated 2026-12-17 from PLAN.md
 
-**70 active: 6 in progress, 64 not started.**
+**69 active: 5 in progress, 64 not started.**
 Parked and done items are not shown.
 
-## In progress (6)
+## In progress (5)
 
 - [~] gov.evolve_loop_feedback — The unknown-intents digest is live: lib/intent_classify.py labels each question bug / feature / question / other, evolve_feedback.py groups…
 - [~] gov.the_corpus_is_outside_git — PART DONE 7 Nov: the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245…
-- [~] accord.email_outlook_hotmail — Microsoft sign-in and Graph, tokens encrypted
 - [~] accord.send_is_bounded — cron/outbox sent every queued email from noreply@bosly.app; it now sends through sendMail from the user's own connected mailbox, fails…  [STILL OPEN: the founder's real send test (Inbox reply and assistant email arrive from his own address).]
 - [~] ops.client_department — PART DONE 12 Nov  [STILL OPEN: the queue as a query, recording the send, recording the reply, and the suppression layer.]
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
