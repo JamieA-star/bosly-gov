@@ -690,6 +690,7 @@ THE BUILD, IN ORDER
     labour; the morning report is the handoff. The aim is that ideas
     compound instead of disappearing, and that the founder's head is
     free for the decisions only the founder can make.
+      PROGRESS 17 Dec: the order is gov.jarvis_step_1_one_gate to gov.jarvis_step_6_invest, all after launch (GOV-AUDIT, part 4).
 
     THE RAMP, IN ORDER. Each step is useful on its own.
     1. BACKLOG — a quiet home for the dump (a thought, a bug, a "this
@@ -4504,6 +4505,40 @@ of these closes one instance.
 [ ] accord.receipt_pdf — IDEA 15 Dec (after launch): accept PDF receipts. Encrypted in the browser as raw bytes with the same vault key as photo receipts, with a size limit, and viewed or downloaded from the Finance edit row. Today receipts are photos only (image/*): they are made smaller and encrypted as a photo (lib/actions/receipts.ts). Jamie, 15 Dec: not now.
 
 [x] accord.coaching_page — DONE 15 Dec (q104, QUEUE-23). Jamie, 15 Dec: the consultancy page (website repair, a day rate, maintenance from 50 pounds) became AI coaching for small businesses: two hours one to one, in Brighton or online, a cheat sheet and a 30-minute follow-up, 195 pounds. One page at /coaching and /consulting (canonical /coaching), both public and in the sitemap; the enquiry form is the call to action, Book a free 15-minute call, on the same route. llms.txt says the same. THE CHECKS: test coaching-page (both addresses, the copy, the price, the form, no old wording left).
+
+[x] ops.health_page_honest — DONE 17 Dec (Jamie, q133, QUEUE-33, GOV-AUDIT). /api/health/smoke answered 200 with the database down. Now one failure is a 503, for the deploy and for the monitor outside. Test health-page-honest.ts.
+
+[x] ops.stopped_jobs_are_told — DONE 17 Dec (Jamie, q134 and q136, QUEUE-33). Each email job records when it finished; runners/watch_jobs.py emails Jamie within the hour when one stops or a night's backup is missing, cut short or half the size; /api/health/jobs tells the monitor outside. Test email-jobs-watched.ts, check gov.stopped_jobs_are_told.
+
+[x] gov.ai_emails_need_approval — DONE 17 Dec (Jamie, q135, QUEUE-33). send_email only proposes: Gov's page shows the whole email and it goes when Jamie presses Send, once, within an hour. Before, the AI set confirmed=True itself. Check gov.ai_emails_need_approval.
+
+[x] ops.lockdown_is_real — DONE 17 Dec (Jamie, q137, QUEUE-33). bosly-lockdown stops Accord, proves it, and stays stopped after a restart; deploys and Gov's approvals refuse while it is on. Before, it only printed that it did. Check gov.lockdown_is_real.
+
+[ ] ops.home_network_closed — FOUND 17 Dec (Jamie). Close Gov and Keep on the home network and turn the firewall on. BEFORE LAUNCH. The steps are in STEPS-HOME-NETWORK.md (GOV-AUDIT).
+
+[ ] ops.outside_monitor — FOUND 17 Dec (Jamie). Set up a free monitor outside that rings Jamie's phone when bosly.app or its email jobs stop. BEFORE LAUNCH. The steps are in STEPS-MONITOR.md (GOV-AUDIT).
+
+[ ] gov.one_next_action — FOUND 17 Dec (Jamie). Mark one item NOW, and show it first in the bosly command and the morning email, as one plain sentence with its first step. AFTER LAUNCH. Butler 1 of 5, 1 patch.
+
+[ ] gov.todo_list_of_ten — FOUND 17 Dec (Jamie). TODO.md shows about ten items, each starting with what to do. AFTER LAUNCH. Butler 2 of 5, 1 patch. After launch, ideas and parked are hidden, and NEXT.md goes.
+
+[ ] gov.close_session_command — FOUND 17 Dec (Jamie). scripts/close_session.py: one command records what got done and what is next, and commits it. AFTER LAUNCH. Butler 3 of 5, 1 patch. Replaces the four manual steps in WORKING_AGREEMENT.md.
+
+[ ] gov.morning_email — FOUND 17 Dec (Jamie). One email every morning, five lines: Accord is fine or what is wrong in plain words, then the one next action. AFTER LAUNCH. Butler 4 of 5, 1 patch, after gov.one_next_action. Replaces the failure email and gov.weekly_health_report.
+
+[ ] gov.two_kinds_of_alarm — FOUND 17 Dec (Jamie). What affects customers is told at once; Gov's own machinery once a week in one line. AFTER LAUNCH. Butler 5 of 5, 1 patch. Fix three false alarms: the cost trend, the cost table, and waiting_well, which fails daily from 17 Jan 2027.
+
+[ ] gov.jarvis_step_1_one_gate — FOUND 17 Dec (Jamie). Everything that leaves or changes goes through the q132 gate, and each skill has its own short list of tools. AFTER LAUNCH. Jarvis step 1, 2 patches. Done when a test shows the Research skill cannot write, send or approve. Emails are done (q135).
+
+[ ] gov.jarvis_step_2_run_the_day — FOUND 17 Dec (Jamie). "What now?" gets one action and its first small step; a bad day holds the rest; one word closes the session. AFTER LAUNCH. Jarvis step 2, the five butler fixes and then reminders, 1 more patch. Jamie decides first if it may speak unasked.
+
+[ ] gov.jarvis_step_3_research — FOUND 17 Dec (Jamie). Reads the open web and nothing else: every claim has a link, and it says what it could not check. AFTER LAUNCH. Jarvis step 3, 2 patches. Never holds a tool that changes or sends. Takes over the Monday market watch, in three lines.
+
+[ ] gov.jarvis_step_4_build — FOUND 17 Dec (Jamie). Hands plan items to terminal Claude and collects the QUEUE file (gov.drives_terminal_claude). AFTER LAUNCH. Jarvis step 4, 3 patches. Approval always; never deploys.
+
+[ ] gov.jarvis_step_5_market — FOUND 17 Dec (Jamie). Drafts posts in Jamie's voice and checks the claims (no health claims, no MTD). AFTER LAUNCH. Jarvis step 5, 2 patches. Jamie approves each one before anything goes out.
+
+[ ] gov.jarvis_step_6_invest — FOUND 17 Dec (Jamie). Teaches and explains; suggestions come from Keep's fixed rules; amounts stay on Keep's page and never reach an AI; never trades. AFTER LAUNCH. Jarvis step 6, 2 patches, after the Keep items, not before 2 Jan 2027. FCA solicitor before any other user.
 
 [x] gov.ai_writes_need_approval — DONE 17 Dec (Jamie, q132, QUEUE-32). write_file and patch_file only propose: Gov's page shows the exact diff, and nothing is written until Jamie approves it there, once, within an hour. Folders whose files are run are refused for good. Only committed code is run, by the AI and by the daily runner. Every attempt is in the Gov report. Also closed: grep_file read any file, .env included; plan_write took any file; /fix wrote to live files before approval. Check gov.ai_writes_need_approval.
 

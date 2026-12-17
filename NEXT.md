@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-17 from PLAN.md
 
-**70 active: 5 in progress, 65 not started.**
+**83 active: 5 in progress, 78 not started.**
 
 ## Open items
 
@@ -8,16 +8,27 @@
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
 - [ ] gov.build_quote_learns_from_real_builds — The quote calibrates turns-per-step from builds in the log, and the first build was not attributed (every turn said 'conversation')
 - [ ] gov.checks_name_behaviour_not_paths — Six checks went red or silent in one week because their subject moved: a route directory renamed, two routes deleted, a component split, a…
+- [ ] gov.close_session_command — scripts/close_session.py: one command records what got done and what is next, and commits it
 - [ ] gov.corrections_become_checks — The founder is the tester
 - [ ] gov.drives_terminal_claude — IDEA 12 Dec (after launch): Gov hands plan items to the terminal Claude, collects QUEUE files and reports batches to Jamie through the…
 - [ ] gov.evolve_loop_feedback — The unknown-intents digest is live: lib/intent_classify.py labels each question bug / feature / question / other, evolve_feedback.py groups…
 - [ ] gov.hmrc_rules_watch — IDEA 15 Dec (after launch): a Bosly Gov check, not a Claude scheduled task, that compares the HMRC rules file against GOV.UK on a schedule…
 - [ ] gov.ingest_summary — The founder works in a chat session as well as with the butler, and the chat writes summaries the butler never sees
 - [ ] gov.jarvis_shape — THE DESTINATION, named so the next sessions point at it and do not re-derive it
+- [ ] gov.jarvis_step_1_one_gate — Everything that leaves or changes goes through the q132 gate, and each skill has its own short list of tools
+- [ ] gov.jarvis_step_2_run_the_day — "What now?" gets one action and its first small step; a bad day holds the rest; one word closes the session
+- [ ] gov.jarvis_step_3_research — Reads the open web and nothing else: every claim has a link, and it says what it could not check
+- [ ] gov.jarvis_step_4_build — Hands plan items to terminal Claude and collects the QUEUE file (gov.drives_terminal_claude)
+- [ ] gov.jarvis_step_5_market — Drafts posts in Jamie's voice and checks the claims (no health claims, no MTD)
+- [ ] gov.jarvis_step_6_invest — Teaches and explains; suggestions come from Keep's fixed rules; amounts stay on Keep's page and never reach an AI; never trades
+- [ ] gov.morning_email — One email every morning, five lines: Accord is fine or what is wrong in plain words, then the one next action
+- [ ] gov.one_next_action — Mark one item NOW, and show it first in the bosly command and the morning email, as one plain sentence with its first step
 - [ ] gov.orientation_findable_remote — The founder wants the orientation (where things are and what is in them: the plan, the pile, the memory, the transcript, the checks, the…
 - [ ] gov.sonnet_turns_are_decisions — The first build cost £2.98: Haiku 5.5 ran 155 turns for 26p, Sonnet ran 21 turns for 272p — 91% of the bill on 12% of the calls
 - [ ] gov.the_corpus_is_outside_git — PART DONE 7 Nov: the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245…
 - [ ] gov.the_learning_loop — DESIGN FIRST, THEN BUILD
+- [ ] gov.todo_list_of_ten — TODO.md shows about ten items, each starting with what to do
+- [ ] gov.two_kinds_of_alarm — What affects customers is told at once; Gov's own machinery once a week in one line
 - [ ] accord.accord_document_current — OPEN 17 Dec
 - [ ] accord.butler_moves_appointments — The butler can only read the calendar, so it cannot move an appointment to another day and keep its time
 - [ ] accord.calendar_job_transactions — IDEA 15 Dec (after launch): from a calendar appointment, add expenses or income linked to that job (materials, fuel, payment received)
@@ -53,6 +64,7 @@
 - [ ] ops.esm_and_release_upgrade — 26 security updates need Ubuntu Pro (ESM Apps): check whether its free tier covers this server's business use
 - [ ] ops.feature_usage_is_anonymous — THE TABLE WAS ALREADY THERE
 - [ ] ops.github_cached_refs — LOW
+- [ ] ops.home_network_closed — Close Gov and Keep on the home network and turn the firewall on
 - [ ] ops.ico_fee — A UK controller must pay the ICO data protection fee unless exempt: tier 1 is £52 (£47 by direct debit), and the fixed penalty for not…
 - [ ] ops.inbox_encryption_migration — PARKED 12 Nov
 - [ ] ops.keep_local_and_signin — Keep has no sign-in; keep.bosly.app and gov.bosly.app are behind Cloudflare Access (login), so not open to strangers
@@ -61,6 +73,7 @@
 - [ ] ops.old_transcripts_cleaned — Gov's chat-transcript-*.jsonl files from before 82ace98 may hold customers' decrypted client names and totals, mixed with the founder's
 - [ ] ops.one_butler_capabilities_as_products — THE PRINCIPLE
 - [ ] ops.one_place_says_what_the_product_is — The old product was described in eight files — privacy, safety, terms, the FAQ three times, the layout schema, settings, billing and the…
+- [ ] ops.outside_monitor — Set up a free monitor outside that rings Jamie's phone when bosly.app or its email jobs stop
 - [ ] ops.read_the_question_log_weekly — data/llm-questions.jsonl records every shape that reached the model
 - [ ] ops.reboot_brings_bosly_back — REOPENED 27 Nov
 - [ ] ops.revoke_old_oauth_secrets — Old Google, Microsoft and Facebook OAuth client secrets were in the .data history (not the current ones)
