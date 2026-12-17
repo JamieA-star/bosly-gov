@@ -1,0 +1,56 @@
+#!/bin/bash
+# Stops Bosly (Accord) for everyone, now. For an emergency: a leak, a break-in.
+#   bosly-lockdown            stop it
+#   bosly-lockdown --unlock   start it again
+# Until 17 Dec 2026 this said writes, emails and the database were frozen, and
+# stopped nothing (GOV-AUDIT.md, q137). It now does what it says, and checks.
+set -u
+OWNER=bosly_accord
+FLAG=/mnt/bosly/bosly-data/.data/governor/lockdown.flag
+LOG=/mnt/bosly/bosly-data/.data/governor/lockdown-log.txt
+APP=http://127.0.0.1:3100
+if [ "$(id -un)" != "$OWNER" ]; then
+  exec sudo -u "$OWNER" -H "$(readlink -f "$0")" "$@"
+fi
+command -v pm2 > /dev/null || { [ -s ~/.nvm/nvm.sh ] && . ~/.nvm/nvm.sh; }
+answers() { curl -s -o /dev/null -m 5 "$APP/api/health/smoke"; }
+healthy() { curl -s -m 5 "$APP/api/health/smoke" | grep -q '"status":"pass"'; }
+note() { echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $1" >> "$LOG"; }
+
+case "${1:-}" in
+  "")
+    # The flag first: from here no deploy can start it, and Gov sends and
+    # writes nothing, approved or not.
+    touch "$FLAG" || echo "WARNING: could not leave the lock file. A deploy could start Bosly again."
+    pm2 stop bosly > /dev/null
+    for _ in 1 2 3 4 5 6 7 8 9 10; do answers || break; sleep 1; done
+    if answers; then
+      note "LOCKDOWN FAILED: still answering"
+      echo "NOT LOCKED. Bosly is still answering. Stop everything, Gov and Keep too: sudo systemctl stop pm2-bosly_accord"
+      exit 1
+    fi
+    pm2 save > /dev/null || echo "WARNING: a restart of the server would start Bosly again (pm2 save failed)."
+    note "LOCKED"
+    echo "LOCKED. Bosly is stopped for everyone, and stays stopped after a restart."
+    echo "  Stopped:       the website, the app, and every customer email and reminder."
+    echo "  Also stopped:  deploys, and anything Gov's AI wants to send or write."
+    echo "  Still running: the database, backups, Gov and Keep. Nothing was deleted."
+    echo "  Customers see an error page. Card payments go on at Stripe, which tells Bosly later."
+    echo "To start it again: bosly-lockdown --unlock"
+    ;;
+  --unlock)
+    [ -e "$FLAG" ] || echo "It was not locked. Making sure it runs."
+    rm -f "$FLAG"
+    pm2 start bosly > /dev/null
+    for _ in $(seq 1 30); do healthy && break; sleep 1; done
+    if ! healthy; then
+      note "UNLOCK FAILED: not healthy"
+      echo "NOT RUNNING YET. The lock is off, but Bosly is not well. Look at: pm2 logs bosly --lines 40 --nostream"
+      exit 1
+    fi
+    pm2 save > /dev/null || echo "WARNING: pm2 save failed. Run it by hand: pm2 save"
+    note "UNLOCKED"
+    echo "UNLOCKED. Bosly is running and healthy. Emails that were waiting go out within a minute."
+    ;;
+  *) echo "Use: bosly-lockdown   or   bosly-lockdown --unlock"; exit 2 ;;
+esac

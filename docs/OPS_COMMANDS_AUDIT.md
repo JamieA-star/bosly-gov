@@ -40,7 +40,7 @@ but out of PATH.
 | `bosly-clean` | Disk analysis |
 | `bosly-feedback` | Feedback reader — feeds `gov.evolve_loop_feedback` |
 | `bosly-housekeep` | Server housekeeping |
-| `bosly-lockdown` | Emergency freeze of write operations |
+| `bosly-lockdown` | Emergency stop of Accord for everyone (bin/bosly-lockdown, q137) |
 | `bosly` | Orientation command |
 
 ## Wrap as check
