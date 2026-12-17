@@ -27,6 +27,11 @@ import threading
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
+# The runner marks what a check does as "by check", and the report then leaves
+# it out. Here the attempts stand for the AI's own, in a temporary folder: with
+# the mark on, step 5 failed under the runner and passed by hand (17 Dec 2026).
+os.environ.pop("BOSLY_IN_A_CHECK", None)
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
