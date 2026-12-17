@@ -1,6 +1,6 @@
 # NEXT — generated 2026-12-17 from PLAN.md
 
-**68 active: 6 in progress, 62 not started.**
+**70 active: 6 in progress, 64 not started.**
 
 ## Open items
 
@@ -23,6 +23,8 @@
 - [ ] accord.calendar_job_transactions — IDEA 15 Dec (after launch): from a calendar appointment, add expenses or income linked to that job (materials, fuel, payment received)
 - [ ] accord.chat_memory_route_errors — pm2 logs show a repeated stack trace from .next/server/app/api/chat/memory/route.js
 - [ ] accord.client_side_calendar_join — The shape is already in read_accord: dates, times, contactId, isAllDay, source
+- [ ] accord.email_outlook_hotmail — OPEN 16 Dec (Jamie)
+- [ ] accord.encrypt_calendar_imports — OPEN 17 Dec (Jamie)
 - [ ] accord.finance_amounts_encrypted — DECISION, FINANCE
 - [ ] accord.finance_more_than_one_business — FINANCE A8, size L
 - [ ] accord.finance_simplified_expenses — FINANCE A7, size M

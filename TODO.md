@@ -1,6 +1,6 @@
 # TODO — generated 2026-12-17 from PLAN.md
 
-**68 active: 6 in progress, 62 not started.**
+**70 active: 6 in progress, 64 not started.**
 Parked and done items are not shown.
 
 ## In progress (6)
@@ -12,7 +12,7 @@ Parked and done items are not shown.
 - [~] ops.client_department — PART DONE 12 Nov  [STILL OPEN: the queue as a query, recording the send, recording the reply, and the suppression layer.]
 - [~] ops.deploy_smoke_test_covers_routes — The deploy smoke test is http://localhost:3100/api/health/smoke only
 
-## Not started (62)
+## Not started (64)
 
 - [ ] gov.a_build_that_asks_teaches_the_next_one — A build that parks on a question adds a decision to its own spec — but only if a human writes it
 - [ ] gov.a_page_that_restates_a_mechanism_drifts — Four times this week a page described something that was not there: nine pills, a duress phrase, a recovery phrase at signup, two cookies…
@@ -31,6 +31,8 @@ Parked and done items are not shown.
 - [ ] accord.calendar_job_transactions — IDEA 15 Dec (after launch): from a calendar appointment, add expenses or income linked to that job (materials, fuel, payment received)
 - [ ] accord.chat_memory_route_errors — pm2 logs show a repeated stack trace from .next/server/app/api/chat/memory/route.js
 - [ ] accord.client_side_calendar_join — The shape is already in read_accord: dates, times, contactId, isAllDay, source
+- [ ] accord.email_outlook_hotmail — OPEN 16 Dec (Jamie)
+- [ ] accord.encrypt_calendar_imports — OPEN 17 Dec (Jamie)
 - [ ] accord.finance_amounts_encrypted — DECISION, FINANCE
 - [ ] accord.finance_more_than_one_business — FINANCE A8, size L
 - [ ] accord.finance_simplified_expenses — FINANCE A7, size M

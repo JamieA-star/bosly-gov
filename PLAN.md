@@ -4505,6 +4505,18 @@ of these closes one instance.
 
 [x] accord.coaching_page — DONE 15 Dec (q104, QUEUE-23). Jamie, 15 Dec: the consultancy page (website repair, a day rate, maintenance from 50 pounds) became AI coaching for small businesses: two hours one to one, in Brighton or online, a cheat sheet and a 30-minute follow-up, 195 pounds. One page at /coaching and /consulting (canonical /coaching), both public and in the sitemap; the enquiry form is the call to action, Book a free 15-minute call, on the same route. llms.txt says the same. THE CHECKS: test coaching-page (both addresses, the copy, the price, the form, no old wording left).
 
+[x] accord.adhd_positioning — DONE 17 Dec (q111, QUEUE-25). Jamie, 17 Dec: Bosly is the admin app for self-employed people with ADHD. The front page, title, description, share text, structured data and llms.txt say so, from lib/positioning.ts. Never a health claim: built for, never treats, helps or manages. Test adhd-positioning.
+
+[x] accord.homepage_server_text — DONE 17 Dec (q111, QUEUE-25). The front page sent only a spinner until the browser had checked for a session. Its words are now in the HTML as sent; only the sign-in forms wait. Test adhd-positioning renders the page on the server.
+
+[x] gov.db_checks_run_from_cron — DONE 17 Dec (q112, QUEUE-25). Checks that read DATABASE_URL only from the environment could not run from cron, and failed with COULD NOT EVALUATE. hasProduct_vault_false, invoices_month_filter and invoices_months_list now use lib/db_url.py (the environment, then .env.production). The two invoice checks test the rule the routes use, workMonth then issueDate, and fail if the route changes.
+
+[x] gov.vault_plaintext_calendar_rule — DONE 17 Dec (q113, QUEUE-25). Jamie: the check allows events imported from a calendar file (ics-import) and fails on any other readable title, notes, place or client. It no longer counts the word [encrypted] as readable, runs from cron, and exits 1 on a fault. Encrypting imports is accord.encrypt_calendar_imports.
+
+[ ] accord.encrypt_calendar_imports — OPEN 17 Dec (Jamie). AFTER LAUNCH. Encrypt events imported from a calendar file: read the .ics file in the browser and lock the title, notes and place before anything is sent, as an event added in Bosly is. Today the server reads the file and stores them readable, and Privacy, Safety and the FAQ say so. With it: what to do about events already imported, the public wording, and gov.vault_plaintext_calendar stops allowing ics-import.
+
+[ ] accord.email_outlook_hotmail — OPEN 16 Dec (Jamie). BEFORE ADS, do not build yet. Outlook.com, Hotmail and Live accounts can connect, for sending and for the Inbox. Microsoft blocks basic-auth IMAP and SMTP for these, so use OAuth: a free Microsoft Entra app registration, then Graph, or IMAP/SMTP with XOAUTH2. Tokens are stored encrypted, like the other mail credentials. Until it ships, the connect screen says plainly which providers work (Gmail, Yahoo, iCloud, IONOS) and that Outlook/Hotmail is coming. NOTE: an iCloud connection reaches only the iCloud mailbox, not other accounts added to Apple Mail on the phone.
+
 [x] accord.trial_pays_at_the_end — DONE 16 Dec (q106, QUEUE-24). Subscribing in the trial takes the first 25 pounds when the trial ends (Jamie). In its last two days Stripe cannot wait, so it is taken today and the button says Pay 25 pounds today. Test trial-pays-at-the-end.
 
 [x] accord.first_screen_true — DONE 16 Dec (q107, QUEUE-24). Outstanding shows what is owed (it always said 0), counts and words agree (1 item), a name is not wiped while typed or saved as Dave null, and deleting a sent invoice asks first. Test first-screen-true.
