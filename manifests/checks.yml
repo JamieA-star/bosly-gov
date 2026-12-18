@@ -51,6 +51,9 @@ projects:
         - id: gov.one_next_action
           severity: medium
           command: python3 checks/one_next_action.py
+        - id: gov.todo_top_ten
+          severity: medium
+          command: python3 checks/todo_top_ten.py
         - id: gov.unanswered_in_the_pile
           severity: medium
           command: python3 checks/unanswered_in_the_pile.py
