@@ -11,7 +11,6 @@ Next: Set up free UptimeRobot phone alerts for bosly.app and its email jobs (ops
 - [ ] accord.finance_simplified_expenses — Mileage, use of home and cash-basis settings are missing
 - [ ] accord.finance_more_than_one_business — One business per user
 - [ ] accord.mtd_submission — No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition
-- [ ] keep.start_2_jan — On 2 Jan 2027, take [GATED] off the Keep items below and start at the top
 - [ ] gov.the_corpus_is_outside_git — the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245 items, clean ids,…
 - [ ] ops.client_department — Its own department, next to the plan and the memory, not inside the scout
 - [ ] gov.evolve_loop_feedback — The unknown-intents digest is live: lib/intent_classify.py labels each question bug / feature / question / other, evolve_feedback.py groups…
@@ -75,8 +74,6 @@ Next: Set up free UptimeRobot phone alerts for bosly.app and its email jobs (ops
 - [ ] gov.jarvis_step_1_one_gate — Everything that leaves or changes goes through the q132 gate, and each skill has its own short list of tools
 - [ ] gov.jarvis_step_3_research — Reads the open web and nothing else: every claim has a link, and it says what it could not check
 - [ ] gov.jarvis_step_5_market — Drafts posts in Jamie's voice and checks the claims (no health claims, no MTD)
-- [ ] gov.jarvis_step_6_invest — Teaches and explains; suggestions come from Keep's fixed rules; amounts stay on Keep's page and never reach an AI; never trades
-- [ ] ops.keep_local_and_signin — Keep has no sign-in; keep.bosly.app and gov.bosly.app are behind Cloudflare Access (login), so not open to strangers
 - [ ] gov.jarvis_step_4_build — Hands plan items to terminal Claude and collects the QUEUE file (gov.drives_terminal_claude)
 - [ ] ops.offsite_backup_b2 — Copy the encrypted backups off the site, to Backblaze B2
 - [ ] accord.accord_document_current — docs/ACCORD.md outside section 1.1 still describes the old product: a free tier, ten pills, no cloud AI, a PIN backup
@@ -86,3 +83,6 @@ Next: Set up free UptimeRobot phone alerts for bosly.app and its email jobs (ops
 - [ ] accord.hmrc_rules_one_file — every HMRC figure Bosly uses (mileage, use of home, deadlines) in one file, each with its GOV.UK source and a lastChecked date; an…
 - [ ] gov.hmrc_rules_watch — a Bosly Gov check, not a Claude scheduled task, that compares the HMRC rules file against GOV.UK on a schedule and flags any change in the…
 - [ ] gov.drives_terminal_claude — Gov hands plan items to the terminal Claude, collects QUEUE files and reports batches to Jamie through the butler
+- [ ] keep.start_2_jan — On 2 Jan 2027, take [GATED] off the Keep items below and start at the top  (starts 2 Jan 2027)
+- [ ] gov.jarvis_step_6_invest — Teaches and explains; suggestions come from Keep's fixed rules; amounts stay on Keep's page and never reach an AI; never trades  (starts 2 Jan 2027)
+- [ ] ops.keep_local_and_signin — Keep has no sign-in; keep.bosly.app and gov.bosly.app are behind Cloudflare Access (login), so not open to strangers  (starts 2 Jan 2027)

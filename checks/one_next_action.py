@@ -10,10 +10,13 @@ smallest. It is the first line of NEXT.md and the top of Gov's page.
   3. NEXT.md's first line is today's next action from the real PLAN.md.
   4. Gov's page gets it from /api/next, and only Gov's own page can.
   5. The page shows it as text, so nothing in PLAN.md can run there.
+  6. An item with a start date still to come is never the next action, and
+     comes last, until that day (q141).
 
 Run:
     python3 checks/one_next_action.py
 """
+import datetime
 import http.client
 import json
 import re
@@ -95,8 +98,12 @@ def main():
     check("2. an empty plan says so, without failing", na.next_action([]) is None and "nothing" in na.next_line([]))
 
     # 3
-    first = (ROOT / "NEXT.md").read_text(encoding="utf-8").split("\n", 1)[0]
-    check("3. NEXT.md starts with today's next action (run scripts/gen_todo.py)", first == na.next_line(), f"{first!r} vs {na.next_line()!r}")
+    # As of the day NEXT.md was made: a start date passing does not turn this red.
+    nxt = (ROOT / "NEXT.md").read_text(encoding="utf-8")
+    first = nxt.split("\n", 1)[0]
+    made = re.search(r"generated (\d{4}-\d\d-\d\d)", nxt)
+    want = na.next_line(today=datetime.date.fromisoformat(made.group(1))) if made else None
+    check("3. NEXT.md starts with the next action (run scripts/gen_todo.py)", first == want, f"{first!r} vs {want!r}")
 
     # 4
     import server
@@ -133,6 +140,26 @@ def main():
     check("5. the page has the box above the approvals", 0 < html.find('id="nextAction"') < html.find('id="writes"'))
     check("5. it is filled as text only", "/gov/api/next" in fn and "el(" in fn and not re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write", fn), fn)
     check("5. the page asks for it when it opens", re.search(r"init\(\)[\s\S]*loadNext\(\)", js[js.index("async function init"):]) is not None)
+
+    # 6
+    dated = PLAN + """
+[ ] a.on_date — On 2 Jan 2027, do the dated thing. BEFORE LAUNCH. size XS.
+
+[ ] a.not_before — Do the later thing. BEFORE LAUNCH, not before 9 Jan 2027. size XS.
+
+[ ] a.start — Do the started-later thing. BEFORE LAUNCH, start 5 Jan 2027. size XS.
+
+[ ] a.from — Fix the alarm, which fails daily from 17 Jan 2027. BEFORE LAUNCH. size XS.
+"""
+    day = lambda d: datetime.date(2027, 1, d)
+    ids = lambda d: [r["id"] for r in na.ranked(dated, today=day(d))]
+    nid = lambda d: na.next_action(today=day(d), rows=na.ranked(dated, today=day(d)))["id"]
+    check("6. before its date: not the next action, and last", nid(1) == "a.from" and ids(1)[-3:] == ["a.on_date", "a.start", "a.not_before"], ids(1)[-4:])
+    check("6. on its date: in its place again", nid(2) == "a.on_date" and ids(2).index("a.on_date") < ids(2).index("a.ads_small"), ids(2)[:4])
+    check("6. 'not before' and 'start' are start dates too", ids(5)[-1:] == ["a.not_before"] and ids(9)[-1] == "a.blocked", (ids(5)[-2:], ids(9)[-2:]))
+    check("6. 'fails daily from' is not a start date", not na.ranked(dated, today=day(1))[0]["waiting"] and na.ranked(dated, today=day(1))[0]["id"] == "a.from")
+    only_later = "[ ] b.x — On 2 Jan 2027, do it. BEFORE LAUNCH.\n"
+    check("6. when everything waits, it says when the first can start", na.next_action(na.ranked(only_later, today=day(1))) is None and na.next_line(na.ranked(only_later, today=day(1))) == "Next: nothing open can start before 2 Jan 2027.")
 
     print(f"SUMMARY: {'PASS' if not failed else str(failed) + ' FAILED'}")
     return 1 if failed else 0

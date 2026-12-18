@@ -13,7 +13,14 @@ before:
      An item with no size goes after the ones that have one.
   3. Started ([~]) before not started.
   4. Its place in PLAN.md.
+
+An item with a start date still to come waits at the end: it is never the
+next action and not in TODO.md's top ten until that day (q141). A start
+date is written "On 2 Jan 2027" at the start of the item, or "not before
+2 Jan 2027", or "start 2 Jan 2027" anywhere in it. Other dates, such as
+"fails daily from 17 Jan 2027", do not count.
 """
+import datetime
 import re
 from pathlib import Path
 
@@ -25,6 +32,8 @@ WHEN_MARK = re.compile(r"\b(BEFORE LAUNCH|BEFORE ADS|AFTER LAUNCH)\b")
 SIZES = {"XS": 1, "S": 2, "M": 3, "L": 4, "XL": 5}
 SIZE_MARK = re.compile(r"\bsize (XS|S|M|L|XL)\b|\b(\d+) (?:more )?patch(?:es)?\b")
 NO_SIZE = 9
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+START_MARK = re.compile(r"(?:^\[[ x~]\][^—]*—\s*On|\bnot before|\bstarts?(?: on)?)\s+(\d{1,2}) (" + "|".join(MONTHS) + r")[a-z]* (20\d\d)\b")
 
 # A label at the start says when or how far, not what to do: "FOUND 7 Nov.",
 # "OPEN 17 Dec (Jamie).", "FINANCE A7, size M.", "DECISION, FINANCE." The
@@ -88,8 +97,27 @@ def _size(block):
     return min(n, 3) + 1, f"{n} patch" + ("" if n == 1 else "es")
 
 
-def ranked(text=None):
-    """Every active item (open, not LIVE or GATED), most important first."""
+def _starts(block):
+    """The item's start date, or None. With two, the later one."""
+    found = []
+    for m in START_MARK.finditer(" ".join(x.strip() for x in block)):
+        try:
+            found.append(datetime.date(int(m.group(3)), MONTHS.index(m.group(2)) + 1, int(m.group(1))))
+        except ValueError:
+            pass
+    return max(found) if found else None
+
+
+def nice(iso):
+    """2027-01-02 as 2 Jan 2027."""
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+
+
+def ranked(text=None, today=None):
+    """Every active item (open, not LIVE or GATED), most important first.
+    Items whose start date is after today come last, marked waiting."""
+    today = today or datetime.date.today()
     lines = (PLAN.read_text(encoding="utf-8") if text is None else text).splitlines()
     out = []
     for i, line in enumerate(lines):
@@ -100,22 +128,26 @@ def ranked(text=None):
         when = _when(b)
         size, size_text = _size(b)
         blocked = m.group(2) == "BLOCKED"
+        starts = _starts(b)
+        waiting = bool(starts and starts > today)
         out.append({
             "id": m.group(3), "marker": m.group(1), "tag": m.group(2) or "",
             "summary": summary(b), "block": b, "when": when or "", "size": size_text,
-            "key": (1 if blocked else 0, WHEN.index(when), size, 0 if m.group(1) == "~" else 1, len(out)),
+            "starts": starts.isoformat() if starts else "", "waiting": waiting,
+            "key": (2 if waiting else 1 if blocked else 0, starts.isoformat() if waiting else "", WHEN.index(when), size, 0 if m.group(1) == "~" else 1, len(out)),
         })
     out.sort(key=lambda r: r["key"])
     return out
 
 
-def next_action(rows=None):
+def next_action(rows=None, today=None):
     """The one item to do now and one sentence of why, or None."""
-    rows = ranked() if rows is None else rows
+    rows = ranked(today=today) if rows is None else rows
+    rows = [r for r in rows if not r["waiting"]]
     if not rows:
         return None
     top = rows[0]
-    same = [r for r in rows if r["key"][:2] == top["key"][:2]]
+    same = [r for r in rows if r["key"][:3] == top["key"][:3]]
     if top["key"][0]:
         return {"id": top["id"], "summary": top["summary"], "when": top["when"], "size": top["size"],
                 "why": "Everything open is BLOCKED, and this one is first in PLAN.md."}
@@ -125,7 +157,7 @@ def next_action(rows=None):
         when = "Nothing is marked BEFORE LAUNCH or BEFORE ADS"
     else:
         when = f"Nothing is marked BEFORE LAUNCH or BEFORE ADS, so {top['when']} items are next"
-    smallest = [r for r in same if r["key"][2] == top["key"][2]]
+    smallest = [r for r in same if r["key"][3] == top["key"][3]]
     started = top["marker"] == "~" and any(r["marker"] == " " for r in smallest)
     first = "already started" if started else "first in PLAN.md"
     if len(same) == 1:
@@ -140,9 +172,13 @@ def next_action(rows=None):
             "when": top["when"], "size": top["size"]}
 
 
-def next_line(rows=None):
+def next_line(rows=None, today=None):
     """NEXT.md's first line."""
+    rows = ranked(today=today) if rows is None else rows
     n = next_action(rows)
     if n is None:
+        later = sorted(r["starts"] for r in rows if r["waiting"])
+        if later:
+            return f"Next: nothing open can start before {nice(later[0])}."
         return "Next: nothing is open in PLAN.md."
     return f"Next: {n['summary']} ({n['id']}). Why: {n['why']}"
