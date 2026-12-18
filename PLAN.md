@@ -4514,13 +4514,13 @@ of these closes one instance.
 
 [x] ops.lockdown_is_real — DONE 17 Dec (Jamie, q137, QUEUE-33). bosly-lockdown stops Accord, proves it, and stays stopped after a restart; deploys and Gov's approvals refuse while it is on. Before, it only printed that it did. Check gov.lockdown_is_real.
 
-[ ] ops.home_network_closed — FOUND 17 Dec (Jamie). Close Gov and Keep on the home network and turn the firewall on. BEFORE LAUNCH. The steps are in STEPS-HOME-NETWORK.md (GOV-AUDIT).
+[x] ops.home_network_closed — DONE 18 Dec (Jamie, STEPS-HOME-NETWORK.md). Part A took Gov and Keep out of nginx; Part B turned the firewall on, SSH from the home network only. Evidence: the script printed DONE, SSH from the Mac still works after a new login, and https://bosly.app/api/health/smoke says pass.
 
-[ ] ops.outside_monitor — FOUND 17 Dec (Jamie). Set up a free monitor outside that rings Jamie's phone when bosly.app or its email jobs stop. BEFORE LAUNCH. The steps are in STEPS-MONITOR.md (GOV-AUDIT).
+[ ] ops.phone_alerts_uptimerobot — FOUND 17 Dec (Jamie). Set up free UptimeRobot phone alerts for bosly.app and its email jobs. BEFORE ADS. A keyword monitor on https://bosly.app/api/health/smoke for "status":"pass", every 5 minutes, alerts in the phone app. Then, at least two hours after batch 33 is deployed, a second one on https://bosly.app/api/health/jobs. Steps: STEPS-MONITOR.md. Done when a test alert has reached the phone from each.
 
-[ ] gov.one_next_action — FOUND 17 Dec (Jamie). Mark one item NOW, and show it first in the bosly command and the morning email, as one plain sentence with its first step. AFTER LAUNCH. Butler 1 of 5, 1 patch.
+[x] gov.one_next_action — DONE 18 Dec (Jamie, q139, QUEUE-34). One item, not a menu: BEFORE LAUNCH first, then BEFORE ADS, then the smallest, with one sentence of why. It is NEXT.md's first line, the box at the top of Gov's page and the first thing the bosly command prints. lib/next_action.py; check gov.one_next_action. The morning email comes with gov.morning_email.
 
-[ ] gov.todo_list_of_ten — FOUND 17 Dec (Jamie). TODO.md shows about ten items, each starting with what to do. AFTER LAUNCH. Butler 2 of 5, 1 patch. After launch, ideas and parked are hidden, and NEXT.md goes.
+[x] gov.todo_list_of_ten — DONE 18 Dec (Jamie, q140, QUEUE-34). TODO.md opens with the next action, then the top ten in the same order, then how many more and where: NEXT.md has all of them in that order. Check gov.todo_top_ten. Still to do, after launch: hide ideas, and retire NEXT.md.
 
 [ ] gov.close_session_command — FOUND 17 Dec (Jamie). scripts/close_session.py: one command records what got done and what is next, and commits it. AFTER LAUNCH. Butler 3 of 5, 1 patch. Replaces the four manual steps in WORKING_AGREEMENT.md.
 

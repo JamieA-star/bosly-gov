@@ -1,13 +1,12 @@
-Next: Close Gov and Keep on the home network and turn the firewall on (ops.home_network_closed). Why: It is BEFORE LAUNCH, and it is first in PLAN.md (none of the 2 has a size).
+Next: Set up free UptimeRobot phone alerts for bosly.app and its email jobs (ops.phone_alerts_uptimerobot). Why: It is BEFORE ADS, and it is first in PLAN.md (none of the 2 has a size).
 
 # NEXT — generated 2026-12-18 from PLAN.md
 
-**83 active: 5 in progress, 78 not started.** Most important first.
+**80 active: 5 in progress, 75 not started.** Most important first.
 
 ## Open items
 
-- [ ] ops.home_network_closed — Close Gov and Keep on the home network and turn the firewall on
-- [ ] ops.outside_monitor — Set up a free monitor outside that rings Jamie's phone when bosly.app or its email jobs stop
+- [ ] ops.phone_alerts_uptimerobot — Set up free UptimeRobot phone alerts for bosly.app and its email jobs
 - [ ] ops.backup_usb_drive — Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before…
 - [ ] accord.finance_simplified_expenses — Mileage, use of home and cash-basis settings are missing
 - [ ] accord.finance_more_than_one_business — One business per user
@@ -69,8 +68,6 @@ Next: Close Gov and Keep on the home network and turn the firewall on (ops.home_
 - [ ] accord.butler_moves_appointments — The butler can only read the calendar, so it cannot move an appointment to another day and keep its time
 - [ ] gov.orientation_findable_remote — The founder wants the orientation (where things are and what is in them: the plan, the pile, the memory, the transcript, the checks, the…
 - [ ] ops.dependency_audit — 9 Dec: 15 unused packages removed (all 4 criticals, next-auth gone), pnpm lockfile deleted
-- [ ] gov.one_next_action — Mark one item NOW, and show it first in the bosly command and the morning email, as one plain sentence with its first step
-- [ ] gov.todo_list_of_ten — md shows about ten items, each starting with what to do
 - [ ] gov.close_session_command — scripts/close_session.py: one command records what got done and what is next, and commits it
 - [ ] gov.morning_email — One email every morning, five lines: Accord is fine or what is wrong in plain words, then the one next action
 - [ ] gov.two_kinds_of_alarm — What affects customers is told at once; Gov's own machinery once a week in one line
