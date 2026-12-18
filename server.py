@@ -383,6 +383,9 @@ class BoslyHandler(BaseHTTPRequestHandler):
         if path == "/api/writes":
             self.handle_api_writes("list")
             return
+        if path == "/api/next":
+            self.handle_api_next()
+            return
         if path == "/api/context/current-file":
             self.handle_current_file()
             return
@@ -593,6 +596,18 @@ class BoslyHandler(BaseHTTPRequestHandler):
         host = (self.headers.get("Host") or "").rsplit(":", 1)[0].strip("[]").lower()
         mine = host in ("localhost", "127.0.0.1", "::1", "bosly.app") or host.endswith(".bosly.app")
         return mine and self.headers.get("X-Bosly-Gov") == "1" and self.headers.get("Sec-Fetch-Site", "same-origin") == "same-origin"
+
+    def handle_api_next(self) -> None:
+        """The one next action for the top of Gov's page (q139)."""
+        if not self._from_this_page():
+            self._send_json({"ok": False, "error": "Open Gov's own page for this."}, status=HTTPStatus.FORBIDDEN)
+            return
+        try:
+            from lib.next_action import next_action
+            self._send_json({"ok": True, "next": next_action()})
+        except Exception as e:
+            logging.exception("next action failed: %s", e)
+            self._send_json({"ok": False, "error": "Gov could not read PLAN.md."}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
 
     def handle_api_writes(self, action: str) -> None:
         """What the AI wants to write (q132) or send (q135): the list, approve one, deny one."""

@@ -648,6 +648,25 @@ async function streamChatMessage(message, onContext, onToken, onDone) {
     } catch {}
   }
 
+  // The one next action (q139). Text only, so nothing in PLAN.md runs here.
+  const nextBox = document.getElementById("nextAction");
+  async function loadNext() {
+    if (!nextBox) return;
+    try {
+      const r = await fetch("/gov/api/next", { headers: GOV });
+      const d = await r.json();
+      if (!d.ok) return;
+      if (!d.next) {
+        nextBox.replaceChildren(el("p", "Nothing is open in the plan."));
+      } else {
+        const what = el("p");
+        what.append(el("strong", "Next: "), d.next.summary + " (" + d.next.id + ")");
+        nextBox.replaceChildren(what, el("p", "Why: " + d.next.why, "why"));
+      }
+      nextBox.hidden = false;
+    } catch {}
+  }
+
   async function onSubmit(e) {
     e.preventDefault();
     if (waiting) return;
@@ -768,6 +787,8 @@ async function streamChatMessage(message, onContext, onToken, onDone) {
     bind();
     loadWrites();
     setInterval(loadWrites, 10000);
+    loadNext();
+    setInterval(loadNext, 300000);
     await checkHealth();
     chatInput.focus();
     if (!messageHistory.length) {

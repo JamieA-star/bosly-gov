@@ -16,6 +16,14 @@ echo ""
 echo "Generated: $(date -u +'%Y-%m-%d %H:%M UTC')"
 echo ""
 
+# The one next action (q139), before anything else
+echo "----------------------------------------------------------------"
+echo "NEXT"
+echo "----------------------------------------------------------------"
+echo ""
+(cd "$GOV_DIR" && python3 -c 'from lib.next_action import next_line; print(next_line())' 2>/dev/null) || echo "(could not read PLAN.md)"
+echo ""
+
 # Pipeline state
 echo "----------------------------------------------------------------"
 echo "PIPELINE STATE"

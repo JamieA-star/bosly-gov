@@ -258,6 +258,10 @@
     .write .row { display: flex; gap: 10px; margin-top: 10px; }
     .write button { min-height: 44px; }
 
+    .next { background: var(--card); border: 1px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; }
+    .next p { margin: 0; overflow-wrap: anywhere; }
+    .next .why { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+
     .saved-empty { color: var(--muted); padding: 8px 4px; }
 
     @media (max-width: 640px) {
@@ -278,6 +282,9 @@
       <div id="statusText" class="status-text" aria-live="polite">Connecting</div>
     </header>
 
+    <!-- The one next action from PLAN.md (q139). Hidden until Gov answers. -->
+    <div id="nextAction" class="next" role="region" aria-label="Next" hidden></div>
+
     <!-- Files the AI wants to write. Empty means nothing is waiting. -->
     <div id="writes" class="writes" role="region" aria-label="Waiting for your approval" aria-live="polite"></div>
 
@@ -294,6 +301,6 @@
       </form>
     </footer>
   </div>
-  <script src="/gov/app.js?v=24"></script>
+  <script src="/gov/app.js?v=25"></script>
 </body>
 </html>

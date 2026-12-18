@@ -3,6 +3,7 @@
 import sys, re, pathlib, datetime
 sys.path.insert(0, "/home/bosly_accord/bosly-gov")
 from routers.tools import plan_query
+from lib.next_action import ranked, next_line
 
 r = plan_query(status="active")["result"]
 if r["count"] < 0:
@@ -80,12 +81,17 @@ doc += render(notstarted, "[ ]")
 pathlib.Path("/home/bosly_accord/bosly-gov/TODO.md").write_text("\n".join(doc) + "\n", encoding="utf-8")
 # NEXT.md is generated too — the mirror drifts when hand-kept, and it is
 # the last hand-kept file. Same active set, one line each, so
-# next_md_tracks_plan passes by construction.
-nextdoc = [f"# NEXT — generated {today} from PLAN.md", "",
-           f"**{len(inprog)+len(notstarted)} active: {len(inprog)} in progress, {len(notstarted)} not started.**", "",
+# next_md_tracks_plan passes by construction. Its first line is the one
+# next action (q139), and the items follow in the same order.
+rows = ranked()
+if sorted(x["id"] for x in rows) != sorted(x["id"] for x in r["rows"]):
+    print("ABORT: lib/next_action.py and plan_query disagree on the open items"); sys.exit(1)
+nextdoc = [next_line(rows), "",
+           f"# NEXT — generated {today} from PLAN.md", "",
+           f"**{len(inprog)+len(notstarted)} active: {len(inprog)} in progress, {len(notstarted)} not started.** Most important first.", "",
            "## Open items", ""]
-for _, pid, fs, so, ck in sorted(inprog + notstarted, key=lambda x: x[0]):
-    nextdoc.append(f"- [ ] {pid} — {fs}")
+for x in rows:
+    nextdoc.append(f"- [ ] {x['id']} — {x['summary']}")
 pathlib.Path("/home/bosly_accord/bosly-gov/NEXT.md").write_text("\n".join(nextdoc) + "\n", encoding="utf-8")
 print(f"WROTE NEXT.md — {len(inprog)+len(notstarted)} open items, generated")
 

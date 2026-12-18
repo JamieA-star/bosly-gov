@@ -48,6 +48,9 @@ projects:
         - id: gov.next_md_tracks_plan
           severity: medium
           command: python3 checks/next_md_tracks_plan.py
+        - id: gov.one_next_action
+          severity: medium
+          command: python3 checks/one_next_action.py
         - id: gov.unanswered_in_the_pile
           severity: medium
           command: python3 checks/unanswered_in_the_pile.py
