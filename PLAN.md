@@ -4522,6 +4522,8 @@ of these closes one instance.
 
 [x] gov.todo_list_of_ten — DONE 18 Dec (Jamie, q140, QUEUE-34). TODO.md opens with the next action, then the top ten in the same order, then how many more and where: NEXT.md has all of them in that order. Check gov.todo_top_ten. Still to do, after launch: hide ideas, and retire NEXT.md.
 
+[x] gov.start_dates_wait — DONE 18 Dec (Jamie, q141, QUEUE-35). An item with a start date still to come is never the next action and not in TODO.md's top ten until that day; NEXT.md lists it last with the date. A start date is "On 2 Jan 2027" at the start of the item, "not before 2 Jan 2027" or "start 2 Jan 2027"; "fails daily from" is not one. TODO.md and NEXT.md change at the next scripts/gen_todo.py; Gov's page and the bosly command at once. Checks gov.one_next_action and gov.todo_top_ten.
+
 [ ] gov.close_session_command — FOUND 17 Dec (Jamie). scripts/close_session.py: one command records what got done and what is next, and commits it. AFTER LAUNCH. Butler 3 of 5, 1 patch. Replaces the four manual steps in WORKING_AGREEMENT.md.
 
 [ ] gov.morning_email — FOUND 17 Dec (Jamie). One email every morning, five lines: Accord is fine or what is wrong in plain words, then the one next action. AFTER LAUNCH. Butler 4 of 5, 1 patch, after gov.one_next_action. Replaces the failure email and gov.weekly_health_report.
