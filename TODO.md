@@ -18,6 +18,6 @@ BEFORE LAUNCH, then BEFORE ADS, then the smallest.
 9. [~] accord.send_is_bounded — cron/outbox sent every queued email from noreply@bosly.app; it now sends through sendMail from the user's own connected mailbox, fails…  [STILL OPEN: the founder's real send test (Inbox reply and assistant email arrive from his own address).]
 10. [ ] gov.ingest_summary — The founder works in a chat session as well as with the butler, and the chat writes summaries the butler never sees
 
-**66 more are not shown here** (5 of all 79 are in progress). NEXT.md lists every one in the same order; PLAN.md has the detail. Parked and done items are in neither.
+**66 more are not shown here** (6 of all 79 are in progress). NEXT.md lists every one in the same order; PLAN.md has the detail. Parked and done items are in neither.
 
 **3 wait for a start date** (the first on 2 Jan 2027). They join the list on that day; NEXT.md has them at the end.

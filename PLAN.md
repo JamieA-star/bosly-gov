@@ -3936,7 +3936,7 @@ Then add more.
     CLOSED 8 Nov: parked — Keep, off the critical path
 
 
-[ ] [GATED] keep.udmy_404 — A holding with no price must say so, never show £0 and a loss. Decide what to do with UDMY. Built with keep.old_prices_say_so. RE-OPENED 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027. The closing of 8 Nov below no longer stands. Was: FOUND 16 Oct. Yahoo returns HTTP 404 for UDMY
+[~] [GATED] keep.udmy_404 — PART DONE 18 Dec (Jamie, QUEUE-37), q146: a holding with no price says "no price": no value and no loss on Holdings, totals over priced holdings only, and Signals names it. Test verify-no-price.ts. STILL OPEN: decide what to do with UDMY. AFTER LAUNCH. GATED ON: 2 Jan 2027. The closing of 8 Nov below no longer stands. Was: FOUND 16 Oct. Yahoo returns HTTP 404 for UDMY
     (Udemy). One of 83 assets has no price. Every portfolio total
     either misvalues the position or omits it. Decide: delisted?
     Acquired? Remove from the screened universe, or hold and mark
@@ -4696,25 +4696,26 @@ of these closes one instance.
 [x] accord.inbox_reply_address — DONE 10 Dec: replies failed since the 1 Dec header helper because To was 'Name <addr>'; now parsed to a plain address (Reply-To first); outbox logs real codes; opening an email checks the mail server certificate. Jamie tested a reply live. 5e709f3 security: opening an email checks the mail server certificate;420a9a7 inbox: reply To parsed to a plain address; outbox logs the real error;
 [ ] ops.keep_local_and_signin — FOUND 10 Dec: Keep has no sign-in; keep.bosly.app and gov.bosly.app are behind Cloudflare Access (login), so not open to strangers. Keep listens on *:3101 (all interfaces): bind it to 127.0.0.1. Keep needs its own sign-in before Access is ever removed. PROGRESS 10 Dec (q57, q57-gov): Keep is off the Cloudflare tunnel (Jamie, QUEUE-9 Q1) and starts with next start -p 3101 -H 127.0.0.1 (ecosystem.config.cjs and npm start; Keep check verify-listens-locally); gov.one_process_per_port now fails if Keep listens anywhere but loopback. LEFT: Keep sign-in before Access is ever removed. DECIDED 17 Dec (Jamie): part of Keep stages 1 and 2 (read, then advise), AFTER LAUNCH, start 2 Jan 2027. Sign-in with 2FA and short sessions, 2 patches, before the broker key goes in.
 
-[ ] keep.start_2_jan — On 2 Jan 2027, take [GATED] off the Keep items below and start at the top. DECIDED 17 Dec (Jamie): read, then advise. Keep gets a read-only broker key and Jamie places every order in the broker's own app. Keep is an ADHD-friendly ethical investing guide that teaches and explains: plain English, one thing at a time, the why behind every suggestion, never pushy. Education and guidance, not personal advice, so a version for others stays possible. Long term: sell it, and pensions. The audit is ~/audit/KEEP-AUDIT.md. About 17 patches, smallest first. Nothing is built before then.
+[~] keep.start_2_jan — STARTED 18 Dec (Jamie): stage 1 bug fixes only, early: q142 to q146 (QUEUE-37). No broker code and no read-only connection yet. The rest of stage 1, and stage 2, not before 2 Jan 2027: then take [GATED] off the Keep items below and start at the top. DECIDED 17 Dec (Jamie): read, then advise. Keep gets a read-only broker key and Jamie places every order in the broker's own app. Keep is an ADHD-friendly ethical investing guide that teaches and explains: plain English, one thing at a time, the why behind every suggestion, never pushy. Education and guidance, not personal advice, so a version for others stays possible. Long term: sell it, and pensions. The audit is ~/audit/KEEP-AUDIT.md. About 17 patches, smallest first.
 
-[ ] [GATED] keep.sell_button_loses_cash — "Sell if you choose" takes the shares and gives no cash back. Stage 1 (read). It sends a trade of type review. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+[x] keep.sell_button_loses_cash — DONE 18 Dec (Jamie, QUEUE-37), q142. "Sell if you choose" saves a sell: bought 50 at £10 with £1,000, pressed it, £1,000 back. Test verify-sell-if-you-choose.ts.
 
 [ ] [GATED] keep.old_packages — Update Next.js 15.5.24 and the other old packages. Stage 1 (read). 13 known problems, one critical. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
 [ ] [GATED] keep.tests_off_the_real_database — Keep's tests use a throwaway database. Stage 1 (read). Every morning they add made-up trades to the real file and delete them again. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
-[ ] [GATED] keep.refuse_other_websites — Keep refuses requests from other websites and other names. Stage 1 (read). One was accepted in a test. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+[~] [GATED] keep.refuse_other_websites — PART DONE 18 Dec (Jamie, QUEUE-37), q144: another website, or another name pointed at Keep, cannot change anything; Keep's own page, a tunnel on localhost and scripts on the server still can. Proved against a running server. Test verify-same-site.ts. STILL OPEN: reading under another name (a hostile page reading balances). Stage 1 (read). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
-[ ] [GATED] keep.trades_are_checked — Every trade is checked on the server before it is saved. Stage 1 (read). Buy or sell only, real numbers, enough cash, enough shares; a warning for an excluded company, under £300, over 20% or over 20 positions. A real trade from the broker is always recorded, with the warning. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+[~] [GATED] keep.trades_are_checked — PART DONE 18 Dec (Jamie, QUEUE-37), q143: buy or sell only, real positive numbers, enough cash, enough shares, and a buy of an excluded company is refused (selling one is allowed). Test verify-trade-checks.ts. STILL OPEN: warnings under £300, over 20% or over 20 positions, and a real trade from the broker always recorded. Stage 1 (read). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
 [ ] [GATED] keep.trade_and_cash_together — Trade, cash and snapshot are saved together or not at all. Stage 1 (read). Cash types too: a dividend was taken away instead of added. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
 [ ] [GATED] keep.safe_backups — Keep's backups fail loudly and are proved by a restore. Stage 1 (read). Today a plain copy of a live file, with errors hidden, kept 7 days. In Gov. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
 [ ] [GATED] keep.old_prices_say_so — An old or missing price, or no exchange rate, is said on screen, and no suggestion is made from it. Stage 1 (read). Covers keep.udmy_404. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+      PROGRESS 18 Dec (q146): a missing price is said on Holdings and Signals. Old prices and missing exchange rates are not yet.
 
-[ ] [GATED] keep.excluded_holdings_are_told — A holding that fails the ethical rules stays in the total and is explained at once. Stage 2 (advise). Today it goes quiet. Also: a fund is not suggested until what is inside it is checked, and the two suggestions to sell because of price go (constraint 3). 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+[~] [GATED] keep.excluded_holdings_are_told — PART DONE 18 Dec (Jamie, QUEUE-37), q145: a holding your rules exclude stays in the Signals total, is listed at the top of Signals with the reason, gets a sell signal, and keeps its price updated. Test verify-excluded-holding.ts. STILL OPEN: a fund is not suggested until what is inside it is checked, and the two suggestions to sell because of price go (constraint 3). Stage 2 (advise). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
 [ ] [GATED] keep.splits_and_pence — Share splits and UK prices in pence are counted right. Stage 1 (read). A split changed trades made after it; UK shares were not counted as pounds. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 

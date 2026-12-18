@@ -2,7 +2,7 @@ Next: Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for di
 
 # NEXT — generated 2026-12-18 from PLAN.md
 
-**79 active: 5 in progress, 74 not started.** Most important first.
+**79 active: 6 in progress, 73 not started.** Most important first.
 
 ## Open items
 
@@ -82,6 +82,6 @@ Next: Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for di
 - [ ] accord.hmrc_rules_one_file — every HMRC figure Bosly uses (mileage, use of home, deadlines) in one file, each with its GOV.UK source and a lastChecked date; an…
 - [ ] gov.hmrc_rules_watch — a Bosly Gov check, not a Claude scheduled task, that compares the HMRC rules file against GOV.UK on a schedule and flags any change in the…
 - [ ] gov.drives_terminal_claude — Gov hands plan items to the terminal Claude, collects QUEUE files and reports batches to Jamie through the butler
-- [ ] keep.start_2_jan — On 2 Jan 2027, take [GATED] off the Keep items below and start at the top  (starts 2 Jan 2027)
+- [ ] keep.start_2_jan — stage 1 bug fixes only, early: q142 to q146 (QUEUE-37)  (starts 2 Jan 2027)
 - [ ] gov.jarvis_step_6_invest — Teaches and explains; suggestions come from Keep's fixed rules; amounts stay on Keep's page and never reach an AI; never trades  (starts 2 Jan 2027)
 - [ ] ops.keep_local_and_signin — Keep has no sign-in; keep.bosly.app and gov.bosly.app are behind Cloudflare Access (login), so not open to strangers  (starts 2 Jan 2027)
