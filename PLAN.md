@@ -3945,6 +3945,7 @@ Then add more.
 
 
 [ ] [GATED] keep.trade_idempotency — One real trade is recorded once. The 10-second check is in, but 5 copies sent at once were all saved, and so was one sent 11 seconds later. Use the broker's own trade id, unique in the database. RE-OPENED 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027. The closing of 8 Nov below no longer stands. Was: FOUND 16 Oct. /api/trades has no
+      PROGRESS 18 Dec (q148): the same trade sent 5 times at once is now saved once, because trades are saved one at a time. STILL OPEN: one sent 11 seconds later, and the broker's own trade id.
     deduplication, and the "Execute Buy" button re-enables before the
     new signals land: fetchSignals() is not awaited and
     setExecuting(null) runs immediately after. A double-click, a
@@ -4702,13 +4703,13 @@ of these closes one instance.
 
 [ ] [GATED] keep.old_packages — Update Next.js 15.5.24 and the other old packages. Stage 1 (read). 13 known problems, one critical. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
-[ ] [GATED] keep.tests_off_the_real_database — Keep's tests use a throwaway database. Stage 1 (read). Every morning they add made-up trades to the real file and delete them again. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+[x] keep.tests_off_the_real_database — DONE 18 Dec (Jamie, QUEUE-38), q147. Every Keep test that uses a database makes its own empty one in a temporary folder and deletes it; run-tests.sh replaces the real address with one that cannot be opened, so a test that forgets fails instead. Proved with a stand-in real database: the old tests wrote to it, the new ones leave it byte for byte the same. Test verify-tests-use-a-throwaway.ts. Note: verify-fk-integrity now has no real rows to check.
 
 [~] [GATED] keep.refuse_other_websites — PART DONE 18 Dec (Jamie, QUEUE-37), q144: another website, or another name pointed at Keep, cannot change anything; Keep's own page, a tunnel on localhost and scripts on the server still can. Proved against a running server. Test verify-same-site.ts. STILL OPEN: reading under another name (a hostile page reading balances). Stage 1 (read). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
 [~] [GATED] keep.trades_are_checked — PART DONE 18 Dec (Jamie, QUEUE-37), q143: buy or sell only, real positive numbers, enough cash, enough shares, and a buy of an excluded company is refused (selling one is allowed). Test verify-trade-checks.ts. STILL OPEN: warnings under £300, over 20% or over 20 positions, and a real trade from the broker always recorded. Stage 1 (read). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
-[ ] [GATED] keep.trade_and_cash_together — Trade, cash and snapshot are saved together or not at all. Stage 1 (read). Cash types too: a dividend was taken away instead of added. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
+[x] keep.trade_and_cash_together — DONE 18 Dec (Jamie, QUEUE-38), q148. Trade, cash and snapshot are saved in one transaction, all or none; trades and cash changes run one at a time, so requests at the same moment cannot all pass the cash check; dividends and interest are added, fees and withdrawals taken, unknown cash types refused; one cash rule everywhere (lib/ledger.ts). Proved on real servers: 10 buys at once with £1,000, batch 37 saved 8 (cash −£1,430), batch 38 saved 3. Test verify-trade-cash-together.ts.
 
 [ ] [GATED] keep.safe_backups — Keep's backups fail loudly and are proved by a restore. Stage 1 (read). Today a plain copy of a live file, with errors hidden, kept 7 days. In Gov. 1 patch. OPEN 17 Dec (Jamie, KEEP-AUDIT.md). AFTER LAUNCH. GATED ON: 2 Jan 2027.
 
