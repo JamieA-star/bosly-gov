@@ -4516,7 +4516,7 @@ of these closes one instance.
 
 [x] ops.home_network_closed — DONE 18 Dec (Jamie, STEPS-HOME-NETWORK.md). Part A took Gov and Keep out of nginx; Part B turned the firewall on, SSH from the home network only. Evidence: the script printed DONE, SSH from the Mac still works after a new login, and https://bosly.app/api/health/smoke says pass.
 
-[ ] ops.phone_alerts_uptimerobot — FOUND 17 Dec (Jamie). Set up free UptimeRobot phone alerts for bosly.app and its email jobs. BEFORE ADS. A keyword monitor on https://bosly.app/api/health/smoke for "status":"pass", every 5 minutes, alerts in the phone app. Then, at least two hours after batch 33 is deployed, a second one on https://bosly.app/api/health/jobs. Steps: STEPS-MONITOR.md. Done when a test alert has reached the phone from each.
+[x] ops.phone_alerts_uptimerobot — DONE 18 Dec (Jamie, STEPS-MONITOR.md). Two UptimeRobot keyword monitors, every 5 minutes, alerts in the phone app: "Bosly" on https://bosly.app/api/health/smoke and "Bosly emails" on https://bosly.app/api/health/jobs, both for "status":"pass". Evidence: a test alert reached Jamie's phone, and the keyword was put back afterwards.
 
 [x] gov.one_next_action — DONE 18 Dec (Jamie, q139, QUEUE-34). One item, not a menu: BEFORE LAUNCH first, then BEFORE ADS, then the smallest, with one sentence of why. It is NEXT.md's first line, the box at the top of Gov's page and the first thing the bosly command prints. lib/next_action.py; check gov.one_next_action. The morning email comes with gov.morning_email.
 

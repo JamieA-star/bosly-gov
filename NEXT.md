@@ -1,12 +1,11 @@
-Next: Set up free UptimeRobot phone alerts for bosly.app and its email jobs (ops.phone_alerts_uptimerobot). Why: It is BEFORE ADS, and it is first in PLAN.md (none of the 2 has a size).
+Next: Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before… (ops.backup_usb_drive). Why: It is BEFORE ADS, and the only one.
 
 # NEXT — generated 2026-12-18 from PLAN.md
 
-**80 active: 5 in progress, 75 not started.** Most important first.
+**79 active: 5 in progress, 74 not started.** Most important first.
 
 ## Open items
 
-- [ ] ops.phone_alerts_uptimerobot — Set up free UptimeRobot phone alerts for bosly.app and its email jobs
 - [ ] ops.backup_usb_drive — Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before…
 - [ ] accord.finance_simplified_expenses — Mileage, use of home and cash-basis settings are missing
 - [ ] accord.finance_more_than_one_business — One business per user
