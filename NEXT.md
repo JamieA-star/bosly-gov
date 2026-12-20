@@ -1,6 +1,6 @@
 Next: Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before… (ops.backup_usb_drive). Why: It is BEFORE ADS, and the only one.
 
-# NEXT — generated 2026-12-18 from PLAN.md
+# NEXT — generated 2026-12-20 from PLAN.md
 
 **79 active: 6 in progress, 73 not started.** Most important first.
 

@@ -1,4 +1,4 @@
-# TODO — generated 2026-12-18 from PLAN.md
+# TODO — generated 2026-12-20 from PLAN.md
 
 **Next: Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before…** (ops.backup_usb_drive)
 Why: It is BEFORE ADS, and the only one.
