@@ -27,7 +27,12 @@ projects:
         - id: keep.invariants
           severity: high
           command: bash scripts/run-tests.sh
-      slow: []
+      slow:
+        # q157: practice mode's simulated years, out of the fast tier so it
+        # stays inside the runner's 10 minutes.
+        - id: keep.practice_years
+          severity: high
+          command: bash scripts/run-tests.sh --slow
 
   gov:
     root: /home/bosly_accord/bosly-gov
