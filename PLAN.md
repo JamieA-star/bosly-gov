@@ -4605,6 +4605,16 @@ of these closes one instance.
 
 [x] gov.no_account_leftovers — DONE 21 Dec (Jamie, QUEUE-43), q176. A daily check (fast tier, high): nothing of a deleted account or a disconnected mailbox is left, every kind above, read only and counts only (lib/account_leftovers.py). Self-test on a throwaway database with one of every kind planted.
 
+[x] accord.statement_view_no_fake_ids — DONE 21 Dec (Jamie, QUEUE-44), q177. FOUND 21 Dec (Jamie, doing taxes month by month; ~/audit/FINANCE-FINDINGS.md). After a CSV import the list showed the file's preview rows, whose ids are made up; Delete sent one and the screen said "try again". Now the list goes back to the saved records on the statement's month, a preview row has no Edit or Delete, there is a way back, and a missing record is said plainly. Test finance-statement-view-no-fake-ids.
+
+[x] accord.import_uk_dates — DONE 21 Dec (Jamie, QUEUE-44), q178. Bank file dates were read by JavaScript's reader first (05/11/2026 as 11 May), so the 1st to the 12th of every month landed in other months. Now one way per file, day first (UK) unless the file shows otherwise; DD/MM/YY, "05 Nov 2026", "5-Nov-26", times; account lines above the header (Nationwide), no header (HSBC), Barclays' Memo. Test import-uk-bank-layouts: 13 bank layouts (as generally described, not copied from real downloads).
+
+[x] accord.import_fixes_swapped_dates — DONE 21 Dec (Jamie, QUEUE-44), q179. Importing the same statement again moves each row the old reading saved wrong (date, and Barclays' lost descriptions) to what the file says, adds nothing twice, says how many it moved. The old reader is kept word for word, only to find those rows (lib/finance/csv-parser-legacy.ts). Test import-fixes-swapped-dates (March, July, October, November, December; UTC and UK time).
+
+[x] accord.statement_not_kept_in_browser — DONE 21 Dec (Jamie, QUEUE-44), q180. The parsed statement (descriptions, amounts) is no longer kept in the browser's storage; the copy earlier versions left is removed. Test statement-not-kept-in-browser.
+
+[ ] ops.finance_reimport_statements — OPEN 21 Dec (Jamie, QUEUE-44). Jamie: run ~/imported-statements.py (read only) to see every statement imported and how many rows may be on a wrong date, then import each statement again from the same file; Bosly moves those rows and says how many. Then check the months before the tax return. BEFORE LAUNCH. 1 task, no patch.
+
 [x] accord.sign_in_code — DONE 16 Dec (q110, QUEUE-24). The sign-in email has a 6-digit code as well as the link, for the Home Screen app, where the link cannot sign in (Jamie). Few tries, one use, 15 minutes. A dead link says so. Test sign-in-code.
 
 [ ] accord.calendar_job_transactions — IDEA 15 Dec (after launch): from a calendar appointment, add expenses or income linked to that job (materials, fuel, payment received). The appointment shows its linked transactions and a simple job total (income minus costs). Finance records keep a link back to the appointment (FinanceTransaction already has a jobId column). Encrypted like the rest. The chat can do it: add 30 pounds materials to Tuesday's job.

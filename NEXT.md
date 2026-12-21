@@ -1,11 +1,12 @@
-Next: Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before… (ops.backup_usb_drive). Why: It is BEFORE ADS, and the only one.
+Next: Jamie: run ~/imported-statements.py (read only) to see every statement imported and how many rows may be on a wrong date, then import each… (ops.finance_reimport_statements). Why: It is BEFORE LAUNCH, and the only one.
 
 # NEXT — generated 2026-12-21 from PLAN.md
 
-**78 active: 5 in progress, 73 not started.** Most important first.
+**79 active: 5 in progress, 74 not started.** Most important first.
 
 ## Open items
 
+- [ ] ops.finance_reimport_statements — Jamie: run ~/imported-statements.py (read only) to see every statement imported and how many rows may be on a wrong date, then import each…
 - [ ] ops.backup_usb_drive — Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before…
 - [ ] accord.finance_simplified_expenses — Mileage, use of home and cash-basis settings are missing
 - [ ] accord.finance_more_than_one_business — One business per user
