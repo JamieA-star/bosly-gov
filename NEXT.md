@@ -1,6 +1,6 @@
 Next: Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before… (ops.backup_usb_drive). Why: It is BEFORE ADS, and the only one.
 
-# NEXT — generated 2026-12-20 from PLAN.md
+# NEXT — generated 2026-12-21 from PLAN.md
 
 **79 active: 6 in progress, 73 not started.** Most important first.
 
@@ -8,6 +8,7 @@ Next: Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for di
 
 - [ ] ops.backup_usb_drive — Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before…
 - [ ] accord.finance_simplified_expenses — Mileage, use of home and cash-basis settings are missing
+- [ ] keep.start_2_jan — stage 1 bug fixes only, early: q142 to q146 (QUEUE-37)
 - [ ] accord.finance_more_than_one_business — One business per user
 - [ ] accord.mtd_submission — No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition
 - [ ] gov.the_corpus_is_outside_git — the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245 items, clean ids,…
@@ -66,6 +67,7 @@ Next: Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for di
 - [ ] accord.butler_moves_appointments — The butler can only read the calendar, so it cannot move an appointment to another day and keep its time
 - [ ] gov.orientation_findable_remote — The founder wants the orientation (where things are and what is in them: the plan, the pile, the memory, the transcript, the checks, the…
 - [ ] ops.dependency_audit — 9 Dec: 15 unused packages removed (all 4 criticals, next-auth gone), pnpm lockfile deleted
+- [ ] keep.ibkr_setup_by_jamie — Jamie sets up IBKR so Keep can only read: a reporting-only user (no trading, no funding), a Flex Query (cash, positions, trades, cash…
 - [ ] gov.close_session_command — scripts/close_session.py: one command records what got done and what is next, and commits it
 - [ ] gov.morning_email — One email every morning, five lines: Accord is fine or what is wrong in plain words, then the one next action
 - [ ] gov.two_kinds_of_alarm — What affects customers is told at once; Gov's own machinery once a week in one line
@@ -73,6 +75,7 @@ Next: Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for di
 - [ ] gov.jarvis_step_1_one_gate — Everything that leaves or changes goes through the q132 gate, and each skill has its own short list of tools
 - [ ] gov.jarvis_step_3_research — Reads the open web and nothing else: every claim has a link, and it says what it could not check
 - [ ] gov.jarvis_step_5_market — Drafts posts in Jamie's voice and checks the claims (no health claims, no MTD)
+- [ ] gov.jarvis_step_6_invest — Teaches and explains; suggestions come from Keep's fixed rules; amounts stay on Keep's page and never reach an AI; never trades
 - [ ] gov.jarvis_step_4_build — Hands plan items to terminal Claude and collects the QUEUE file (gov.drives_terminal_claude)
 - [ ] ops.offsite_backup_b2 — Copy the encrypted backups off the site, to Backblaze B2
 - [ ] accord.accord_document_current — docs/ACCORD.md outside section 1.1 still describes the old product: a free tier, ten pills, no cloud AI, a PIN backup
@@ -82,6 +85,3 @@ Next: Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for di
 - [ ] accord.hmrc_rules_one_file — every HMRC figure Bosly uses (mileage, use of home, deadlines) in one file, each with its GOV.UK source and a lastChecked date; an…
 - [ ] gov.hmrc_rules_watch — a Bosly Gov check, not a Claude scheduled task, that compares the HMRC rules file against GOV.UK on a schedule and flags any change in the…
 - [ ] gov.drives_terminal_claude — Gov hands plan items to the terminal Claude, collects QUEUE files and reports batches to Jamie through the butler
-- [ ] keep.start_2_jan — stage 1 bug fixes only, early: q142 to q146 (QUEUE-37)  (starts 2 Jan 2027)
-- [ ] gov.jarvis_step_6_invest — Teaches and explains; suggestions come from Keep's fixed rules; amounts stay on Keep's page and never reach an AI; never trades  (starts 2 Jan 2027)
-- [ ] ops.keep_local_and_signin — Keep has no sign-in; keep.bosly.app and gov.bosly.app are behind Cloudflare Access (login), so not open to strangers  (starts 2 Jan 2027)
