@@ -12,8 +12,8 @@ Assertions:
      personal; the enquiry file is never rewritten; the butler's list
      holds no name, address or message.
   2. The butler has both tools: enquiries_open and enquiry_mark_handled.
-  3. The orientation (bin/bosly) leaves handled enquiries out of its
-     "new consultancy enquiry" count.
+  3. The orientation (lib/orientation.py, which bin/bosly runs since q168)
+     leaves handled enquiries out of its "new consultancy enquiry" count.
   4. Accord writes the same handled file with the same field
      (lib/consultancy/enquiries.ts, enquiryStatus.ts), and cron/outbox
      calls it. If Accord cannot be read, the check cannot be evaluated.
@@ -58,9 +58,9 @@ def main() -> int:
         if not re.search(r'"name":\s*"' + name + r'"[\s\S]{0,800}?"fn":\s*' + name + r"\b", tools):
             bad.append(f"routers/tools.py: no {name} tool")
 
-    orient = (ROOT / "bin" / "bosly").read_text(encoding="utf-8")
+    orient = (ROOT / "lib" / "orientation.py").read_text(encoding="utf-8")
     if not ("-handled.jsonl" in orient and "enquiry_ts" in orient and re.search(r'status"\)\s*==\s*"new"\s+and\s+r\.get\("ts"\)\s+not\s+in\s+done', orient)):
-        bad.append("bin/bosly: the new-enquiry count does not leave out handled ones")
+        bad.append("lib/orientation.py: the new-enquiry count does not leave out handled ones")
 
     lib = ACCORD / "lib" / "consultancy" / "enquiries.ts"
     status = ACCORD / "lib" / "consultancy" / "enquiryStatus.ts"
