@@ -4591,6 +4591,20 @@ of these closes one instance.
 
 [x] accord.delete_stops_payments — DONE 16 Dec (q109, QUEUE-24). Deleting an account cancels its Stripe subscription first, and deletes nothing if that fails; then the rows, then the files (Inbox list, saved answers, logo, queued email). Test delete-stops-payments.
 
+[x] ops.account_leftovers_cleaned — DONE 21 Dec (Jamie, QUEUE-43). FOUND 21 Dec (deletion-check.py): after 5 deletions, 2 ChatMemory and 8 UsageEvent rows, 3 undo-queue entries, 2 logo folders, 3 saved chat answers and 10 inbox lists were left (~/audit/DELETION-FINDINGS.md). cleanup-leftovers.py removed them, after asking: the rows in one transaction, the files; counts only, nothing printed. No copy kept; the nightly backup is the way back.
+
+[x] accord.undo_queue_prunes — DONE 21 Dec (Jamie, QUEUE-43), q171. Every write to the undo queue drops every expired entry, anyone's; before, one account's were dropped only when that account added another. Test undo-queue-prunes.
+
+[x] accord.delete_removes_every_file — DONE 21 Dec (Jamie, QUEUE-43), q172. Deleting an account also removes its undo-queue entries and any old data/finance-audit.<id>.jsonl. Test delete-removes-every-file.
+
+[x] accord.mailbox_disconnect_removes_list — DONE 21 Dec (Jamie, QUEUE-43), q173. Disconnecting a mailbox removes its inbox list (an encrypted copy of the message list). Test mailbox-disconnect-removes-list.
+
+[x] accord.late_writes_after_delete — DONE 21 Dec (Jamie, QUEUE-43), q174. The saved chat answers, the inbox lists and the logo upload are written only for an account or mailbox that still exists, and taken back if it was deleted meanwhile (lib/account/stillThere.ts). Test late-writes-after-delete.
+
+[x] accord.memory_usage_linked — DONE 21 Dec (Jamie, QUEUE-43), q175. ChatMemory and UsageEvent belong to their account in the database (foreign keys, deleted with it); a late save for a deleted account is refused. Migration 20261221150000_memory_usage_linked, one transaction. Test memory-and-usage-linked.
+
+[x] gov.no_account_leftovers — DONE 21 Dec (Jamie, QUEUE-43), q176. A daily check (fast tier, high): nothing of a deleted account or a disconnected mailbox is left, every kind above, read only and counts only (lib/account_leftovers.py). Self-test on a throwaway database with one of every kind planted.
+
 [x] accord.sign_in_code — DONE 16 Dec (q110, QUEUE-24). The sign-in email has a 6-digit code as well as the link, for the Home Screen app, where the link cannot sign in (Jamie). Few tries, one use, 15 minutes. A dead link says so. Test sign-in-code.
 
 [ ] accord.calendar_job_transactions — IDEA 15 Dec (after launch): from a calendar appointment, add expenses or income linked to that job (materials, fuel, payment received). The appointment shows its linked transactions and a simple job total (income minus costs). Finance records keep a link back to the appointment (FinanceTransaction already has a jobId column). Encrypted like the rest. The chat can do it: add 30 pounds materials to Tuesday's job.
