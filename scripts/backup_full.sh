@@ -33,11 +33,29 @@ tar -czf "$BACKUP_DIR/data-$DATE.tar.gz" \
   --exclude="*gov-interactions.jsonl" \
   -C /mnt/bosly/bosly-data . || [ $? -eq 1 ] || { echo "[$(date)] FAIL: data archive" >&2; exit 1; }
 
-# 3. Backup environment
-cp /home/bosly_accord/bosly-1.0/.env.production "$BACKUP_DIR/env-$DATE.production" 2>/dev/null || true
+# 3. Secrets (q163): never copied in the clear. Only encrypted to Jamie's
+# backup key, a public key whose private half is not on this server. With no
+# key set up, they are not backed up, and the log says so.
+BACKUP_KEY="/home/bosly_accord/.config/bosly-backup/backup-key.asc"
+if [ -s "$BACKUP_KEY" ]; then
+  for secret in /home/bosly_accord/bosly-1.0/.env.production /home/bosly_accord/bosly-keep/.env /home/bosly_accord/bosly-gov/.env; do
+    [ -f "$secret" ] || continue
+    name=$(echo "${secret#/home/bosly_accord/}" | tr '/' '_')
+    GPG_HOME=$(mktemp -d)
+    if ! gpg --homedir "$GPG_HOME" --batch --quiet --yes --trust-model always \
+         --recipient-file "$BACKUP_KEY" --output "$BACKUP_DIR/secrets-$name-$DATE.gpg" --encrypt "$secret"; then
+      rm -rf -- "$GPG_HOME"; rm -f "$BACKUP_DIR/secrets-$name-$DATE.gpg"
+      echo "[$(date)] FAIL: encrypting $name" >&2
+      exit 1
+    fi
+    rm -rf -- "$GPG_HOME"
+    chmod 600 "$BACKUP_DIR/secrets-$name-$DATE.gpg"
+  done
+else
+  echo "[$(date)] NOTE: .env files not backed up: no backup key at $BACKUP_KEY"
+fi
 
-# 4. Backup database (SQLite for Keep, dump for Bosly)
-cp /home/bosly_accord/bosly-keep/prisma/dev.db "$BACKUP_DIR/keep-dev-$DATE.db" 2>/dev/null || true
+# 4. Backup database (dump for Bosly; Keep's below)
 # The bosly_accord role has peer auth, so this works under cron with
 # no password. No "|| true": an empty dump must fail loudly.
 pg_dump -d bosly | gzip > "$BACKUP_DIR/bosly-db-$DATE.sql.gz"
@@ -53,8 +71,17 @@ if [ ! -s "$BACKUP_DIR/bosly-db-$DATE.sql.gz" ] || [ "$(stat -c%s "$BACKUP_DIR/b
   exit 1
 fi
 
-# 5. Keep only last 7 days of backups
-find "$BACKUP_DIR" -type f -mtime +7 -delete
+# 5. Keep's databases (q163): SQLite's own backup, restore-tested, after the
+# customer database so a Keep problem never stops that one. A failure stops
+# here, loudly, before anything old is deleted.
+if ! python3 /home/bosly_accord/bosly-gov/scripts/backup_keep.py; then
+  echo "[$(date)] FAIL: Keep backup" >&2
+  exit 1
+fi
+
+# 6. Keep the last 7 days of backups; Keep's databases 60 days (they are small).
+find "$BACKUP_DIR" -type f ! -name 'keep-*.db' -mtime +7 -delete
+find "$BACKUP_DIR" -type f -name 'keep-*.db' -mtime +60 -delete
 
 echo "[$(date)] Full backup complete"
 ls -lh "$BACKUP_DIR/"

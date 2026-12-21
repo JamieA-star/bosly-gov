@@ -40,6 +40,7 @@ JOB_DO = "Open bosly.app. Then run this, and wait an hour: pm2 restart bosly"
 BACKUPS_DO = {
     "database": "Make one now: bash ~/bosly-gov/scripts/backup_full.sh",
     "state": "Make one now: cd ~/bosly-gov && python3 scripts/backup_state.py",
+    "keep": "Make one now: python3 ~/bosly-gov/scripts/backup_keep.py",
 }
 
 
@@ -96,6 +97,14 @@ def backup_problems(now_local: datetime) -> dict:
         out["database"] = ("The newest backup of the customer database is cut short.", BACKUPS_DO["database"])
     elif len(dumps) > 1 and dumps[-1].stat().st_size < dumps[-2].stat().st_size / 2:
         out["database"] = ("The newest backup of the customer database is less than half the size of the one before. Ask Claude to look before you delete anything.", "Do not delete any backups.")
+    # q163: Keep's book, backed up and restore-tested after the dump, in the
+    # same script. If the dump failed, that is the one thing to fix.
+    try:
+        keeps = sorted(FULL.glob("keep-dev-*.db"), key=lambda p: p.stat().st_mtime)
+    except OSError:
+        keeps = []
+    if "database" not in out and (not keeps or made(keeps[-1]) < due(now_local, 3, 0, grace=45)):
+        out["keep"] = ("Last night's backup of Keep did not work." if keeps else "There is no backup of Keep.", BACKUPS_DO["keep"])
     day = STATE_BACKUPS / f"{due(now_local, 3, 30):%Y-%m-%d}"
     try:
         there = any(day.iterdir())
@@ -119,7 +128,7 @@ def message(new: dict, still: dict, fixed: list) -> tuple:
     return "Bosly: fixed", "This is working again: " + ", ".join(fixed) + ".\nNothing to do.\n"
 
 
-NAMES = {"outbox": "customers' emails", "sync-email": "the Inbox", "reminders": "reminders", "database": "the database backup", "state": "the backup of Gov's memory"}
+NAMES = {"outbox": "customers' emails", "sync-email": "the Inbox", "reminders": "reminders", "database": "the database backup", "state": "the backup of Gov's memory", "keep": "the backup of Keep"}
 
 
 def save(path: Path, data: dict) -> None:

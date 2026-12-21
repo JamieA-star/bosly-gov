@@ -49,10 +49,14 @@ def main() -> int:
     beat = lambda job, when: (w.BEATS / f"{job}.json").write_text(json.dumps({"at": when.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")}))
     def jobs(now):
         for j in w.JOBS: beat(j, now - timedelta(minutes=5))
-    def dump(when, n=3000, whole=True):
+    def keep(when):
+        k = w.FULL / f"keep-dev-{when:%Y%m%d-%H%M%S}.db"; k.write_bytes(b"x"); os.utime(k, (when.timestamp(),) * 2)
+    def dump(when, n=3000, whole=True, with_keep=True):
         p = w.FULL / f"bosly-db-{when:%Y%m%d-%H%M%S}.sql.gz"
         with gzip.open(p, "wb") as f: f.write(os.urandom(n) + (b"\n-- PostgreSQL database dump complete\n--\n" if whole else b""))
-        os.utime(p, (when.timestamp(),) * 2); return p
+        os.utime(p, (when.timestamp(),) * 2)
+        if with_keep: keep(when)  # q163: the Keep backup runs in the same script
+        return p
     def state(day):
         d = w.STATE_BACKUPS / f"2027-01-{day:02d}"; d.mkdir(parents=True, exist_ok=True); (d / "x").write_text("x")
     watch = lambda: json.loads((w.BEATS / "watch.json").read_text())
@@ -74,6 +78,12 @@ def main() -> int:
     check("fixed: told once", [s for s, _ in sent] == ["Bosly: fixed"] and "database backup" in sent[0][1], sent)
     now = at(6, 5, 50); jobs(now); run(now)
     check("then quiet", sent == [])
+    # q163: Keep's backup stopped, the customer database's did not.
+    dump(at(7, 3, 5), with_keep=False); state(7); now = at(7, 3, 50); jobs(now)
+    told = run(now)
+    check("Keep's backup did not run: told, with what to do", list(told) == ["keep"] and "backup of Keep did not work" in told["keep"][0] and "backup_keep.py" in sent[0][1], [told, sent])
+    keep(at(7, 3, 6)); now = at(7, 4, 50); jobs(now); run(now)
+    check("Keep's backup made: told it is fixed", [s for s, _ in sent] == ["Bosly: fixed"], sent)
     dump(at(7, 3, 5), whole=False); state(7); now = at(7, 3, 50); jobs(now)
     check("a dump that was cut short is not a backup", "cut short" in run(now).get("database", [""])[0])
     dump(at(7, 4, 0)); now = at(7, 4, 50); jobs(now); run(now)
