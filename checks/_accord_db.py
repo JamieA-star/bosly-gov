@@ -40,9 +40,14 @@ class ThrowawayAccord:
         self.dir = Path(tempfile.mkdtemp(prefix="gov-accord-"))
         data = self.dir / "data"
         try:
+            # Prisma only reads the schema here and never connects. It is
+            # given a dummy address, never Accord's real one (q176), and so
+            # works whatever DATABASE_URL the shell has.
+            penv = {k: v for k, v in os.environ.items() if k != "DATABASE_URL"}
+            penv["DATABASE_URL"] = "postgresql://check@localhost:1/not-used"
             ddl = subprocess.run([str(prisma), "migrate", "diff", "--from-empty", "--to-schema-datamodel",
                                   str(ACCORD / "prisma" / "schema.prisma"), "--script"],
-                                 cwd=ACCORD, capture_output=True, text=True, timeout=120)
+                                 cwd=ACCORD, env=penv, capture_output=True, text=True, timeout=120)
             if ddl.returncode != 0 or "CREATE TABLE" not in ddl.stdout:
                 raise RuntimeError("prisma could not make Accord's tables: " + (ddl.stderr.strip().splitlines() or ["?"])[-1][:200])
             r = subprocess.run([str(self.bin / "initdb"), "-D", str(data), "-A", "trust", "-U", "check",

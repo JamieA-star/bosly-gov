@@ -146,6 +146,10 @@ projects:
         - id: gov.orientation_usage
           severity: medium
           command: python3 checks/orientation_usage.py
+        # q176: nothing of a deleted account or a disconnected mailbox is left.
+        - id: gov.no_account_leftovers
+          severity: high
+          command: python3 checks/no_account_leftovers.py
         - id: gov.orphaned_routes
           severity: medium
           command: python3 checks/orphaned_routes.py
