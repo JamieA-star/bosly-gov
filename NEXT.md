@@ -1,12 +1,13 @@
-Next: Jamie: run ~/imported-statements.py (read only) to see every statement imported and how many rows may be on a wrong date, then import each… (ops.finance_reimport_statements). Why: It is BEFORE LAUNCH, and the only one.
+Next: Jamie: run ~/imported-statements.py (read only) to see every statement imported and how many rows may be on a wrong date, then import each… (ops.finance_reimport_statements). Why: It is BEFORE LAUNCH, and it is first in PLAN.md (none of the 2 has a size).
 
 # NEXT — generated 2026-12-21 from PLAN.md
 
-**79 active: 5 in progress, 74 not started.** Most important first.
+**80 active: 5 in progress, 75 not started.** Most important first.
 
 ## Open items
 
 - [ ] ops.finance_reimport_statements — Jamie: run ~/imported-statements.py (read only) to see every statement imported and how many rows may be on a wrong date, then import each…
+- [ ] ops.match_invoice_payments — Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check…
 - [ ] ops.backup_usb_drive — Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before…
 - [ ] accord.finance_simplified_expenses — Mileage, use of home and cash-basis settings are missing
 - [ ] accord.finance_more_than_one_business — One business per user
