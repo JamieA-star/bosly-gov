@@ -41,15 +41,16 @@ _sys.path.insert(0, "/home/bosly_accord/bosly-gov")
 
 from lib.ai_log import log_attempt
 from lib.committed import not_committed
+from lib.keep_fence import REFUSAL as KEEP_REFUSAL, in_keep, is_database
 from routers.consent_store import propose_email, propose_write
 
 # ---------------------------------------------------------------------------
 # Roots and constants
 # ---------------------------------------------------------------------------
 
+# q158: Bosly Keep is not here. Gov's AI does not read, write or run it.
 REPOS = {
     "bosly-1.0":   Path("/home/bosly_accord/bosly-1.0"),
-    "bosly-keep":  Path("/home/bosly_accord/bosly-keep"),
     "bosly-gov":   Path("/home/bosly_accord/bosly-gov"),
 }
 
@@ -293,6 +294,9 @@ def _resolve_safe(rel_path: str) -> Path | None:
     if not rel_path or rel_path.strip() == "":
         return None
     candidate = Path(rel_path)
+    # q158: never Keep, never a database file.
+    if in_keep(candidate) or is_database(candidate):
+        return None
 
     resolved = None
     if candidate.is_absolute():
@@ -325,7 +329,7 @@ def _resolve_safe(rel_path: str) -> Path | None:
             break
         except ValueError:
             continue
-    if not inside:
+    if not inside or in_keep(resolved) or is_database(resolved):
         return None
 
     # Forbidden names / suffixes / dirs. Any .env file, not only the four
@@ -542,6 +546,9 @@ def run_check(check_id: str, timeout: int = 120) -> Dict[str, Any]:
 
     spec = checks[check_id]
     cwd = spec.get("cwd") or str(REPOS["bosly-gov"])
+    # q158: Keep's checks run Keep's code. Jamie's runner runs them; the AI does not.
+    if check_id.startswith("keep.") or in_keep(cwd) or "bosly-keep" in spec.get("command", ""):
+        return {"ok": False, "refused": True, "error": KEEP_REFUSAL + " Its checks run in Jamie's runner."}
     refused = _uncommitted_refusal(cwd)
     if refused:
         return refused
@@ -2312,7 +2319,7 @@ TOOLS = [
         ),
         "input_schema": {"type": "object", "properties": {
             "module": {"type": "string", "description": "a file-path fragment, e.g. tool_loop"},
-            "repo": {"type": "string", "enum": ["bosly-1.0", "bosly-keep", "bosly-gov"]},
+            "repo": {"type": "string", "enum": ["bosly-1.0", "bosly-gov"]},
         }, "required": []},
         "fn": code_map,
     },

@@ -19,14 +19,15 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from lib.ai_log import log_attempt, mask_addresses
+from lib.keep_fence import REFUSAL as KEEP_REFUSAL, in_keep, is_database
 
 PENDING_DIR = Path("/mnt/bosly/bosly-data/governor/pending")
 PENDING_FILE = PENDING_DIR / "pending.json"
 LOG_FILE = PENDING_DIR / "consent-log.jsonl"
 
+# q158: Bosly Keep is not a write root. Gov's AI never writes there.
 ALLOWED_WRITE_ROOTS = [
     Path("/home/bosly_accord/bosly-1.0").resolve(),
-    Path("/home/bosly_accord/bosly-keep").resolve(),
     Path("/home/bosly_accord/bosly-gov").resolve(),
 ]
 
@@ -63,6 +64,10 @@ WORDS = {".md", ".txt"}
 
 def never_writable(path: Path) -> str:
     """Why the AI may never write this file, or "". path is resolved."""
+    if in_keep(path):
+        return KEEP_REFUSAL
+    if is_database(path):
+        return "database files are never written"
     for root in ALLOWED_WRITE_ROOTS:
         try:
             parts = path.relative_to(root).parts

@@ -36,6 +36,11 @@ SECRET_PATTERNS = [
     "DATABASE_URL=postgres",
     "BOSLY_SERVER_KEY=",
     "BOSLY_AUTH_SECRET=",
+    # q158: Keep's broker token and sign-in secrets
+    "IBKR_FLEX_TOKEN=",
+    "KEEP_SESSION_SECRET=",
+    "KEEP_TOTP_SECRET=",
+    "KEEP_PASSWORD_HASH=",
 ]
 
 passed = 0

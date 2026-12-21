@@ -104,6 +104,9 @@ projects:
         - id: gov.ai_writes_need_approval
           severity: critical
           command: python3 checks/ai_writes_need_approval.py
+        - id: gov.ai_kept_out_of_keep
+          severity: critical
+          command: python3 checks/gov_ai_kept_out_of_keep.py
         - id: gov.ai_emails_need_approval
           severity: critical
           command: python3 checks/ai_emails_need_approval.py

@@ -20,9 +20,9 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 GOV = Path("/home/bosly_accord/bosly-gov")
+# q158: Bosly Keep is not mapped. Gov's AI does not read it.
 REPOS = {
     "bosly-1.0": Path("/home/bosly_accord/bosly-1.0"),
-    "bosly-keep": Path("/home/bosly_accord/bosly-keep"),
     "bosly-gov": GOV,
 }
 MAP_PATH = Path("/mnt/bosly/bosly-data/copilot-knowledge/bosly-gov/code-map.json")

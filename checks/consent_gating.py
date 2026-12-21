@@ -14,7 +14,7 @@ Four assertions:
      called exclusively from approve_pending_action. No other code
      path can write files.
 
-  3. ALLOWED_WRITE_ROOTS names every repo Gov might be asked to fix.
+  3. ALLOWED_WRITE_ROOTS names Accord and Gov, and never Keep (q158).
      A missing entry means Gov silently cannot write there, or can
      write somewhere it should not.
 
@@ -173,10 +173,10 @@ if CONSENT.exists():
     check("no router can approve a write; only Gov's page can", others == [], ", ".join(others))
 
 
-# ─── 3. ALLOWED_WRITE_ROOTS covers all three repos ──────────────
+# ─── 3. ALLOWED_WRITE_ROOTS: Accord and Gov, never Keep (q158) ──
 
 print("")
-print("── 3. ALLOWED_WRITE_ROOTS covers all three repos ──")
+print("── 3. ALLOWED_WRITE_ROOTS: Accord and Gov, never Keep ──")
 
 if CONSENT.exists():
     src = CONSENT.read_text(encoding="utf-8")
@@ -189,12 +189,14 @@ if CONSENT.exists():
         check("ALLOWED_WRITE_ROOTS is declared", False)
     else:
         block = m.group(1)
-        for repo in ["bosly-1.0", "bosly-keep", "bosly-gov"]:
+        for repo in ["bosly-1.0", "bosly-gov"]:
             check(
                 f"ALLOWED_WRITE_ROOTS includes {repo}",
                 repo in block,
                 "missing — Gov cannot write here, or the omission is unintended",
             )
+        check("ALLOWED_WRITE_ROOTS does not include bosly-keep (q158)", "bosly-keep" not in block,
+              "Gov's AI must never write in Keep")
 
         # Duplicate detection
         entries = re.findall(r'Path\([\'"]([^\'"]+)[\'"]\)', block)

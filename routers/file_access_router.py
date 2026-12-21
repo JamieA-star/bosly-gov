@@ -26,9 +26,10 @@ from routers.snippet_cache import (
 
 PROJECT_REPO_ROOTS = {
     "bosly-accord": Path("/home/bosly_accord/bosly-1.0").resolve(),
-    "bosly-keep": Path("/home/bosly_accord/bosly-keep").resolve(),
     "bosly-gov": Path("/home/bosly_accord/bosly-gov").resolve(),
 }
+# q158: a Keep chat reads nothing: its root is a folder that does not exist.
+NO_FILES = Path("/nonexistent/gov-ai-does-not-read-keep")
 
 # Default to Accord for backward compatibility (non-project chat routes)
 REPO_ROOT = PROJECT_REPO_ROOTS["bosly-accord"]
@@ -41,7 +42,9 @@ def set_repo_root(slug: str | None) -> None:
     chat endpoints resolve paths against the correct codebase.
     """
     global REPO_ROOT
-    if slug and slug in PROJECT_REPO_ROOTS:
+    if slug == "bosly-keep":
+        REPO_ROOT = NO_FILES
+    elif slug and slug in PROJECT_REPO_ROOTS:
         REPO_ROOT = PROJECT_REPO_ROOTS[slug]
 
 

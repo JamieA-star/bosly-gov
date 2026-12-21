@@ -101,7 +101,6 @@ TOOLS_NOTES_FILE = Path("/home/bosly_accord/bosly-gov/tools_prompt.tools.md")
 _ECO_CACHE = {"key": None, "text": ""}
 _REPO_PATHS = {
     "Accord": "/home/bosly_accord/bosly-1.0",
-    "Keep":   "/home/bosly_accord/bosly-keep",
     "Gov":    "/home/bosly_accord/bosly-gov",
 }
 

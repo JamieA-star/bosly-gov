@@ -395,7 +395,7 @@ def route_llm(payload: Dict[str, object], config: Dict[str, object]) -> Tuple[in
 
     # --- NEW: read-on-demand code context ---
     # Set the active repo root based on the project slug so file reads
-    # resolve against the correct codebase (bosly-accord vs bosly-keep).
+    # resolve against the correct codebase. A Keep chat reads no files (q158).
     project_slug = str(payload.get("project", "")).strip() or None
     set_repo_root(project_slug)
     rod = read_on_demand_context(user_message)
