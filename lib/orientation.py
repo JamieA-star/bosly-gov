@@ -261,7 +261,7 @@ def section(title: str, lines: list[str]) -> list[str]:
 
 
 def accord(now: datetime) -> tuple[list[tuple[str, list[str]]], set[str] | None]:
-    """CUSTOMERS (q169), from Accord's database, and the ids left out of
+    """CUSTOMERS (q169) and USAGE (q170), from Accord's database, and the ids left out of
     every count. If the database cannot be read, the sections say so and
     nothing is left out of the file counts (None)."""
     from lib import accord_counts as A
@@ -269,9 +269,10 @@ def accord(now: datetime) -> tuple[list[tuple[str, list[str]]], set[str] | None]
         hashes, have_list = A.test_hashes()
         ids = A.left_out_ids(hashes=hashes)
         c = A.customers(now.timestamp(), hashes=hashes)
+        u = A.usage(hashes=hashes)
     except A.CannotRead as e:
-        return [("CUSTOMERS", [f"Accord's database cannot be read: {e}"])], None
-    return [("CUSTOMERS", A.customers_lines(c, have_list))], ids
+        return [("CUSTOMERS", [f"Accord's database cannot be read: {e}"]), ("USAGE", ["(as above)"])], None
+    return [("CUSTOMERS", A.customers_lines(c, have_list)), ("USAGE", A.usage_lines(u))], ids
 
 
 def report(runner_text: str, seconds: float, now: datetime | None = None) -> str:

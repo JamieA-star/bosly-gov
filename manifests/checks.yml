@@ -142,6 +142,10 @@ projects:
         - id: gov.orientation_customers
           severity: medium
           command: python3 checks/orientation_customers.py
+        # q170: USAGE, last 7 days, on a throwaway copy of Accord's database.
+        - id: gov.orientation_usage
+          severity: medium
+          command: python3 checks/orientation_usage.py
         - id: gov.orphaned_routes
           severity: medium
           command: python3 checks/orphaned_routes.py

@@ -237,3 +237,55 @@ def left_out_ids(url: str | None = None, hashes: set[str] | None = None) -> set[
     """Account ids (not emails) of the founder and test accounts, to leave out of file counts."""
     hashes = hashes if hashes is not None else test_hashes()[0]
     return {r[0] for r in query(left_out_sql(hashes) + ";", url)}
+
+
+# --- USAGE (q170) -------------------------------------------------------------
+
+# Synced or imported calendars are the user's other calendars, not
+# appointments made in Bosly (app/api/calendar/add makes those).
+NOT_MADE_IN_BOSLY = ("icloud", "ics-import")
+
+
+def usage(url: str | None = None, hashes: set[str] | None = None, days: int = 7) -> dict:
+    """Last `days` days, the founder and test accounts left out. Counts only:
+    no text, and nothing encrypted is opened."""
+    hashes = hashes if hashes is not None else test_hashes()[0]
+    out = left_out_sql(hashes)
+    since = f"now() - interval '{int(days)} days'"
+    synced = ",".join(f"'{s}'" for s in NOT_MADE_IN_BOSLY)
+    chat = f"""FROM "ActivityLog" WHERE action = 'chat_interaction' AND "createdAt" >= {since}
+               AND details->>'source' = 'chat_message' AND "userId" NOT IN ({out})"""
+    row = query(f"""
+        SELECT
+          (SELECT count(DISTINCT uid) FROM (
+              SELECT "userId" AS uid FROM "UserSession" WHERE "createdAt" >= {since}
+              UNION SELECT "userId" FROM "Invoice" WHERE "createdAt" >= {since}
+              UNION SELECT "userId" FROM "FinanceTransaction" WHERE "createdAt" >= {since}
+              UNION SELECT "userId" FROM "CalendarEvent" WHERE "createdAt" >= {since} AND source NOT IN ({synced})
+              UNION SELECT "userId" FROM "ActivityLog" WHERE "createdAt" >= {since} AND action = 'chat_interaction'
+            ) a WHERE uid NOT IN ({out})),
+          (SELECT count(*) FROM "Invoice" WHERE "createdAt" >= {since} AND "userId" NOT IN ({out})),
+          (SELECT coalesce(sum(jsonb_array_length(receipts)), 0) FROM "FinanceTransaction"
+             WHERE "createdAt" >= {since} AND jsonb_typeof(receipts) = 'array' AND "userId" NOT IN ({out})),
+          (SELECT count(DISTINCT coalesce("recurringGroupId", id)) FROM "CalendarEvent"
+             WHERE "createdAt" >= {since} AND NOT "isDeleted" AND source NOT IN ({synced}) AND "userId" NOT IN ({out})),
+          (SELECT count(*) {chat}),
+          (SELECT count(*) {chat} AND details->>'answered' = 'false' AND details->>'outcome' <> 'capped'),
+          (SELECT count(*) {chat} AND details->>'outcome' = 'capped');""", url)
+    keys = ["active", "invoices", "receipts", "appointments", "chat", "not_answered", "capped"]
+    return {k: int(v) for k, v in zip(keys, row[0])}
+
+
+def usage_lines(u: dict) -> list[str]:
+    lines = [
+        "In the last 7 days:",
+        f"Active users: {u['active']}",
+        f"Invoices made: {u['invoices']}",
+        f"Receipts added: {u['receipts']}",
+        f"Appointments added: {u['appointments']}",
+        f"Chat questions: {u['chat']}",
+    ]
+    nc = f"Chat questions Bosly could not answer: {u['not_answered']}"
+    if u["capped"]:
+        nc += f" (and {u['capped']} stopped by the usage limit)"
+    return lines + [nc]

@@ -6,7 +6,7 @@ him, and carries nothing about a person (q168, gov.orientation_order).
 Runs lib/orientation.py on made-up files in a temporary folder: no real
 data is read, nothing is written outside the folder.
 Assertions:
-  1. The order: CUSTOMERS, NEEDS YOU, NEXT, MARKETING, then the one checks
+  1. The order: CUSTOMERS, USAGE, NEEDS YOU, NEXT, MARKETING, then the one checks
      line, RECENT COMMITS, LOCATIONS. Accord's database is never read here:
      CUSTOMERS says it cannot be read (orientation_customers.py checks it
      on a throwaway copy).
@@ -93,10 +93,10 @@ def main():
 
         text = O.report(RUNNER, 128.4, now=now)
         heads = [l for l in text.splitlines() if re.fullmatch(r"[A-Z][A-Z ]+", l)]
-        want = ["CUSTOMERS", "NEEDS YOU", "NEXT", "MARKETING", "RECENT COMMITS", "LOCATIONS"]
+        want = ["CUSTOMERS", "USAGE", "NEEDS YOU", "NEXT", "MARKETING", "RECENT COMMITS", "LOCATIONS"]
         check("1. Accord's database is not read here: CUSTOMERS says so",
               "Accord's database cannot be read: no DATABASE_URL" in text.split("CUSTOMERS")[1].split("NEEDS YOU")[0])
-        check("1. the order: CUSTOMERS, NEEDS YOU, NEXT, MARKETING, checks line, RECENT COMMITS, LOCATIONS",
+        check("1. the order: CUSTOMERS, USAGE, NEEDS YOU, NEXT, MARKETING, checks line, RECENT COMMITS, LOCATIONS",
               [h for h in heads if h in want] == want and text.index("MARKETING") < text.index("Checks: ") < text.index("RECENT COMMITS"), heads)
         nyou = text.split("NEEDS YOU")[1].split("NEXT")[0]
         check("2. failed and not-run checks are in NEEDS YOU with their severity",
