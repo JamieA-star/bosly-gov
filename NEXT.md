@@ -2,13 +2,12 @@ Next: Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for di
 
 # NEXT — generated 2026-12-21 from PLAN.md
 
-**79 active: 6 in progress, 73 not started.** Most important first.
+**78 active: 5 in progress, 73 not started.** Most important first.
 
 ## Open items
 
 - [ ] ops.backup_usb_drive — Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before…
 - [ ] accord.finance_simplified_expenses — Mileage, use of home and cash-basis settings are missing
-- [ ] keep.start_2_jan — stage 1 bug fixes only, early: q142 to q146 (QUEUE-37)
 - [ ] accord.finance_more_than_one_business — One business per user
 - [ ] accord.mtd_submission — No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition
 - [ ] gov.the_corpus_is_outside_git — the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245 items, clean ids,…
