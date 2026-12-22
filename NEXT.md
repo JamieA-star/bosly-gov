@@ -2,7 +2,7 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 
 # NEXT — generated 2026-12-22 from PLAN.md
 
-**83 active: 5 in progress, 78 not started.** Most important first.
+**82 active: 5 in progress, 77 not started.** Most important first.
 
 ## Open items
 
@@ -10,8 +10,8 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] ops.check_statements — Jamie: put every bank CSV from 6 April 2025 on in ~/statements, run ~/check-statements.py, import again what it names (all in one go), and…
 - [ ] ops.backup_usb_drive — Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before…
 - [ ] accord.invoices_month_view_simple — The month shows only invoices dated in it, and one line for older unpaid ones
+- [ ] accord.materials_by_client — On a payment out for materials, suggest the client from the visits on or near that date, marked as a guess; split across clients, or…
 - [ ] accord.payments_in_calendar — Offer to show payment dates in the calendar
-- [ ] accord.suggest_missing_visits — AFTER THE TAX RETURN, after q189
 - [ ] accord.finance_simplified_expenses — Mileage, use of home and cash-basis settings are missing
 - [ ] accord.finance_more_than_one_business — One business per user
 - [ ] accord.mtd_submission — No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition
@@ -60,7 +60,6 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] accord.mailbox_signature — Mail sent through Bosly has no signature: the founder's Green Gayte signature lives in IONOS webmail, which adds it there and not over SMTP
 - [ ] accord.finance_amounts_encrypted — Amounts, receipts and imported bank rows are stored in plain text
 - [ ] accord.finance_tax_gaps — Finance read against Self Assessment (SA103S and SA103F): the gap list, 19 rows, is in ~/audit/QUEUE-19.md section 3
-- [ ] accord.check_your_month — DESIGNED 22 Dec (Jamie, QUEUE-50), CHECK-YOUR-MONTH.md, not built, waits for Jamie's go
 - [ ] accord.inbox_easy_to_scan — Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'
 - [ ] accord.look_parked — From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours
 - [ ] accord.mobile_polish_parked — From ~/audit/MOBILE.md, not done: tap sizes for transaction Edit/Delete, Contacts links, notification buttons, chat Close; tooltips that…

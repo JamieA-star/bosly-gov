@@ -4655,11 +4655,13 @@ of these closes one instance.
 
 [x] accord.client_name_not_in_address — DONE 22 Dec (Jamie, QUEUE-50), q200 (found by Claude). Opening a day in the calendar with a client's visit sent the client's name, readable, in a web address, which a web server's log can keep, and showed every invoice as theirs at 0.00. Names are now matched in the browser. nginx logs are set to go after 14 days. Test client-name-not-in-address.
 
-[ ] accord.check_your_month — DESIGNED 22 Dec (Jamie, QUEUE-50), CHECK-YOUR-MONTH.md, not built, waits for Jamie's go. One screen in Finance: visits, invoices and payments by client, only what does not match, nothing linked without a yes, Undo everywhere, matching in the browser. Smallest useful part first: work not invoiced and money with no visit, with "Whose visit is this?".
+[x] accord.check_your_month — DONE 22 Dec (Jamie, QUEUE-51), q202, q203, q204, as far as Jamie asked. Visits that were over before they were imported stay out of To invoice and Ready to invoice. Whose visit is this?: one question for each title, one list of remembered names with Who paid this?, encrypted. Then the visits with no invoice and no payment: make the invoice, say what paid for it, or not charged. Undo everywhere, no total changed, matching in the browser. Not built, not asked for: invoices with no payment, and payments with no visit. Tests imported-past-visits-not-to-invoice, whose-visit-is-this, visits-not-charged.
+
+[ ] accord.materials_by_client — OPEN 22 Dec (Jamie, QUEUE-51). AFTER THE ADS. On a payment out for materials, suggest the client from the visits on or near that date, marked as a guess; split across clients, or General stock. It never changes the tax totals. Design: CHECK-YOUR-MONTH.md, section 4. 1 patch.
 
 [ ] accord.payments_in_calendar — OPEN 22 Dec (Jamie, QUEUE-46), q190. AFTER THE TAX RETURN. Offer to show payment dates in the calendar. 1 patch.
 
-[ ] accord.suggest_missing_visits — OPEN 22 Dec (Jamie, QUEUE-46), q191. AFTER THE TAX RETURN, after q189. Where payments are more than the visits at the client's hourly rate, suggest the missing visits; never added without a yes. 1 patch.
+[x] accord.suggest_missing_visits — NOT NEEDED 22 Dec (Jamie, QUEUE-51): q191 dropped by Jamie. Check your month covers it.
 
 [x] accord.sign_in_code — DONE 16 Dec (q110, QUEUE-24). The sign-in email has a 6-digit code as well as the link, for the Home Screen app, where the link cannot sign in (Jamie). Few tries, one use, 15 minutes. A dead link says so. Test sign-in-code.
 
