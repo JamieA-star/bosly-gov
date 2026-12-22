@@ -1,15 +1,20 @@
-Next: Jamie: run ~/imported-statements.py (read only) to see every statement imported and how many rows may be on a wrong date, then import each… (ops.finance_reimport_statements). Why: It is BEFORE LAUNCH, and it is first in PLAN.md (none of the 2 has a size).
+Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check… (ops.match_invoice_payments). Why: It is BEFORE LAUNCH, and it is first in PLAN.md (none of the 2 has a size).
 
-# NEXT — generated 2026-12-21 from PLAN.md
+# NEXT — generated 2026-12-22 from PLAN.md
 
-**80 active: 5 in progress, 75 not started.** Most important first.
+**85 active: 5 in progress, 80 not started.** Most important first.
 
 ## Open items
 
-- [ ] ops.finance_reimport_statements — Jamie: run ~/imported-statements.py (read only) to see every statement imported and how many rows may be on a wrong date, then import each…
 - [ ] ops.match_invoice_payments — Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check…
+- [ ] ops.check_statements — Jamie: put every bank CSV from 6 April 2025 on in ~/statements, run ~/check-statements.py, import again what it names (all in one go), and…
 - [ ] ops.backup_usb_drive — Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before…
+- [ ] accord.payment_for_several_invoices — One payment for several invoices or visits, and part payments: a payment-invoice table with amounts
+- [ ] accord.invoices_month_view_simple — The month shows only invoices dated in it, and one line for older unpaid ones
+- [ ] accord.payments_in_calendar — Offer to show payment dates in the calendar
+- [ ] accord.suggest_missing_visits — AFTER THE TAX RETURN, after q189
 - [ ] accord.finance_simplified_expenses — Mileage, use of home and cash-basis settings are missing
+- [ ] accord.calendar_import_repeats — The .ics import keeps repeats and moved visits, UK summer time and whole titles, links clients, and reads the file in the browser: do it…
 - [ ] accord.finance_more_than_one_business — One business per user
 - [ ] accord.mtd_submission — No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition
 - [ ] gov.the_corpus_is_outside_git — the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245 items, clean ids,…

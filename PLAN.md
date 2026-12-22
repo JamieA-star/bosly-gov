@@ -4613,7 +4613,7 @@ of these closes one instance.
 
 [x] accord.statement_not_kept_in_browser — DONE 21 Dec (Jamie, QUEUE-44), q180. The parsed statement (descriptions, amounts) is no longer kept in the browser's storage; the copy earlier versions left is removed. Test statement-not-kept-in-browser.
 
-[ ] ops.finance_reimport_statements — OPEN 21 Dec (Jamie, QUEUE-44). Jamie: run ~/imported-statements.py (read only) to see every statement imported and how many rows may be on a wrong date, then import each statement again from the same file; Bosly moves those rows and says how many. Then check the months before the tax return. BEFORE LAUNCH. 1 task, no patch.
+[x] ops.finance_reimport_statements — OPEN 21 Dec (Jamie, QUEUE-44). Jamie: run ~/imported-statements.py (read only) to see every statement imported and how many rows may be on a wrong date, then import each statement again from the same file; Bosly moves those rows and says how many. Then check the months before the tax return. BEFORE LAUNCH. 1 task, no patch. REPLACED 22 Dec (QUEUE-46) by ops.check_statements: importing again was not safe for rows Jamie had edited until q184.
 
 [x] accord.invoice_income_shows_client — DONE 21 Dec (Jamie, QUEUE-45), q181. FOUND 21 Dec (Jamie; ~/audit/INVOICE-PAYMENTS-FINDINGS.md). Transactions showed "Invoice 42" with no client: the name is only in the encrypted invoice, and the pill had only the month's invoices. Now it asks for the invoices behind the income records by id (/api/invoices?ids=, your own, still encrypted), decrypts them in the browser and shows the client. Test invoice-income-shows-client.
 
@@ -4622,6 +4622,24 @@ of these closes one instance.
 [x] accord.payment_match_suggestions — DONE 21 Dec (Jamie, QUEUE-45), q183. In the browser only: a money-in row with the same amount as an invoice, the client's name in the bank description and a near date is offered as that invoice's payment; "Yes, this pays it" marks an unpaid invoice paid on the bank's date and links the payment, or links a paid one; "Not this one" (ids only, this device); Undo match. Works on rows already imported. Not covered: one payment for several invoices, part payments, bank fees. Test payment-match-suggestions.
 
 [ ] ops.match_invoice_payments — OPEN 21 Dec (Jamie, QUEUE-45). Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check the months before the tax return. BEFORE LAUNCH. 1 task, no patch.
+
+[x] accord.import_again_is_safe — DONE 22 Dec (Jamie, QUEUE-46), q184. Importing a statement a second time added a copy of every edited row and left an edited row on its wrong date; the second of two equal payments on one day, and a refund with its payment's text, were dropped. The browser now plans the import against every saved row, decrypted there (lib/finance/importPlan.ts), counting equal rows; the server saves it in one transaction (importApply.ts). Second copies already there are offered ("Put them right"), never removed by themselves. After an import each statement is shown against Bosly: rows and totals. ~/check-statements.py proves it from the database. Test import-again-is-safe.
+
+[x] accord.bank_payments_by_client — DONE 22 Dec (Jamie, QUEUE-46), q185. Check your payments: money in, one line per client, one tap, Undo at any time. Payments are matched to invoices by client, amount and date; an invoice is paid on the bank's date and keeps its own; the rest is income, "Created from bank payment". No backdated invoices. A payment that could count twice is held with the reason. All in the browser; POST /api/finance/ftx/settle gets ids and locked text. The month list goes back to the first record. Test bank-payments-by-client.
+
+[x] accord.bank_costs_by_shop — DONE 22 Dec (Jamie, QUEUE-46), q186. Money out, one line per shop, with a guessed or remembered category; "The rest is not work" in one tap. Test bank-costs-by-shop.
+
+[ ] ops.check_statements — OPEN 22 Dec (Jamie, QUEUE-46). Jamie: put every bank CSV from 6 April 2025 on in ~/statements, run ~/check-statements.py, import again what it names (all in one go), and run it until it says PROVED. Then Check your payments. For the 2025/26 return, due 31 Jan 2027. Replaces ops.finance_reimport_statements. BEFORE LAUNCH. 1 task, no patch.
+
+[ ] accord.payment_for_several_invoices — OPEN 22 Dec (Jamie, QUEUE-46), q187, BATCH 47. One payment for several invoices or visits, and part payments: a payment-invoice table with amounts. Money in the bank counts on the bank's date; an invoice's own record counts only what no payment covers. Resolves the rows q185 holds as "may be for more than one invoice". Needed for Jamie's own tax. 1 patch, 1 migration.
+
+[ ] accord.invoices_month_view_simple — OPEN 22 Dec (Jamie, QUEUE-46), q188. AFTER THE TAX RETURN. The month shows only invoices dated in it, and one line for older unpaid ones. 1 patch.
+
+[ ] accord.calendar_import_repeats — OPEN 22 Dec (Jamie, QUEUE-46), q189. AFTER THE TAX RETURN. The .ics import keeps repeats and moved visits, UK summer time and whole titles, links clients, and reads the file in the browser: do it with accord.encrypt_calendar_imports. Needs a real Apple Calendar export (.ics, not .icbu). 1 or 2 patches.
+
+[ ] accord.payments_in_calendar — OPEN 22 Dec (Jamie, QUEUE-46), q190. AFTER THE TAX RETURN. Offer to show payment dates in the calendar. 1 patch.
+
+[ ] accord.suggest_missing_visits — OPEN 22 Dec (Jamie, QUEUE-46), q191. AFTER THE TAX RETURN, after q189. Where payments are more than the visits at the client's hourly rate, suggest the missing visits; never added without a yes. 1 patch.
 
 [x] accord.sign_in_code — DONE 16 Dec (q110, QUEUE-24). The sign-in email has a 6-digit code as well as the link, for the Home Screen app, where the link cannot sign in (Jamie). Few tries, one use, 15 minutes. A dead link says so. Test sign-in-code.
 
