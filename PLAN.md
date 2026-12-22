@@ -4639,11 +4639,13 @@ of these closes one instance.
 
 [x] accord.any_bank_csv — DONE 22 Dec (Jamie, QUEUE-47), q196 (Jamie: "this needs to work with all bank csv's"). Columns are found by name, or from the rows themselves; tabs, pipes, UTF-16, Windows letters, no header. What a file does not say is asked, never guessed; what is left out is counted. Test any-bank-csv, on made-up samples: real files of other banks still to try.
 
-[ ] accord.import_complete_in_words — OPEN 22 Dec (Jamie, QUEUE-47), BATCH 48. After an import Finance says in plain words whether the statement is complete, with total money in and total money out, to compare with the bank. Uses the balance column where there is one. Also: Revolut fees, which are apart from the amount. 1 patch.
+[x] accord.who_paid_this — DONE 22 Dec (Jamie, QUEUE-48), q197 (Jamie: a cheque has no name on it). "Who paid this?" on any money in, in Edit and in Check your payments: a client or a new one, then their invoices, closest amount and date first, one tap, or no invoice, with Undo. A different name can be remembered; a cheque or cash never. Matching stays in the browser. Test who-paid.
+
+[x] accord.import_complete_in_words — DONE 22 Dec (Jamie, QUEUE-48), q198. After an import: from when to when, money in, money out, and "complete" only when the balance column shows nothing is missing; else the days of the jump. Monzo has no balance column, so the totals are for you to compare. Revolut's fee is counted. Test import-complete-in-words.
 
 [ ] ops.check_statements — OPEN 22 Dec (Jamie, QUEUE-46). Jamie: put every bank CSV from 6 April 2025 on in ~/statements, run ~/check-statements.py, import again what it names (all in one go), and run it until it says PROVED. Then Check your payments. For the 2025/26 return, due 31 Jan 2027. Replaces ops.finance_reimport_statements. BEFORE LAUNCH. 1 task, no patch.
 
-[ ] accord.payment_for_several_invoices — OPEN 22 Dec (Jamie, QUEUE-46), q187, BATCH 48. One payment for several invoices or visits, and part payments: a payment-invoice table with amounts. Money in the bank counts on the bank's date; an invoice's own record counts only what no payment covers. Resolves the rows q185 holds as "may be for more than one invoice". Needed for Jamie's own tax. 1 patch, 1 migration.
+[x] accord.payment_for_several_invoices — DONE 22 Dec (Jamie, QUEUE-48), q187. The bank payment counts, on the bank's date; an invoice's own record counts only what no payment covers. Table InvoicePayment; old matches copied in. Part-paid invoices show what is left. Test payment-for-several-invoices.
 
 [ ] accord.invoices_month_view_simple — OPEN 22 Dec (Jamie, QUEUE-46), q188. AFTER THE TAX RETURN. The month shows only invoices dated in it, and one line for older unpaid ones. 1 patch.
 
