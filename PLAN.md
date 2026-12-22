@@ -4629,9 +4629,21 @@ of these closes one instance.
 
 [x] accord.bank_costs_by_shop — DONE 22 Dec (Jamie, QUEUE-46), q186. Money out, one line per shop, with a guessed or remembered category; "The rest is not work" in one tap. Test bank-costs-by-shop.
 
+[x] accord.bank_direction — DONE 22 Dec (Jamie, QUEUE-47), q192. FOUND 22 Dec (Jamie): payments to themself, a helper and a lender were saved as money in. The bank's words ("Faster payment") beat the minus sign since July 2026. Now the in and out columns, the minus sign, then the balance decide. Importing the same CSV again offers to turn the wrong rows round, keeping edits, with Undo. Test bank-direction-proved works out in and out from the raw file, never from Bosly's reader.
+
+[x] accord.payment_kinds — DONE 22 Dec (Jamie, QUEUE-47), q193. One list for every payment: all work costs with "Staff and helpers", "Paid to myself", "Between my own accounts", "My own money put in", loans, not work. A money in / money out switch in Edit. Test payment-kinds.
+
+[x] accord.loan_repayment_interest — DONE 22 Dec (Jamie, QUEUE-47), q194. A loan repayment is one record with its interest on it, locked; only the interest is a cost. Test finance-loans.
+
+[x] accord.deleted_rows_stay_deleted — DONE 22 Dec (Jamie, QUEUE-47), q195. A deleted bank row leaves a mark (HMAC with the user's key, made in the browser), so importing again leaves it out and says so, with "Bring it back". Table DeletedBankRow. Test deleted-bank-rows.
+
+[x] accord.any_bank_csv — DONE 22 Dec (Jamie, QUEUE-47), q196 (Jamie: "this needs to work with all bank csv's"). Columns are found by name, or from the rows themselves; tabs, pipes, UTF-16, Windows letters, no header. What a file does not say is asked, never guessed; what is left out is counted. Test any-bank-csv, on made-up samples: real files of other banks still to try.
+
+[ ] accord.import_complete_in_words — OPEN 22 Dec (Jamie, QUEUE-47), BATCH 48. After an import Finance says in plain words whether the statement is complete, with total money in and total money out, to compare with the bank. Uses the balance column where there is one. Also: Revolut fees, which are apart from the amount. 1 patch.
+
 [ ] ops.check_statements — OPEN 22 Dec (Jamie, QUEUE-46). Jamie: put every bank CSV from 6 April 2025 on in ~/statements, run ~/check-statements.py, import again what it names (all in one go), and run it until it says PROVED. Then Check your payments. For the 2025/26 return, due 31 Jan 2027. Replaces ops.finance_reimport_statements. BEFORE LAUNCH. 1 task, no patch.
 
-[ ] accord.payment_for_several_invoices — OPEN 22 Dec (Jamie, QUEUE-46), q187, BATCH 47. One payment for several invoices or visits, and part payments: a payment-invoice table with amounts. Money in the bank counts on the bank's date; an invoice's own record counts only what no payment covers. Resolves the rows q185 holds as "may be for more than one invoice". Needed for Jamie's own tax. 1 patch, 1 migration.
+[ ] accord.payment_for_several_invoices — OPEN 22 Dec (Jamie, QUEUE-46), q187, BATCH 48. One payment for several invoices or visits, and part payments: a payment-invoice table with amounts. Money in the bank counts on the bank's date; an invoice's own record counts only what no payment covers. Resolves the rows q185 holds as "may be for more than one invoice". Needed for Jamie's own tax. 1 patch, 1 migration.
 
 [ ] accord.invoices_month_view_simple — OPEN 22 Dec (Jamie, QUEUE-46), q188. AFTER THE TAX RETURN. The month shows only invoices dated in it, and one line for older unpaid ones. 1 patch.
 

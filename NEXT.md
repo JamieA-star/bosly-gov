@@ -2,13 +2,14 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 
 # NEXT — generated 2026-12-22 from PLAN.md
 
-**85 active: 5 in progress, 80 not started.** Most important first.
+**86 active: 5 in progress, 81 not started.** Most important first.
 
 ## Open items
 
 - [ ] ops.match_invoice_payments — Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check…
 - [ ] ops.check_statements — Jamie: put every bank CSV from 6 April 2025 on in ~/statements, run ~/check-statements.py, import again what it names (all in one go), and…
 - [ ] ops.backup_usb_drive — Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before…
+- [ ] accord.import_complete_in_words — After an import Finance says in plain words whether the statement is complete, with total money in and total money out, to compare with the…
 - [ ] accord.payment_for_several_invoices — One payment for several invoices or visits, and part payments: a payment-invoice table with amounts
 - [ ] accord.invoices_month_view_simple — The month shows only invoices dated in it, and one line for older unpaid ones
 - [ ] accord.payments_in_calendar — Offer to show payment dates in the calendar
