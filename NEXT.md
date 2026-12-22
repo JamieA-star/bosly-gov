@@ -2,7 +2,7 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 
 # NEXT — generated 2026-12-22 from PLAN.md
 
-**84 active: 5 in progress, 79 not started.** Most important first.
+**83 active: 5 in progress, 78 not started.** Most important first.
 
 ## Open items
 
@@ -13,7 +13,6 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] accord.payments_in_calendar — Offer to show payment dates in the calendar
 - [ ] accord.suggest_missing_visits — AFTER THE TAX RETURN, after q189
 - [ ] accord.finance_simplified_expenses — Mileage, use of home and cash-basis settings are missing
-- [ ] accord.calendar_import_repeats — The .ics import keeps repeats and moved visits, UK summer time and whole titles, links clients, and reads the file in the browser: do it…
 - [ ] accord.finance_more_than_one_business — One business per user
 - [ ] accord.mtd_submission — No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition
 - [ ] gov.the_corpus_is_outside_git — the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245 items, clean ids,…
@@ -61,6 +60,7 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] accord.mailbox_signature — Mail sent through Bosly has no signature: the founder's Green Gayte signature lives in IONOS webmail, which adds it there and not over SMTP
 - [ ] accord.finance_amounts_encrypted — Amounts, receipts and imported bank rows are stored in plain text
 - [ ] accord.finance_tax_gaps — Finance read against Self Assessment (SA103S and SA103F): the gap list, 19 rows, is in ~/audit/QUEUE-19.md section 3
+- [ ] accord.check_your_month — DESIGNED 22 Dec (Jamie, QUEUE-50), CHECK-YOUR-MONTH.md, not built, waits for Jamie's go
 - [ ] accord.inbox_easy_to_scan — Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'
 - [ ] accord.look_parked — From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours
 - [ ] accord.mobile_polish_parked — From ~/audit/MOBILE.md, not done: tap sizes for transaction Edit/Delete, Contacts links, notification buttons, chat Close; tooltips that…
@@ -84,7 +84,6 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] gov.jarvis_step_4_build — Hands plan items to terminal Claude and collects the QUEUE file (gov.drives_terminal_claude)
 - [ ] ops.offsite_backup_b2 — Copy the encrypted backups off the site, to Backblaze B2
 - [ ] accord.accord_document_current — docs/ACCORD.md outside section 1.1 still describes the old product: a free tier, ten pills, no cloud AI, a PIN backup
-- [ ] accord.encrypt_calendar_imports — Encrypt events imported from a calendar file: read the .ics file in the browser and lock the title, notes and place before anything is…
 - [ ] accord.receipt_pdf — accept PDF receipts
 - [ ] accord.calendar_job_transactions — from a calendar appointment, add expenses or income linked to that job (materials, fuel, payment received)
 - [ ] accord.hmrc_rules_one_file — every HMRC figure Bosly uses (mileage, use of home, deadlines) in one file, each with its GOV.UK source and a lastChecked date; an…

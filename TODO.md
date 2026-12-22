@@ -3,7 +3,7 @@
 **Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check…** (ops.match_invoice_payments)
 Why: It is BEFORE LAUNCH, and it is first in PLAN.md (none of the 2 has a size).
 
-## Top 10 of 84, most important first
+## Top 10 of 83, most important first
 
 BEFORE LAUNCH, then BEFORE ADS, then the smallest.
 
@@ -14,8 +14,8 @@ BEFORE LAUNCH, then BEFORE ADS, then the smallest.
 5. [ ] accord.payments_in_calendar — Offer to show payment dates in the calendar  (1 patch)
 6. [ ] accord.suggest_missing_visits — AFTER THE TAX RETURN, after q189  (1 patch)
 7. [ ] accord.finance_simplified_expenses — Mileage, use of home and cash-basis settings are missing  (size M)
-8. [ ] accord.calendar_import_repeats — The .ics import keeps repeats and moved visits, UK summer time and whole titles, links clients, and reads the file in the browser: do it…  (2 patches)
-9. [ ] accord.finance_more_than_one_business — One business per user  (size L)
-10. [ ] accord.mtd_submission — No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition  (size L)
+8. [ ] accord.finance_more_than_one_business — One business per user  (size L)
+9. [ ] accord.mtd_submission — No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition  (size L)
+10. [~] gov.the_corpus_is_outside_git — the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245 items, clean ids,…
 
-**74 more are not shown here** (5 of all 84 are in progress). NEXT.md lists every one in the same order; PLAN.md has the detail. Parked and done items are in neither.
+**73 more are not shown here** (5 of all 83 are in progress). NEXT.md lists every one in the same order; PLAN.md has the detail. Parked and done items are in neither.
