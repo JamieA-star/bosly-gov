@@ -8,7 +8,6 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 
 - [ ] ops.match_invoice_payments — Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check…
 - [ ] ops.check_statements — Jamie: put every bank CSV from 6 April 2025 on in ~/statements, run ~/check-statements.py, import again what it names (all in one go), and…
-- [ ] ops.old_env_archives — locked_env_proved
 - [ ] ops.backup_usb_drive — Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before…
 - [ ] accord.invoices_month_view_simple — The month shows only invoices dated in it, and one line for older unpaid ones
 - [ ] accord.materials_by_client — On a payment out for materials, suggest the client from the visits on or near that date, marked as a guess; split across clients, or…
@@ -52,7 +51,6 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] ops.server_key_kept_apart — BOSLY_SERVER_KEY is in .env.production, which the build copies into .next/standalone, and deploy-safe backs up .next/standalone
 - [ ] ops.test_accounts_marked — jr-arnott+test2 holds the public BIP39 test phrase (abandon … art): a throwaway
 - [ ] ops.backups_encrypted — backup_full.sh does no encryption; the database dumps and the env copies (now holding BOSLY_SERVER_KEY) are plain files
-- [ ] ops.change_old_secrets — After ops.old_env_archives
 - [ ] accord.finance_encrypted — Design FINANCE-ENCRYPTION.md
 - [ ] accord.chat_memory_route_errors — pm2 logs show a repeated stack trace from .next/server/app/api/chat/memory/route.js
 - [ ] ops.old_transcripts_cleaned — Gov's chat-transcript-*.jsonl files from before 82ace98 may hold customers' decrypted client names and totals, mixed with the founder's
@@ -91,3 +89,5 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] accord.hmrc_rules_one_file — every HMRC figure Bosly uses (mileage, use of home, deadlines) in one file, each with its GOV.UK source and a lastChecked date; an…
 - [ ] gov.hmrc_rules_watch — a Bosly Gov check, not a Claude scheduled task, that compares the HMRC rules file against GOV.UK on a schedule and flags any change in the…
 - [ ] gov.drives_terminal_claude — Gov hands plan items to the terminal Claude, collects QUEUE files and reports batches to Jamie through the butler
+- [ ] ops.old_env_archives — locked_env_proved  (starts 28 Dec 2026)
+- [ ] ops.change_old_secrets — After ops.old_env_archives  (starts 28 Dec 2026)
