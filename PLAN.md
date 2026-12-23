@@ -4423,6 +4423,8 @@ of these closes one instance.
 
 [ ] accord.finance_encrypted — OPEN 23 Dec (Jamie, QUEUE-53). Design FINANCE-ENCRYPTION.md. DECIDED: stages 1 to 3 (backups, Finance, the postbox) before ads; stage 4 (only I hold the key) after. Face ID unlock before approving from another device. A rescue waits 24 hours, the user is emailed the moment it is asked for, and can stop it. Waits for go, stage by stage. GO for stage 2 23 Dec (Jamie, QUEUE-55). RULE: Jamie's own live Finance rows are not changed until Jamie says the 2025/26 tax return is filed. PROGRESS 23 Dec (Jamie, QUEUE-56): q214 done, a statement file is read on the device and never sent; test statement-file-stays-here. NEXT: q215, imported rows locked as they are saved, for every account except Jamie's own. PROGRESS 23 Dec (Jamie, QUEUE-57): q215 done, every new imported row has its bank text and category locked on the device; rows already saved are not changed, on any account; test imported-rows-locked. NEXT: q216, one locked block per row.
 
+[ ] [BLOCKED] accord.words_match_what_it_does — OPEN 23 Dec (Jamie, QUEUE-59). BEFORE ADS. Audit what Accord really does and compare it, line by line, with the terms, privacy page, front page and sign-up wording. Waits for the Finance encryption and postbox stages of accord.finance_encrypted; not to be started before them. What it covers: what Accord collects, where it is stored, what is encrypted and what is not, who else sees any of it (the AI, email, Stripe, Cloudflare), how long it is kept and how it is deleted. List every mismatch, then draft the fixes for Jamie to approve. No wording changes without that yes.
+
 [x] accord.duress_verified — DONE 16 Dec (q105, QUEUE-24). Checked: there was no decoy; nothing ever read the phrase. Removed from Settings, with Legacy (no contact was ever told) and the General switches nothing read. Test settings-only-what-works. Was: FOUND 27 Nov. DuressSettings is shown on the Security tab, but nobody has verified that a duress phrase unlocks a decoy, or what it means for a default user under Option 1. The FAQ answer was removed until it is proven.
 
 
@@ -4659,7 +4661,7 @@ of these closes one instance.
 
 [x] accord.paid_date_saves — DONE 23 Dec (Jamie, QUEUE-58), q230. A new date paid on an invoice saves, and says which month and tax year the money counts in, or says why not, on that invoice and in view. One paid by a bank payment has no date to pick: it says "Paid on 12 Nov 2026, from your bank" with Undo match. Test paid-date-saves-or-says.
 
-[ ] accord.fields_say_why — FOUND 23 Dec (QUEUE-58). Every date and amount box in Finance and Invoices saves what was typed or says why: no minus or zero amounts, no blank date turned into today, no greyed-out button without a reason. The 13 found are in QUEUE-58.md. 1 patch.
+[x] accord.fields_say_why — FOUND 23 Dec (QUEUE-58). Every date and amount box in Finance and Invoices saves what was typed or says why: no minus or zero amounts, no blank date turned into today, no greyed-out button without a reason. The 13 found are in QUEUE-58.md. 1 patch. DONE 23 Dec (Jamie, QUEUE-59), q231: all 13, and an invoice can be paid before its own date, with a note. Test fields-save-or-say-why.
 
 [ ] accord.invoices_month_view_simple — OPEN 22 Dec (Jamie, QUEUE-46), q188. AFTER THE TAX RETURN. The month shows only invoices dated in it, and one line for older unpaid ones. 1 patch.
 
