@@ -4657,6 +4657,10 @@ of these closes one instance.
 
 [x] accord.payment_for_several_invoices — DONE 22 Dec (Jamie, QUEUE-48), q187. The bank payment counts, on the bank's date; an invoice's own record counts only what no payment covers. Table InvoicePayment; old matches copied in. Part-paid invoices show what is left. Test payment-for-several-invoices.
 
+[x] accord.paid_date_saves — DONE 23 Dec (Jamie, QUEUE-58), q230. A new date paid on an invoice saves, and says which month and tax year the money counts in, or says why not, on that invoice and in view. One paid by a bank payment has no date to pick: it says "Paid on 12 Nov 2026, from your bank" with Undo match. Test paid-date-saves-or-says.
+
+[ ] accord.fields_say_why — FOUND 23 Dec (QUEUE-58). Every date and amount box in Finance and Invoices saves what was typed or says why: no minus or zero amounts, no blank date turned into today, no greyed-out button without a reason. The 13 found are in QUEUE-58.md. 1 patch.
+
 [ ] accord.invoices_month_view_simple — OPEN 22 Dec (Jamie, QUEUE-46), q188. AFTER THE TAX RETURN. The month shows only invoices dated in it, and one line for older unpaid ones. 1 patch.
 
 [x] accord.calendar_import_repeats — DONE 22 Dec (Jamie, QUEUE-50), q199. Every repeat, moved and cancelled visits, UK summer time, whole titles. Says what came in, from when to when, and what was left out and why, with Undo. An iPhone is told it needs a Mac; a Mac gets the exact clicks. Not done: linking visits to clients (accord.check_your_month). Not tried on a real Apple file. Tests calendar-file-read-right, calendar-import-steps.
