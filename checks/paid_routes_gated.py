@@ -76,11 +76,12 @@ APP = ACCORD / "app" / "api"
 # Routes that must enforce Accord. Explicit, because the boundary cuts
 # across prefixes. Add a route here when it becomes paid; remove it when
 # it stops being paid.
+# q229 (24 Dec 2026): finance/parse-statement is gone. Statement files are
+# read on the device (q214). Rule 5 would still catch it if it came back.
 PAID_ROUTES = [
     "finance/categories",
     "finance/ftx",
     "finance/import-transactions",
-    "finance/parse-statement",
     "finance/transactions",
     "data-health/check",
     "data-health/identities",
