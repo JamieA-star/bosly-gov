@@ -2,7 +2,7 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 
 # NEXT — generated 2026-12-23 from PLAN.md
 
-**82 active: 5 in progress, 77 not started.** Most important first.
+**83 active: 5 in progress, 78 not started.** Most important first.
 
 ## Open items
 
@@ -13,6 +13,7 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] accord.materials_by_client — On a payment out for materials, suggest the client from the visits on or near that date, marked as a guess; split across clients, or…
 - [ ] accord.payments_in_calendar — Offer to show payment dates in the calendar
 - [ ] accord.finance_simplified_expenses — Mileage, use of home and cash-basis settings are missing
+- [ ] accord.fewer_taps_many_names — Fewer questions when there are many names: one answer for all cash paid in, one for all buyers, group short shop names such as BP and O2,…
 - [ ] accord.finance_more_than_one_business — One business per user
 - [ ] accord.mtd_submission — No HMRC code: no OAuth sign-in, no fraud-prevention headers, no quarterly or year-end submission, and no HMRC recognition
 - [ ] gov.the_corpus_is_outside_git — the backup is fresh, the cron is restored with a log, and the restore is proven — gov.the_corpus_can_be_restored (245 items, clean ids,…

@@ -4659,6 +4659,10 @@ of these closes one instance.
 
 [ ] accord.materials_by_client — OPEN 22 Dec (Jamie, QUEUE-51). AFTER THE ADS. On a payment out for materials, suggest the client from the visits on or near that date, marked as a guess; split across clients, or General stock. It never changes the tax totals. Design: CHECK-YOUR-MONTH.md, section 4. 1 patch.
 
+[x] accord.fixes_before_ads — DONE 22 Dec (Jamie, QUEUE-52), q205 to q211. Scottish bands for 2025/26 put right, every rate checked on GOV.UK. No tax figure while payments are unsorted. An old payment never closes a new invoice without a yes, and the ones it may have hit are listed. Name and bank details asked before the first invoice; an invoice keeps its currency. VAT, CIS, limited company, partnership and landlord get no tax figure and are told why, on the front page, at the start and in the chat; Making Tax Digital answered honestly. Sorting fast no longer stops payments loading. Tests tax-rates-each-nation, tax-not-ready, old-payment-new-invoice, invoice-keeps-its-currency, invoice-says-who-and-how-to-pay, tax-not-for-you-yet, sorting-fast-keeps-loading.
+
+[ ] accord.fewer_taps_many_names — OPEN 22 Dec (Jamie, QUEUE-52). AFTER THE ADS. Fewer questions when there are many names: one answer for all cash paid in, one for all buyers, group short shop names such as BP and O2, and save in one go. From USER-TEST.md, fix 5. 1 or 2 patches.
+
 [ ] accord.payments_in_calendar — OPEN 22 Dec (Jamie, QUEUE-46), q190. AFTER THE TAX RETURN. Offer to show payment dates in the calendar. 1 patch.
 
 [x] accord.suggest_missing_visits — NOT NEEDED 22 Dec (Jamie, QUEUE-51): q191 dropped by Jamie. Check your month covers it.
