@@ -4413,6 +4413,16 @@ of these closes one instance.
 
 [ ] ops.backups_encrypted — FOUND 27 Nov. backup_full.sh does no encryption; the database dumps and the env copies (now holding BOSLY_SERVER_KEY) are plain files. The safety page now says so. Encrypt them, and keep the key away from the dumps (ops.server_key_kept_apart). PROGRESS 17 Dec: Jamie makes a backup key on the Mac (BACKUP-KEY-MAC.md); only the public half goes on the server. The build waits for it. Found: the code archive also holds .env.production, so the server key is saved twice beside the database.
 
+[x] ops.no_env_in_archives — DONE 23 Dec (Jamie, QUEUE-53), q212. The nightly code and data archives leave out every .env file; the check makes the archives for real. Until then the code archive held .env.production, with the server key, beside the database dump (missed by q163). Old archives that may hold one are no longer deleted after 7 days: they may be the only spare copy of the keys. With the backup key set up, every .env file is locked each night, not three named ones.
+
+[ ] ops.locked_env_proved — OPEN 23 Dec (Jamie, QUEUE-53). BEFORE ADS. Jamie makes the backup key on the Mac, copies the locked .env files off the server, opens each and compares fingerprints (ENV-BACKUP-KEY-STEPS.md).
+
+[ ] ops.old_env_archives — OPEN 23 Dec (Jamie, QUEUE-53). BEFORE ADS, only after ops.locked_env_proved. Delete the old code archives and env-* copies that hold a .env, and the build copies deploy keeps with .env.production in them; then take the keep-them rule out of backup_full.sh. Its script asks Jamie first.
+
+[ ] ops.change_old_secrets — OPEN 23 Dec (Jamie, QUEUE-53). After ops.old_env_archives. Change every secret that was in the archives, in the order of CHANGE-SECRETS.md. pm2's saved environment wins over the file (ops.env_one_source), so fix that first. BOSLY_SERVER_KEY and ENCRYPTION_KEY unlock users' data: never changed without a tested way to move everyone over.
+
+[ ] accord.finance_encrypted — OPEN 23 Dec (Jamie, QUEUE-53). Design FINANCE-ENCRYPTION.md. DECIDED: stages 1 to 3 (backups, Finance, the postbox) before ads; stage 4 (only I hold the key) after. Face ID unlock before approving from another device. A rescue waits 24 hours, the user is emailed the moment it is asked for, and can stop it. Waits for go, stage by stage.
+
 [x] accord.duress_verified — DONE 16 Dec (q105, QUEUE-24). Checked: there was no decoy; nothing ever read the phrase. Removed from Settings, with Legacy (no contact was ever told) and the General switches nothing read. Test settings-only-what-works. Was: FOUND 27 Nov. DuressSettings is shown on the Security tab, but nobody has verified that a duress phrase unlocks a decoy, or what it means for a default user under Option 1. The FAQ answer was removed until it is proven.
 
 
