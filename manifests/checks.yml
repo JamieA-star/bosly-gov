@@ -122,6 +122,9 @@ projects:
         - id: gov.keep_backups_are_safe
           severity: critical
           command: python3 checks/keep_backups_are_safe.py
+        - id: gov.secrets_from_one_file
+          severity: critical
+          command: python3 checks/secrets_from_one_file.py
         - id: gov.cron_has_no_clashes
           severity: medium
           command: python3 checks/cron_has_no_clashes.py
