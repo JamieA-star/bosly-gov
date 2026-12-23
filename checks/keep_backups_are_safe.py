@@ -15,12 +15,21 @@ Runs on temporary files only. Never reads the real backups or secrets.
      .env is encrypted (not readable without the private key, and it
      decrypts to the same); without a key, nothing is copied and it says so.
   4. Keep's databases are kept 60 days, the rest 7.
+  5. (q212) The archives, made for real on a temporary folder, hold no .env
+     file under any name, and still hold the code. q163 missed this: it read
+     the script for "cp .env" and never made the archive.
+  6. (q212) The clean-up, run for real: an old code archive with a .env in it
+     is kept, so is one that cannot be read, and the plain env-* copies; an
+     old clean one goes. They may be the only spare copy of users' keys.
 """
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,6 +56,88 @@ def run_secrets(block: str, home: Path, backup_dir: Path) -> subprocess.Complete
     body = block.replace("/home/bosly_accord/", str(home) + "/")
     script = f'set -uo pipefail\nBACKUP_DIR="{backup_dir}"\nDATE=20270101-030000\n{body}\necho END\n'
     return subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=120)
+
+
+def step(text: str, start: str, end: str) -> str:
+    m = re.search(rf"^{start}.*?(?={end})", text, re.M | re.S)
+    return m.group(0) if m else "exit 99\n"
+
+
+def run_step(block: str, home: Path, data: Path, out: Path) -> subprocess.CompletedProcess:
+    body = block.replace("/home/bosly_accord/", str(home) + "/").replace("/mnt/bosly/bosly-data", str(data))
+    script = f'set -uo pipefail\nBACKUP_DIR="{out}"\nDATE=20270101-030000\n{body}\necho END\n'
+    return subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=120)
+
+
+def names_in(archive: Path) -> list[str]:
+    with tarfile.open(archive) as t:
+        return [m.name for m in t.getmembers()]
+
+
+def archives(text: str) -> None:
+    with tempfile.TemporaryDirectory(prefix="backup-archives-") as t:
+        home, data, out = Path(t) / "home", Path(t) / "data", Path(t) / "full"
+        app = home / "bosly-1.0"
+        for d in (app / "lib", app / "prisma", data / "uploads", out):
+            d.mkdir(parents=True)
+        secret = "BOSLY_SERVER_KEY=made-up-not-real-456\n"
+        for f in (".env", ".env.production", ".env.local", ".env.production.bak", ".env_old", "live.env", "prisma/.env"):
+            (app / f).write_text(secret)
+        (data / ".env.production").write_text(secret)
+        (data / "env-20261201-030000.production").write_text(secret)
+        (app / "lib" / "environment.ts").write_text("export {}\n")
+        (app / "package.json").write_text("{}\n")
+        (data / "uploads" / "a.pdf").write_text("x\n")
+        r = run_step(step(text, r"(?:NO_ENV=|# 1\. Backup code)", r"^# 3\. Secrets"), home, data, out)
+        check("5. both archives are made", r.returncode == 0 and "END" in r.stdout and len(list(out.iterdir())) == 2, r.stderr[-300:])
+        made = [n for a in out.glob("*.tar.gz") for n in names_in(a)]
+        held = [n for n in made if "env" in Path(n).name and Path(n).name != "environment.ts"]
+        check("5. no .env file in the code or data archive, under any name", bool(made) and not held, held)
+        inside = b"".join(tarfile.open(a).extractfile(m).read() for a in out.glob("*.tar.gz") for m in tarfile.open(a).getmembers() if m.isfile())
+        check("5. the key is nowhere in them", b"made-up-not-real-456" not in inside)
+        check("5. the code and the uploads are still in them", {"./lib/environment.ts", "./package.json", "./uploads/a.pdf"} <= set(made), made)
+
+
+def clean_up(text: str) -> None:
+    with tempfile.TemporaryDirectory(prefix="backup-cleanup-") as t:
+        base = Path(t)
+        out = base / "full"
+        out.mkdir()
+        src = base / "src"
+        src.mkdir()
+        (src / ".env.production").write_text("x\n")
+        (src / ".env.example").write_text("x\n")
+        # Many long names, so the listing is bigger than a pipe holds.
+        many = [f"./lib/{'long-name-' * 12}{i}.ts" for i in range(3000)]
+
+        def make(name: str, inside: list[str], days: int) -> None:
+            with tarfile.open(out / name, "w:gz") as tar:
+                for n in inside:
+                    tar.add(src / (Path(n).name if Path(n).name.startswith(".env") else ".env.example"), arcname=n)
+            old(name, days)
+
+        def old(name: str, days: int) -> None:
+            when = time.time() - days * 86400
+            os.utime(out / name, (when, when))
+
+        make("code-old-key-first.tar.gz", ["./.env.production", *many], 30)
+        make("code-old-key-last.tar.gz", [*many, "./.env.production"], 30)
+        make("code-old-clean.tar.gz", ["./.env.example", *many], 30)
+        make("code-new-clean.tar.gz", many[:3], 1)
+        whole = (out / "code-old-key-last.tar.gz").read_bytes()
+        (out / "code-old-damaged.tar.gz").write_bytes(whole[: len(whole) // 2])
+        for name, days in (("code-old-damaged.tar.gz", 30), ("env-20261201-030000.production", 30), ("data-old.tar.gz", 30),
+                           ("bosly-db-old.sql.gz", 30), ("keep-dev-mid.db", 30), ("keep-dev-old.db", 90), ("bosly-db-new.sql.gz", 1)):
+            if not (out / name).exists():
+                (out / name).write_text("x\n")
+            old(name, days)
+        r = run_step(step(text, r"# 6\. Keep the last", r"^echo .*Full backup complete"), base, base, out)
+        left = {p.name for p in out.iterdir()}
+        want = {"code-old-key-first.tar.gz", "code-old-key-last.tar.gz", "code-old-damaged.tar.gz", "code-new-clean.tar.gz",
+                "env-20261201-030000.production", "keep-dev-mid.db", "bosly-db-new.sql.gz"}
+        check("6. nothing that may hold a key is deleted", r.returncode == 0 and want <= left, [sorted(want - left), r.stderr[-300:]])
+        check("6. the other old ones go", left <= want, sorted(left - want))
+        check("6. the log says how many are held", "NOTE: 4 old backup(s)" in r.stdout, r.stdout[-300:])
 
 
 def main() -> int:
@@ -80,6 +171,13 @@ def main() -> int:
             secret = "IBKR_FLEX_TOKEN=made-up-not-real-123\n"
             (home / "bosly-keep" / ".env").write_text(secret)
             (home / "bosly-1.0" / ".env.production").write_text("DATABASE_URL=made-up\n")
+            # q212: every .env file, not three named ones; never an example or a package's.
+            # One of them is a link to a file kept elsewhere.
+            (base / "elsewhere").write_text("DATABASE_URL=made-up\n")
+            (home / "bosly-1.0" / ".env").symlink_to(base / "elsewhere")
+            (home / "bosly-1.0" / ".env.example").write_text("DATABASE_URL=\n")
+            (home / "bosly-1.0" / "node_modules").mkdir()
+            (home / "bosly-1.0" / "node_modules" / ".env").write_text("x\n")
 
             # No key: nothing copied, and said.
             r = run_secrets(block, home, out)
@@ -94,7 +192,7 @@ def main() -> int:
             r = run_secrets(block, home, out)
             made = sorted(p.name for p in out.iterdir())
             check("3. with a key: each .env encrypted, nothing else",
-                  r.returncode == 0 and made == ["secrets-bosly-1.0_.env.production-20270101-030000.gpg", "secrets-bosly-keep_.env-20270101-030000.gpg"], [made, r.stderr[-300:]])
+                  r.returncode == 0 and made == ["secrets-bosly-1.0_.env-20270101-030000.gpg", "secrets-bosly-1.0_.env.production-20270101-030000.gpg", "secrets-bosly-keep_.env-20270101-030000.gpg"], [made, r.stderr[-300:]])
             enc = out / "secrets-bosly-keep_.env-20270101-030000.gpg"
             check("3. the token is not in it in the clear", enc.exists() and b"made-up-not-real-123" not in enc.read_bytes())
             check("3. readable by its owner only", enc.exists() and (enc.stat().st_mode & 0o077) == 0)
@@ -108,8 +206,11 @@ def main() -> int:
             check("3. a broken key: FAIL, exit 1, nothing left", r.returncode == 1 and "FAIL: encrypting" in r.stderr and not any(out.iterdir()), [r.returncode, r.stderr[-200:]])
 
     check("4. Keep's databases kept 60 days, the rest 7",
-          re.search(r"^find \"\$BACKUP_DIR\" -type f ! -name 'keep-\*\.db' -mtime \+7 -delete$", text, re.M) is not None
+          re.search(r"^find \"\$BACKUP_DIR\" -type f ! -name 'keep-\*\.db' ! -name 'code-\*\.tar\.gz' ! -name 'env-\*' -mtime \+7 -delete$", text, re.M) is not None
           and re.search(r"^find \"\$BACKUP_DIR\" -type f -name 'keep-\*\.db' -mtime \+60 -delete$", text, re.M) is not None)
+
+    archives(text)
+    clean_up(text)
 
     print(f"SUMMARY: {'PASS' if not failed else str(failed) + ' FAILED'}")
     return 1 if failed else 0

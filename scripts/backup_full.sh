@@ -9,8 +9,14 @@ mkdir -p "$BACKUP_DIR"
 
 echo "[$(date)] Starting full backup..."
 
+# q212: no .env file goes in an archive, whatever it is called (.env,
+# .env.production, .env.old, live.env). The code archive held .env.production,
+# with the server key, beside the database dump, until 23 Dec 2026. Step 3
+# keeps them, locked.
+NO_ENV=(--exclude=".env*" --exclude="*.env" --exclude="env-*.production")
+
 # 1. Backup code
-tar -czf "$BACKUP_DIR/code-$DATE.tar.gz" \
+tar -czf "$BACKUP_DIR/code-$DATE.tar.gz" "${NO_ENV[@]}" \
   --exclude="node_modules" \
   --exclude=".next" \
   --exclude=".git" \
@@ -20,7 +26,7 @@ tar -czf "$BACKUP_DIR/code-$DATE.tar.gz" \
 # 2. Backup data — only what cannot be regenerated: uploads (client
 # files) and copilot-knowledge (state). Exclude logs and agent-sessions,
 # which were 370 MB of noise per day.
-tar -czf "$BACKUP_DIR/data-$DATE.tar.gz" \
+tar -czf "$BACKUP_DIR/data-$DATE.tar.gz" "${NO_ENV[@]}" \
   --exclude="*node_modules*" \
   --exclude="*_snapshots*" \
   --exclude="*test-results*" \
@@ -35,11 +41,16 @@ tar -czf "$BACKUP_DIR/data-$DATE.tar.gz" \
 
 # 3. Secrets (q163): never copied in the clear. Only encrypted to Jamie's
 # backup key, a public key whose private half is not on this server. With no
-# key set up, they are not backed up, and the log says so.
+# key set up, they are not backed up, and the log says so. Every .env file in
+# the three folders (q212), except the examples, which hold no secrets.
+SECRETS_MISSED=
 BACKUP_KEY="/home/bosly_accord/.config/bosly-backup/backup-key.asc"
 if [ -s "$BACKUP_KEY" ]; then
-  for secret in /home/bosly_accord/bosly-1.0/.env.production /home/bosly_accord/bosly-keep/.env /home/bosly_accord/bosly-gov/.env; do
-    [ -f "$secret" ] || continue
+  SECRETS=$(find /home/bosly_accord/bosly-1.0 /home/bosly_accord/bosly-keep /home/bosly_accord/bosly-gov \
+    \( -name node_modules -o -name .next -o -name .git -o -name .venv -o -name venv \) -prune -o \
+    -xtype f \( -name '.env*' -o -name '*.env' \) ! -name '.env.example' -print) || SECRETS_MISSED=1
+  while IFS= read -r secret; do
+    [ -n "$secret" ] || continue
     name=$(echo "${secret#/home/bosly_accord/}" | tr '/' '_')
     GPG_HOME=$(mktemp -d)
     if ! gpg --homedir "$GPG_HOME" --batch --quiet --yes --trust-model always \
@@ -50,7 +61,7 @@ if [ -s "$BACKUP_KEY" ]; then
     fi
     rm -rf -- "$GPG_HOME"
     chmod 600 "$BACKUP_DIR/secrets-$name-$DATE.gpg"
-  done
+  done <<< "$SECRETS"
 else
   echo "[$(date)] NOTE: .env files not backed up: no backup key at $BACKUP_KEY"
 fi
@@ -79,8 +90,34 @@ if ! python3 /home/bosly_accord/bosly-gov/scripts/backup_keep.py; then
   exit 1
 fi
 
+# A folder that could not be searched for .env files (step 3) is said here, so
+# it never stops the database backup, and nothing old is deleted.
+if [ -n "$SECRETS_MISSED" ]; then
+  echo "[$(date)] FAIL: a folder could not be searched for .env files" >&2
+  exit 1
+fi
+
 # 6. Keep the last 7 days of backups; Keep's databases 60 days (they are small).
-find "$BACKUP_DIR" -type f ! -name 'keep-*.db' -mtime +7 -delete
+# Not deleted, however old (q212, Jamie 23 Dec 2026): a code archive with a
+# .env file in it, or one that cannot be read, and the plain env-* copies from
+# before q163. They may be the only spare copy of the keys that unlock users'
+# data. They go when a locked copy of every .env is off this server and Jamie
+# has proved it opens (ops.old_env_archives), not before.
+find "$BACKUP_DIR" -type f ! -name 'keep-*.db' ! -name 'code-*.tar.gz' ! -name 'env-*' -mtime +7 -delete
+HELD=$(find "$BACKUP_DIR" -type f -name 'env-*' -mtime +7 | wc -l)
+while IFS= read -r archive; do
+  [ -n "$archive" ] || continue
+  # Deleted only when it was read to the end and exactly 0 .env files were
+  # counted. Any doubt keeps it. (No grep -q here: with pipefail it can stop
+  # tar early, and an archive with a key in it would look clean.)
+  if NAMES=$(tar -tzf "$archive" 2>/dev/null) && [ -n "$NAMES" ] &&
+     [ "$(awk -F/ '{ f = ($NF == "") ? $(NF-1) : $NF } f != ".env.example" && (f ~ /^\.env/ || f ~ /\.env$/ || f ~ /^env-.*\.production$/) { n++ } END { print n + 0 }' <<< "$NAMES")" = 0 ]; then
+    rm -f -- "$archive"
+  else
+    HELD=$((HELD + 1))
+  fi
+done <<< "$(find "$BACKUP_DIR" -type f -name 'code-*.tar.gz' -mtime +7)"
+[ "$HELD" -eq 0 ] || echo "[$(date)] NOTE: $HELD old backup(s) that may hold a .env file kept past 7 days (ops.old_env_archives)"
 find "$BACKUP_DIR" -type f -name 'keep-*.db' -mtime +60 -delete
 
 echo "[$(date)] Full backup complete"
