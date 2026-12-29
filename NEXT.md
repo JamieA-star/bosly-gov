@@ -2,14 +2,19 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 
 # NEXT — generated 2026-12-29 from PLAN.md
 
-**87 active: 5 in progress, 82 not started.** Most important first.
+**92 active: 5 in progress, 87 not started.** Most important first.
 
 ## Open items
 
 - [ ] ops.match_invoice_payments — Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check…
 - [ ] ops.check_statements — Jamie: put every bank CSV from 6 April 2025 on in ~/statements, run ~/check-statements.py, import again what it names (all in one go), and…
+- [ ] accord.public_words_encryption — The safety page, the FAQ and every other list of what is and is not encrypted say what is true today: new Finance entries, older ones…
+- [ ] accord.postbox — The ways back in that do not need the server's key: Face ID, another device, words checked on the phone (q222), then Jamie's Mac as last…
 - [ ] ops.old_env_archives — locked_env_proved
+- [ ] ops.locked_backup_opened — Jamie opens one locked database backup on the Mac by 5 January, before the last readable ones go
 - [ ] ops.backup_usb_drive — Jamie prepares the USB drive; then run ~/audit/drive-setup.sh (asks for disk name, checks TRAN=usb and no mountpoints, typed YES before…
+- [ ] accord.outstanding_part_payments — Outstanding on Home ignores part payments, so it can say more is owed than is
+- [ ] accord.pa_page_gone — The old page /pa asks for routes that no longer exist, so it shows nothing useful
 - [ ] accord.invoices_month_view_simple — The month shows only invoices dated in it, and one line for older unpaid ones
 - [ ] accord.materials_by_client — On a payment out for materials, suggest the client from the visits on or near that date, marked as a guess; split across clients, or…
 - [ ] accord.payments_in_calendar — Offer to show payment dates in the calendar
@@ -51,7 +56,6 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] ops.reboot_brings_bosly_back — Wrongly ticked that morning: the restart counts had reset because pm2 restarted, not the server
 - [ ] ops.server_key_kept_apart — BOSLY_SERVER_KEY is in .env.production, which the build copies into .next/standalone, and deploy-safe backs up .next/standalone
 - [ ] ops.test_accounts_marked — jr-arnott+test2 holds the public BIP39 test phrase (abandon … art): a throwaway
-- [ ] ops.backups_encrypted — backup_full.sh does no encryption; the database dumps and the env copies (now holding BOSLY_SERVER_KEY) are plain files
 - [ ] ops.change_old_secrets — After ops.old_env_archives
 - [ ] accord.finance_encrypted — Design FINANCE-ENCRYPTION.md
 - [ ] accord.chat_memory_route_errors — pm2 logs show a repeated stack trace from .next/server/app/api/chat/memory/route.js
@@ -61,7 +65,6 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] accord.invoice_from_any_contact — From the Inbox or a contact, the founder wants to start an invoice or a new email for any contact, not only someone who has already emailed
 - [ ] ops.duplicate_mailbox_removed — contact@bosly.app is connected to both jr-arnott@outlook.com and the founder account, so it is synced twice
 - [ ] accord.mailbox_signature — Mail sent through Bosly has no signature: the founder's Green Gayte signature lives in IONOS webmail, which adds it there and not over SMTP
-- [ ] accord.finance_amounts_encrypted — Amounts, receipts and imported bank rows are stored in plain text
 - [ ] accord.finance_tax_gaps — Finance read against Self Assessment (SA103S and SA103F): the gap list, 19 rows, is in ~/audit/QUEUE-19.md section 3
 - [ ] accord.mtd_connection_research — Research only, by 1 February 2027: what it takes to connect Bosly to HMRC for Making Tax Digital for Income Tax
 - [ ] accord.inbox_easy_to_scan — Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'
@@ -92,4 +95,6 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] accord.hmrc_rules_one_file — every HMRC figure Bosly uses (mileage, use of home, deadlines) in one file, each with its GOV.UK source and a lastChecked date; an…
 - [ ] gov.hmrc_rules_watch — a Bosly Gov check, not a Claude scheduled task, that compares the HMRC rules file against GOV.UK on a schedule and flags any change in the…
 - [ ] gov.drives_terminal_claude — Gov hands plan items to the terminal Claude, collects QUEUE files and reports batches to Jamie through the butler
+- [ ] accord.privacy_wording — Waits for Jamie: a yes to PRIVACY-WORDING.md, and the ICO number
+- [ ] accord.finance_older_rows_locked — Lock the Finance records saved before 29 Dec 2026, for every account
 - [ ] accord.words_match_what_it_does — Audit what Accord really does and compare it, line by line, with the terms, privacy page, front page and sign-up wording
