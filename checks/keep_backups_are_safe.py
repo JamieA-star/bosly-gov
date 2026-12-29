@@ -21,6 +21,9 @@ Runs on temporary files only. Never reads the real backups or secrets.
   6. (q212) The clean-up, run for real: an old code archive with a .env in it
      is kept, so is one that cannot be read, and the plain env-* copies; an
      old clean one goes. They may be the only spare copy of users' keys.
+  7. (q213) The database and data archives, made for real: locked with the key,
+     nothing readable left, and they open to the same. A dump that failed, was
+     cut short or could not be locked is not called a backup.
 """
 import os
 import re
@@ -53,9 +56,13 @@ def secrets_block(text: str) -> str:
 
 
 def run_secrets(block: str, home: Path, backup_dir: Path) -> subprocess.CompletedProcess:
-    body = block.replace("/home/bosly_accord/", str(home) + "/")
+    body = (locking(SCRIPT.read_text(encoding="utf-8")) + block).replace("/home/bosly_accord/", str(home) + "/")
     script = f'set -uo pipefail\nBACKUP_DIR="{backup_dir}"\nDATE=20270101-030000\n{body}\necho END\n'
     return subprocess.run(["bash", "-c", script], capture_output=True, text=True, timeout=120)
+
+
+def locking(text: str) -> str:
+    return step(text, r"# 0\. Locking", r"^# q212: no")
 
 
 def step(text: str, start: str, end: str) -> str:
@@ -88,7 +95,7 @@ def archives(text: str) -> None:
         (app / "lib" / "environment.ts").write_text("export {}\n")
         (app / "package.json").write_text("{}\n")
         (data / "uploads" / "a.pdf").write_text("x\n")
-        r = run_step(step(text, r"(?:NO_ENV=|# 1\. Backup code)", r"^# 3\. Secrets"), home, data, out)
+        r = run_step(locking(text) + step(text, r"(?:NO_ENV=|# 1\. Backup code)", r"^# 3\. Secrets"), home, data, out)
         check("5. both archives are made", r.returncode == 0 and "END" in r.stdout and len(list(out.iterdir())) == 2, r.stderr[-300:])
         made = [n for a in out.glob("*.tar.gz") for n in names_in(a)]
         held = [n for n in made if "env" in Path(n).name and Path(n).name != "environment.ts"]
@@ -138,6 +145,65 @@ def clean_up(text: str) -> None:
         check("6. nothing that may hold a key is deleted", r.returncode == 0 and want <= left, [sorted(want - left), r.stderr[-300:]])
         check("6. the other old ones go", left <= want, sorted(left - want))
         check("6. the log says how many are held", "NOTE: 4 old backup(s)" in r.stdout, r.stdout[-300:])
+
+
+def locked(text: str) -> None:
+    with tempfile.TemporaryDirectory(prefix="backup-locked-") as t:
+        base = Path(t)
+        home, data, out, keys, bin_ = base / "home", base / "data", base / "full", base / "keys", base / "bin"
+        memory = data / "copilot-knowledge" / "bosly-gov" / "memory.json"
+        for d in (home / "bosly-1.0", data / "uploads", memory.parent, out, keys, bin_):
+            d.mkdir(parents=True)
+        keys.chmod(0o700)
+        (home / "bosly-1.0" / "a.ts").write_text("x\n")
+        (data / "uploads" / "a.txt").write_text("MADEUP-CLIENT\n")
+        memory.write_text("[]")
+        rows = "".join(f"MADEUP-ROW {i} {os.urandom(8).hex()}\n" for i in range(400))
+        END = "\n--\n-- PostgreSQL database dump complete\n--\n"
+
+        def dump(body: str, code: int = 0) -> None:
+            (base / "dump.sql").write_text(body)
+            (bin_ / "pg_dump").write_text(f"#!/bin/bash\ncat {base}/dump.sql\nexit {code}\n")
+            (bin_ / "pg_dump").chmod(0o755)
+
+        blocks = locking(text) + step(text, r"NO_ENV=", r"^# 3\. Secrets") + step(text, r"# 4\. Backup database", r"^# 5\. Keep")
+
+        def run() -> tuple:
+            for p in out.iterdir():
+                shutil.rmtree(p) if p.is_dir() else p.unlink()
+            r = run_step(f'PATH="{bin_}:$PATH"\n' + blocks, home, data, out)
+            return r, {re.sub(r"-2027.*?(?=\.)", "", p.name): p for p in out.iterdir()}
+
+        dump(rows + END)
+        r, made = run()
+        check("7. no key: a backup is still made, and the log says it is not locked",
+              r.returncode == 0 and {"bosly-db.sql.gz", "data.tar.gz"} <= set(made) and r.stdout.count("is not locked") == 2, [sorted(made), r.stderr[-300:]])
+        g = ["gpg", "--homedir", str(keys), "--batch", "--quiet", "--pinentry-mode", "loopback", "--passphrase", ""]
+        subprocess.run(g + ["--quick-gen-key", "Backup test <test@example.invalid>", "future-default", "default", "1d"], check=True, capture_output=True, timeout=120)
+        pub = home / ".config" / "bosly-backup" / "backup-key.asc"
+        pub.parent.mkdir(parents=True)
+        pub.write_bytes(subprocess.run(g + ["--armor", "--export"], check=True, capture_output=True).stdout)
+        r, made = run()
+        check("7. with a key: database and data locked, nothing readable or half-made beside them",
+              r.returncode == 0 and set(made) == {"code.tar.gz", "corpus.tar.gz", "data.tar.gz.gpg", "bosly-db.sql.gz.gpg"}, [sorted(made), r.stderr[-300:]])
+        check("7. only their owner can read them", all((made[n].stat().st_mode & 0o077) == 0 for n in made if n.endswith(".gpg")))
+
+        def opened(name: str) -> bytes:
+            import gzip
+            return gzip.decompress(subprocess.run(g + ["--decrypt", str(made[name])], capture_output=True, timeout=60).stdout)
+
+        ok = "bosly-db.sql.gz.gpg" in made and "data.tar.gz.gpg" in made
+        check("7. the private key opens them, to the same", ok and opened("bosly-db.sql.gz.gpg").decode() == rows + END and b"MADEUP-CLIENT" in opened("data.tar.gz.gpg"))
+        check("7. Gov's memory, unlocked, holds nothing else", "corpus.tar.gz" in made and [n for n in names_in(made["corpus.tar.gz"])] == ["./copilot-knowledge/bosly-gov/memory.json"])
+        none = lambda m: not any(n.startswith("bosly-db") or "making" in n for n in m)
+        for what, body, code in (("failed half way", rows, 1), ("cut short", rows, 0), ("empty", "", 0)):
+            dump(body, code)
+            r, made = run()
+            check(f"7. a dump that {what}: FAIL, and nothing is called a backup" if code else f"7. a dump that is {what}: FAIL, and nothing is called a backup", r.returncode == 1 and "FAIL: database dump" in r.stderr and none(made), [sorted(made), r.stderr[-200:]])
+        dump(rows + END)
+        pub.write_text("not a key\n")
+        r, made = run()
+        check("7. a broken key: FAIL, exit 1, nothing readable left", r.returncode == 1 and "FAIL: locking" in r.stderr and not any(n.startswith(("data", "bosly-db", ".making")) for n in made), [sorted(made), r.stderr[-200:]])
 
 
 def main() -> int:
@@ -211,6 +277,8 @@ def main() -> int:
 
     archives(text)
     clean_up(text)
+    if gpg is not None:
+        locked(text)
 
     print(f"SUMMARY: {'PASS' if not failed else str(failed) + ' FAILED'}")
     return 1 if failed else 0

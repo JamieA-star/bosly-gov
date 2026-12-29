@@ -71,7 +71,11 @@ def due(now_local: datetime, hour: int, minute: int, grace: int = 20) -> datetim
 
 
 def whole(dump: Path) -> bool:
-    """Reads to the end: a dump that was cut short has no last line."""
+    """Reads to the end: a dump that was cut short has no last line.
+    A locked one (q213) cannot be read here. backup_full.sh reads its last line
+    before locking it, and gives it this name only after."""
+    if dump.suffix == ".gpg":
+        return dump.stat().st_size > 1024
     last = b""
     try:
         with gzip.open(dump, "rb") as f:
@@ -86,7 +90,7 @@ def backup_problems(now_local: datetime) -> dict:
     out = {}
     made = lambda p: datetime.fromtimestamp(p.stat().st_mtime, tz=now_local.tzinfo)
     try:
-        dumps = sorted(FULL.glob("bosly-db-*.sql.gz"), key=lambda p: p.stat().st_mtime)
+        dumps = sorted([*FULL.glob("bosly-db-*.sql.gz"), *FULL.glob("bosly-db-*.sql.gz.gpg")], key=lambda p: p.stat().st_mtime)
     except OSError:
         dumps = []
     if not dumps:

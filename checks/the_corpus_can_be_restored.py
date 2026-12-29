@@ -1,7 +1,7 @@
 """The corpus can be restored from a recent backup.
 
 Three assertions, and the first is the one that would have caught 4 November:
-  1. The newest data-*.tar.gz is less than 48 hours old. A backup that
+  1. The newest corpus-*.tar.gz (q213: data-*.tar.gz is locked now) is less than 48 hours old. A backup that
      stopped running is a backup that is not a backup.
   2. The archive contains copilot-knowledge/bosly-gov/memory.json.
   3. The restored memory.json has the same item count as the live corpus
@@ -19,8 +19,8 @@ LIVE = Path("/mnt/bosly/bosly-data/copilot-knowledge/bosly-gov/memory.json")
 ID_PATTERN = re.compile(r"^(pattern|decision|fact|incident|session|build)-\d{8}-[a-z0-9][a-z0-9-]*$")
 
 def newest_data() -> Path | None:
-    files = sorted(BACKUPS.glob("data-*.tar.gz"))
-    return files[-1] if files else None
+    files = [*BACKUPS.glob("corpus-*.tar.gz"), *BACKUPS.glob("data-*.tar.gz")]
+    return max(files, key=lambda p: p.stat().st_mtime, default=None)
 
 def main() -> int:
     ok = True

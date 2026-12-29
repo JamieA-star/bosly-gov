@@ -88,6 +88,17 @@ def main() -> int:
     check("a dump that was cut short is not a backup", "cut short" in run(now).get("database", [""])[0])
     dump(at(7, 4, 0)); now = at(7, 4, 50); jobs(now); run(now)
 
+    # q213: a locked dump counts as the backup, and is still told when it is late or tiny.
+    for p in w.FULL.glob("bosly-db-*"): p.unlink()
+    def locked(when, n=3000):
+        p = w.FULL / f"bosly-db-{when:%Y%m%d-%H%M%S}.sql.gz.gpg"; p.write_bytes(os.urandom(n)); os.utime(p, (when.timestamp(),) * 2)
+    locked(at(7, 5, 0)); now = at(7, 5, 50); jobs(now)
+    check("a locked dump is a backup", run(now) == {}, sent)
+    locked(at(7, 6, 0), 200); now = at(7, 6, 50); jobs(now)
+    check("a locked dump of almost nothing is not", "database" in run(now))
+    for p in w.FULL.glob("bosly-db-*"): p.unlink()
+    dump(at(7, 7, 0)); now = at(7, 7, 50); jobs(now); run(now)
+
     for job, (limit, words) in w.JOBS.items():
         now = at(7, 10, 50); jobs(now); beat(job, now - timedelta(minutes=limit + 1))
         check(f"{job} stopped: told, in plain words", list(run(now)) == [job] and len(sent) == 1 and words in sent[0][1] and "Do this:" in sent[0][1], sent)

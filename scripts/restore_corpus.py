@@ -7,9 +7,9 @@ run. Refuses if the restored copy has unciteable ids, or fewer items than
 live (unless --force).
 
 Usage:
-  restore_corpus.py <data-*.tar.gz> --to /tmp/probe.json     # proof run
-  restore_corpus.py <data-*.tar.gz>                          # real restore
-  restore_corpus.py <data-*.tar.gz> --force                  # restore fewer
+  restore_corpus.py <corpus-*.tar.gz> --to /tmp/probe.json     # proof run
+  restore_corpus.py <corpus-*.tar.gz>                          # real restore
+  restore_corpus.py <corpus-*.tar.gz> --force                  # restore fewer
 """
 import argparse, json, re, shutil, sys, tarfile
 from datetime import datetime, timezone
