@@ -3,7 +3,7 @@
 **Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check…** (ops.match_invoice_payments)
 Why: It is BEFORE LAUNCH, and it is first in PLAN.md (none of the 2 has a size).
 
-## Top 10 of 86, most important first
+## Top 10 of 87, most important first
 
 BEFORE LAUNCH, then BEFORE ADS, then the smallest.
 
@@ -18,4 +18,4 @@ BEFORE LAUNCH, then BEFORE ADS, then the smallest.
 9. [ ] accord.fewer_taps_many_names — Fewer questions when there are many names: one answer for all cash paid in, one for all buyers, group short shop names such as BP and O2,…  (2 patches)
 10. [ ] accord.finance_more_than_one_business — One business per user  (size L)
 
-**76 more are not shown here** (5 of all 86 are in progress). NEXT.md lists every one in the same order; PLAN.md has the detail. Parked and done items are in neither.
+**77 more are not shown here** (5 of all 87 are in progress). NEXT.md lists every one in the same order; PLAN.md has the detail. Parked and done items are in neither.

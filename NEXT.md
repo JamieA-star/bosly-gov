@@ -2,7 +2,7 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 
 # NEXT — generated 2026-12-29 from PLAN.md
 
-**86 active: 5 in progress, 81 not started.** Most important first.
+**87 active: 5 in progress, 82 not started.** Most important first.
 
 ## Open items
 
@@ -63,6 +63,7 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] accord.mailbox_signature — Mail sent through Bosly has no signature: the founder's Green Gayte signature lives in IONOS webmail, which adds it there and not over SMTP
 - [ ] accord.finance_amounts_encrypted — Amounts, receipts and imported bank rows are stored in plain text
 - [ ] accord.finance_tax_gaps — Finance read against Self Assessment (SA103S and SA103F): the gap list, 19 rows, is in ~/audit/QUEUE-19.md section 3
+- [ ] accord.mtd_connection_research — Research only, by 1 February 2027: what it takes to connect Bosly to HMRC for Making Tax Digital for Income Tax
 - [ ] accord.inbox_easy_to_scan — Not clear which mailbox each email came to; the action row wraps (NEW / EMAIL); own email showed '(This message has no readable content.)'
 - [ ] accord.look_parked — From ~/audit/LOOK.md, not done: 12px text floor (154 texts under 13px), three radii, one border scale, tidy-up of one-off colours
 - [ ] accord.mobile_polish_parked — From ~/audit/MOBILE.md, not done: tap sizes for transaction Edit/Delete, Contacts links, notification buttons, chat Close; tooltips that…
