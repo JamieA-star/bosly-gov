@@ -2,12 +2,13 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 
 # NEXT — generated 2026-12-30 from PLAN.md
 
-**92 active: 5 in progress, 87 not started.** Most important first.
+**94 active: 5 in progress, 89 not started.** Most important first.
 
 ## Open items
 
 - [ ] ops.match_invoice_payments — Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check…
 - [ ] ops.check_statements — Jamie: put every bank CSV from 6 April 2025 on in ~/statements, run ~/check-statements.py, import again what it names (all in one go), and…
+- [ ] finance.work_gap_check — A page in Finance that only reads, live by 15 January 2027, for Jamie's own 2025/26 return, which has gardening and hairdressing
 - [ ] accord.postbox — The ways back in that do not need the server's key: Face ID, another device, words checked on the phone (q222), then Jamie's Mac as last…
 - [ ] ops.old_env_archives — locked_env_proved
 - [ ] ops.locked_backup_opened — Jamie opens one locked database backup on the Mac by 5 January, before the last readable ones go
@@ -88,6 +89,7 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] gov.jarvis_step_5_market — Drafts posts in Jamie's voice and checks the claims (no health claims, no MTD)
 - [ ] gov.jarvis_step_6_invest — Teaches and explains; suggestions come from Keep's fixed rules; amounts stay on Keep's page and never reach an AI; never trades
 - [ ] gov.jarvis_step_4_build — Hands plan items to terminal Claude and collects the QUEUE file (gov.drives_terminal_claude)
+- [ ] finance.kinds_of_work — People name their own kinds of work, such as Gardening and Hairdressing, and see money in, money out and what is left for each
 - [ ] ops.offsite_backup_b2 — Copy the encrypted backups off the site, to Backblaze B2
 - [ ] accord.accord_document_current — docs/ACCORD.md outside section 1.1 still describes the old product: a free tier, ten pills, no cloud AI, a PIN backup
 - [ ] accord.receipt_pdf — accept PDF receipts
