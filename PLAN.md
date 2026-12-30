@@ -4435,7 +4435,9 @@ of these closes one instance.
 
 [ ] ops.locked_backup_opened — OPEN 29 Dec (Jamie). BEFORE ADS. Jamie opens one locked database backup on the Mac by 5 January, before the last readable ones go. The three commands are in QUEUE-66.md. No patch.
 
-[ ] accord.public_words_encryption — OPEN 29 Dec (Jamie). BEFORE ADS. The safety page, the FAQ and every other list of what is and is not encrypted say what is true today: new Finance entries, older ones waiting, Inbox not yet. Jamie approves the wording first. 1 patch.
+[ ] ops.old_readable_db_copies — OPEN 30 Dec (Jamie, QUEUE-68). BEFORE ADS, after ops.locked_backup_opened. Readable copies of Accord's database from before 30 December that the 7-day clear-out does not take: morning-check.py lists them. Jamie decides which go; nothing is deleted without a yes. Then take the last sentence out of BACKUPS in lib/encryptionWords.ts and both llms files.
+
+[x] accord.public_words_encryption — OPEN 29 Dec (Jamie). BEFORE ADS. The safety page, the FAQ and every other list of what is and is not encrypted say what is true today: new Finance entries, older ones waiting, Inbox not yet. Jamie approves the wording first. 1 patch. DONE 29 Dec (Jamie, QUEUE-68), q232: one file, lib/encryptionWords.ts, says what is encrypted, what is older, what is not yet and what is readable on purpose, and the safety page, FAQ, privacy page, roadmap and both llms files use it; test encryption-words-one-place. Jamie read the words, asked for two changes (no reminders; older readable backups owned up to), and ran it.
 
 [ ] [BLOCKED] accord.privacy_wording — OPEN 29 Dec (Jamie). BEFORE ADS. Waits for Jamie: a yes to PRIVACY-WORDING.md, and the ICO number. Not deployed with the gap in. 1 patch.
 
@@ -4653,7 +4655,7 @@ of these closes one instance.
 
 [x] accord.payment_match_suggestions — DONE 21 Dec (Jamie, QUEUE-45), q183. In the browser only: a money-in row with the same amount as an invoice, the client's name in the bank description and a near date is offered as that invoice's payment; "Yes, this pays it" marks an unpaid invoice paid on the bank's date and links the payment, or links a paid one; "Not this one" (ids only, this device); Undo match. Works on rows already imported. Not covered: one payment for several invoices, part payments, bank fees. Test payment-match-suggestions.
 
-[ ] ops.match_invoice_payments — OPEN 21 Dec (Jamie, QUEUE-45). Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check the months before the tax return. BEFORE LAUNCH. 1 task, no patch.
+[ ] ops.match_invoice_payments — OPEN 21 Dec (Jamie, QUEUE-45). Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check the months before the tax return. BEFORE LAUNCH. 1 task, no patch. QUEUE-68: Built and live: Accord 3c841c9, 102d895 (QUEUE-45), 2b3a810, c1f642b (QUEUE-48). Counted on the live database when batch 68 ran: 1 that may be counted twice, 11 payments matched; 0 newer encrypted rows cannot be counted there. Left: match or dismiss those in Finance.
 
 [x] accord.import_again_is_safe — DONE 22 Dec (Jamie, QUEUE-46), q184. Importing a statement a second time added a copy of every edited row and left an edited row on its wrong date; the second of two equal payments on one day, and a refund with its payment's text, were dropped. The browser now plans the import against every saved row, decrypted there (lib/finance/importPlan.ts), counting equal rows; the server saves it in one transaction (importApply.ts). Second copies already there are offered ("Put them right"), never removed by themselves. After an import each statement is shown against Bosly: rows and totals. ~/check-statements.py proves it from the database. Test import-again-is-safe.
 
