@@ -2,13 +2,12 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 
 # NEXT — generated 2026-12-31 from PLAN.md
 
-**94 active: 5 in progress, 89 not started.** Most important first.
+**93 active: 5 in progress, 88 not started.** Most important first.
 
 ## Open items
 
 - [ ] ops.match_invoice_payments — Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check…
 - [ ] ops.check_statements — Jamie: put every bank CSV from 6 April 2025 on in ~/statements, run ~/check-statements.py, import again what it names (all in one go), and…
-- [ ] finance.work_gap_check — A page in Finance that only reads, live by 15 January 2027, for Jamie's own 2025/26 return, which has gardening and hairdressing
 - [ ] accord.postbox — The ways back in that do not need the server's key: Face ID, another device, words checked on the phone (q222), then Jamie's Mac as last…
 - [ ] ops.old_env_archives — locked_env_proved
 - [ ] ops.locked_backup_opened — Jamie opens one locked database backup on the Mac by 5 January, before the last readable ones go
