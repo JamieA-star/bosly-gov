@@ -1,6 +1,6 @@
 Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check… (ops.match_invoice_payments). Why: It is BEFORE LAUNCH, and it is first in PLAN.md (none of the 2 has a size).
 
-# NEXT — generated 2026-12-30 from PLAN.md
+# NEXT — generated 2026-12-31 from PLAN.md
 
 **94 active: 5 in progress, 89 not started.** Most important first.
 

@@ -4453,6 +4453,8 @@ of these closes one instance.
 
 [ ] [BLOCKED] accord.words_match_what_it_does — OPEN 23 Dec (Jamie, QUEUE-59). BEFORE ADS. Audit what Accord really does and compare it, line by line, with the terms, privacy page, front page and sign-up wording. Waits for the Finance encryption and postbox stages of accord.finance_encrypted; not to be started before them. What it covers: what Accord collects, where it is stored, what is encrypted and what is not, who else sees any of it (the AI, email, Stripe, Cloudflare), how long it is kept and how it is deleted. List every mismatch, then draft the fixes for Jamie to approve. No wording changes without that yes. STARTED 30 Dec (Jamie, QUEUE-71): Jamie asked for the front page, FAQ and terms now; 17 mismatches, worst first, in ~/audit/WORDS-AUDIT.md. Nothing fixed. Left: Jamie's yes to fixes, the privacy page and sign-up line by line, and all of it again after q224.
 
+[x] accord.transparency_page_gone — DONE 30 Dec (Jamie, QUEUE-72), q234: the transparency page, its route and every link to it are gone, and the old address goes to the safety page. It was out of date only because nobody renewed it. Test transparency-page-gone.
+
 [x] accord.duress_verified — DONE 16 Dec (q105, QUEUE-24). Checked: there was no decoy; nothing ever read the phrase. Removed from Settings, with Legacy (no contact was ever told) and the General switches nothing read. Test settings-only-what-works. Was: FOUND 27 Nov. DuressSettings is shown on the Security tab, but nobody has verified that a duress phrase unlocks a decoy, or what it means for a default user under Option 1. The FAQ answer was removed until it is proven.
 
 
