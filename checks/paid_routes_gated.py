@@ -54,9 +54,20 @@ Delete account and sign-in. So, stricter again:
      upload, account/, push/subscribe, email-connection GET and DELETE)
      and the cron jobs (cron/, CRON_SECRET), and its own self-check
      refuses anything else.
+     One more since q240 (Jamie, 31 Dec 2026), and only one: outbox/not-sent
+     GET. A locked person's lock screen says which of their emails did not go,
+     and why; they can see nothing else, so it has to ask somewhere. It gives
+     who, what about and why for that person's own unsent emails, never the
+     words or a file, and nothing that is paid for. It is open only while the
+     handler and lib/email/unsentEmails.ts, which picks the fields, are word
+     for word what was read here (rule 7). POST there is still shut.
   6. The background jobs skip an account without access: the outbox
      cron, the IMAP sync and the reminders cron read the user with
      BILLING_SELECT and ask accessFrom before they do any work for it.
+  7. The one open list of unsent emails is exactly as it was read. A change
+     to it is a new decision, made here, not a side effect.
+  8. The exempt list is written out twice (EXEMPT and EXEMPT_IS), so one more
+     open route cannot slip in, and every other route is asked with it.
 
 Exit 0 if every signed-in route is gated, 1 otherwise.
 
@@ -65,6 +76,7 @@ Run:
     ACCORD_ROOT=/path/to/bosly-1.0 python3 checks/paid_routes_gated.py
 """
 
+import hashlib
 import os
 import re
 import sys
@@ -106,8 +118,25 @@ EXEMPT = {
     "settings/branding/upload": ("*", "Settings"),
     "push/subscribe": ("*", "Settings"),
     "email-connection": (["GET", "DELETE"], "Settings"),
+    "outbox/not-sent": (["GET"], "Lock screen"),
 }
-ALLOWED_WHY = {"Export", "Delete account", "Settings"}
+ALLOWED_WHY = {"Export", "Delete account", "Settings", "Lock screen"}
+# Rule 8: every handler a locked account can reach outside the prefixes.
+EXEMPT_IS = {
+    "settings/export GET", "user/delete DELETE", "user *", "user/settings *", "user/password *",
+    "settings/branding/upload *", "push/subscribe *", "email-connection GET", "email-connection DELETE",
+    "outbox/not-sent GET",
+}
+# Rule 7: comments out, spaces made one.
+UNSENT_ROUTE = "outbox/not-sent"
+UNSENT_GET = (
+    "{ const session = await getSession(req); "
+    'if (!session?.uid) return NextResponse.json({ ok: false, error: "unauthorized" }, { status: 401 }); '
+    "return NextResponse.json({ ok: true, ...unsentEmailsOf(readOutbox(), session.uid) }); }"
+)
+UNSENT_IMPORT = 'import { isNotSent, unsentEmailsOf, type OutboxRow } from "@/lib/email/unsentEmails";'
+UNSENT_LIB = "lib/email/unsentEmails.ts"
+UNSENT_LIB_SHA = "b4f9fb1fb351ec5f4182c74a1556c3276e0e6425691489ab27a0c0784c2963cb"
 SIGNED_IN = re.compile(r"\b(?:getSession|getUserIdFromCookies|requireUserIdFromCookies|requireAccord|requireFounder)\s*\(")
 
 
@@ -131,7 +160,31 @@ def exempt_list_problems() -> list:
             problems.append(f"exempt {rel}: '{why}' is not Pay, Export, Settings or Delete account")
     if EXEMPT["settings/export"][0] != ["GET"] or EXEMPT["user/delete"][0] != ["DELETE"]:
         problems.append("Export must be GET only and Delete account DELETE only")
+    now = {f"{rel} {v}" for rel, (verbs, _) in EXEMPT.items() for v in (["*"] if verbs == "*" else verbs)}
+    for x in sorted(now ^ EXEMPT_IS):
+        problems.append(f"the exempt list changed: {x}")
+    if exempt(UNSENT_ROUTE, "GET") != "Lock screen" or any(exempt(UNSENT_ROUTE, v) for v in VERBS if v != "GET"):
+        problems.append(f"{UNSENT_ROUTE} must be open for GET only")
+    if [r for r in PAID_ROUTES for v in VERBS if exempt(r, v)]:
+        problems.append("a named paid route is on the exempt list")
     return problems
+
+
+def squeezed(src: str) -> str:
+    return " ".join(strip_comments(src).split())
+
+
+def unsent_list_ok(route_src: str, lib_src: str) -> tuple:
+    """Rule 7: may a locked account have this GET?"""
+    if handler_ok(handlers(strip_comments(route_src)).get("GET"), set())[0]:
+        return True, "gated"
+    if squeezed(handlers(strip_comments(route_src)).get("GET") or "") != UNSENT_GET:
+        return False, "its GET is not the one that was read"
+    if UNSENT_IMPORT not in strip_comments(route_src):
+        return False, "it does not use lib/email/unsentEmails.ts as read"
+    if hashlib.sha256(squeezed(lib_src).encode()).hexdigest() != UNSENT_LIB_SHA:
+        return False, f"{UNSENT_LIB}, which picks what is shown, is not the one that was read"
+    return True, "own unsent emails: who, what about, why"
 
 
 def signed_in_routes() -> list:
@@ -343,6 +396,18 @@ def self_check() -> list:
         got, _ = handler_ok(strip_comments(body), helpers)
         if got != want:
             problems.append(f"self-check: {name}: expected {'pass' if want else 'fail'}")
+    # Rule 7 refuses the open list if it is changed in any way.
+    good = 'import { isNotSent, unsentEmailsOf, type OutboxRow } from "@/lib/email/unsentEmails";\nexport async function GET(req: Request) ' + UNSENT_GET
+    for name, src in (
+        ("the whole outbox", good.replace("unsentEmailsOf(readOutbox(), session.uid)", "rows: readOutbox()")),
+        ("somebody else's", good.replace("session.uid) });", 'new URL(req.url).searchParams.get("u")) });')),
+        ("a database read beside it", good.replace("return NextResponse.json({ ok: true,", "const m = await prisma.message.findMany(); return NextResponse.json({ ok: true, m,")),
+        ("no sign-in", good.replace("if (!session?.uid) return", "if (!session?.uid) void")),
+    ):
+        if src == good or unsent_list_ok(src, "")[1] != "its GET is not the one that was read":
+            problems.append(f"self-check: the open list with {name} was let through")
+    if unsent_list_ok(good, "export const unsentEmailsOf = (rows) => rows;")[0]:
+        problems.append("self-check: another way of picking the fields was let through")
     if access_helpers("function check(u) { return u.subscriptionTier === 'accord'; }"):
         problems.append("self-check: a tier helper was taken for the access rule")
     return problems
@@ -381,6 +446,13 @@ def main() -> int:
             failures.append(rel + " (tier)")
         helpers = access_helpers(src)
         for verb, body in hs.items():
+            if rel == UNSENT_ROUTE and verb == "GET":
+                lib = ACCORD / UNSENT_LIB
+                ok, why = unsent_list_ok(route.read_text(encoding="utf-8"), lib.read_text(encoding="utf-8") if lib.exists() else "")
+                print(f"  {'OPEN' if ok and why != 'gated' else 'OK' if ok else 'UNGATED'}  {rel} GET: {why}")
+                if not ok:
+                    failures.append(f"{rel} GET ({why})")
+                continue
             if rel not in PAID_ROUTES and exempt(rel, verb):
                 print(f"  OPEN  {rel} {verb}: {exempt(rel, verb)}")
                 continue
