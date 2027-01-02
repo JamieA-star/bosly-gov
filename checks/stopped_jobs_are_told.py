@@ -58,7 +58,7 @@ def main() -> int:
         if with_keep: keep(when)  # q163: the Keep backup runs in the same script
         return p
     def state(day):
-        d = w.STATE_BACKUPS / f"2027-01-{day:02d}"; d.mkdir(parents=True, exist_ok=True); (d / "x").write_text("x")
+        d = w.STATE_BACKUPS / f"2027-01-{day:02d}"; d.mkdir(parents=True, exist_ok=True); (d / "state.tar.gz.gpg").write_text("x")
     watch = lambda: json.loads((w.BEATS / "watch.json").read_text())
 
     print("\nInvariant: Jamie is told when a backup or an email job stops\n" + "-" * 52)
@@ -98,6 +98,11 @@ def main() -> int:
     check("a locked dump of almost nothing is not", "database" in run(now))
     for p in w.FULL.glob("bosly-db-*"): p.unlink()
     dump(at(7, 7, 0)); now = at(7, 7, 50); jobs(now); run(now)
+
+    # q245: Gov's memory is locked too, and a readable copy is said.
+    plain = w.STATE_BACKUPS / "2027-01-07" / "memory.json"; plain.write_text("x"); now = at(7, 8, 50); jobs(now)
+    check("the backup of Gov's memory is not locked: told", "not locked" in run(now).get("state", [""])[0] and "not locked" in sent[0][1], sent)
+    plain.unlink(); now = at(7, 9, 20); jobs(now); run(now)
 
     for job, (limit, words) in w.JOBS.items():
         now = at(7, 10, 50); jobs(now); beat(job, now - timedelta(minutes=limit + 1))

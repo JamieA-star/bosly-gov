@@ -25,7 +25,14 @@ THE GUARD: after copying, every file is checked present and
 non-zero. Every *.db is opened and PRAGMA quick_check run. A backup
 that silently fails is worse than no backup.
 
-WHERE: /mnt/bosly/bosly-data/backups/state/YYYY-MM-DD/
+LOCKED (q245, 31 Dec 2026): the copies hold coaching enquiries and chat
+questions, so each night's is one file, locked with Jamie's backup key, a
+public key: this server can lock it and cannot open it. It is put together
+and tested in a private folder first, and that folder goes whatever happens.
+With no key set up it is kept readable by its owner only, as before, and the
+hourly watch tells Jamie. A key that does not work fails loudly.
+
+WHERE: /mnt/bosly/bosly-data/backups/state/YYYY-MM-DD/state.tar.gz.gpg
 KEEPS: 14 days.
 
 USAGE:
@@ -35,9 +42,12 @@ USAGE:
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import sqlite3
+import subprocess
 import sys
+import tarfile
 import tempfile
 from datetime import date, timedelta
 from pathlib import Path
@@ -46,6 +56,8 @@ KNOWLEDGE = Path("/mnt/bosly/bosly-data/copilot-knowledge")
 GOVERNOR = Path("/mnt/bosly/bosly-data/.data/governor")
 GOV_DATA = Path("/home/bosly_accord/bosly-gov/data")
 BACKUPS = Path("/mnt/bosly/bosly-data/backups/state")
+KEY = Path("/home/bosly_accord/.config/bosly-backup/backup-key.asc")
+LOCKED = "state.tar.gz.gpg"
 KEEP_DAYS = 14
 
 # .jsonl is used for both state and logs. These are the ones that are
@@ -129,10 +141,55 @@ def _sqlite_check(path: Path) -> tuple[bool, str]:
     return True, ""
 
 
+def lock_folder(folder: Path, out: Path, key: Path, private: Path) -> str:
+    """Everything in folder as one locked file at out. "" if it worked, else why not."""
+    tar, enc = private / "state.tar.gz", private / LOCKED
+    want = sorted((str(p.relative_to(folder)), p.stat().st_size) for p in folder.rglob("*") if p.is_file())
+    try:
+        with tarfile.open(tar, "w:gz") as t:
+            t.add(folder, ".")
+        with tarfile.open(tar) as t:
+            got = []
+            for m in t.getmembers():
+                if m.isfile():
+                    got.append((os.path.normpath(m.name), len(t.extractfile(m).read())))
+        if not want or sorted(got) != want:
+            return "the archive does not hold every file"
+        home = private / "gpg"
+        home.mkdir(mode=0o700, exist_ok=True)
+        r = subprocess.run(["gpg", "--homedir", str(home), "--batch", "--quiet", "--yes", "--trust-model", "always",
+                            "--compress-algo", "none", "--recipient-file", str(key), "--output", str(enc), "--encrypt", str(tar)],
+                           capture_output=True, timeout=600)
+        if r.returncode != 0 or not enc.is_file() or enc.stat().st_size < tar.stat().st_size:
+            return "it could not be locked with the backup key"
+        os.chmod(enc, 0o600)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        os.replace(enc, out)
+        return ""
+    except (OSError, tarfile.TarError, subprocess.SubprocessError) as e:
+        return f"{type(e).__name__} while locking"
+    finally:
+        tar.unlink(missing_ok=True)
+        enc.unlink(missing_ok=True)
+
+
 def run_backup(knowledge: Path = KNOWLEDGE, governor: Path = GOVERNOR,
-               root: Path = BACKUPS) -> int:
+               root: Path = BACKUPS, key: Path = KEY) -> int:
+    root.mkdir(parents=True, exist_ok=True)
+    # Left by a run that was killed half way.
+    for old in root.glob(".making-*"):
+        shutil.rmtree(old, ignore_errors=True)
+    private = Path(tempfile.mkdtemp(prefix=".making-", dir=root))  # only its owner can open it
+    try:
+        return _run(knowledge, governor, root, key, private)
+    finally:
+        shutil.rmtree(private, ignore_errors=True)
+
+
+def _run(knowledge: Path, governor: Path, root: Path, key: Path, private: Path) -> int:
     dest = root / date.today().isoformat()
-    dest.mkdir(parents=True, exist_ok=True)
+    made = private / "copy"
+    made.mkdir()
 
     pairs = discover(knowledge, governor)
     if not pairs:
@@ -142,34 +199,44 @@ def run_backup(knowledge: Path = KNOWLEDGE, governor: Path = GOVERNOR,
     failures: list[str] = []
     copied = 0
     for src, rel in pairs:
-        dst = dest / rel
-        ok, detail = _copy_file(src, dst)
+        ok, detail = _copy_file(src, made / rel)
         if ok:
             copied += 1
         else:
             failures.append(detail)
 
     # integrity on every copied .db
-    for copied_db in dest.rglob("*.db"):
+    for copied_db in made.rglob("*.db"):
         ok, detail = _sqlite_check(copied_db)
         if not ok:
             failures.append(detail)
 
+    total = sum(f.stat().st_size for f in made.rglob("*") if f.is_file())
+    if key.is_file() and key.stat().st_size:
+        why = lock_folder(made, dest / LOCKED, key, private) if copied else "nothing was copied"
+        if why:
+            print(f"FAIL: last night's copy was not kept: {why}", file=sys.stderr)
+            return 1
+        print(f"backup: {copied} file(s), {total/1024:.0f} KB, locked -> {dest / LOCKED}")
+    else:
+        dest.mkdir(parents=True, exist_ok=True, mode=0o700)
+        shutil.copytree(made, dest, dirs_exist_ok=True)
+        os.chmod(dest, 0o700)
+        print(f"backup: {copied} file(s), {total/1024:.0f} KB -> {dest}")
+        print(f"NOTE: it is NOT LOCKED: no backup key at {key}")
+
     # prune
     cutoff = date.today() - timedelta(days=KEEP_DAYS)
-    if root.exists():
-        for d in root.iterdir():
-            if not d.is_dir():
-                continue
-            try:
-                if date.fromisoformat(d.name) < cutoff:
-                    shutil.rmtree(d, ignore_errors=True)
-                    print(f"  pruned: {d.name}", file=sys.stderr)
-            except ValueError:
-                continue
+    for d in root.iterdir():
+        if not d.is_dir():
+            continue
+        try:
+            if date.fromisoformat(d.name) < cutoff:
+                shutil.rmtree(d, ignore_errors=True)
+                print(f"  pruned: {d.name}", file=sys.stderr)
+        except ValueError:
+            continue
 
-    total = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
-    print(f"backup: {copied} file(s), {total/1024:.0f} KB -> {dest}")
     if failures:
         print("FAILURES:", file=sys.stderr)
         for f in failures:
@@ -180,6 +247,7 @@ def run_backup(knowledge: Path = KNOWLEDGE, governor: Path = GOVERNOR,
 
 
 def _selftest() -> int:
+    global GOV_DATA
     passed = 0
     failed = 0
 
@@ -195,6 +263,7 @@ def _selftest() -> int:
                 print("      " + detail)
 
     tmp = Path(tempfile.mkdtemp())
+    GOV_DATA = tmp / "gov-data"  # never the real one
     k = tmp / "knowledge"
     g = tmp / "governor"
     b = tmp / "backups"
@@ -237,7 +306,7 @@ def _selftest() -> int:
     check("ignores audit-*.txt", not any(r.startswith("audit-") for r in rels))
 
     # run the backup
-    rc = run_backup(k, g, b)
+    rc = run_backup(k, g, b, tmp / "no-key")
     check("run_backup exits 0", rc == 0, detail=str(rc))
     today = b / date.today().isoformat()
     check("backup dir exists", today.exists())

@@ -122,6 +122,9 @@ projects:
         - id: gov.keep_backups_are_safe
           severity: critical
           command: python3 checks/keep_backups_are_safe.py
+        - id: gov.state_backup_is_locked
+          severity: critical
+          command: python3 checks/state_backup_is_locked.py
         - id: gov.questions_go_after_30_days
           severity: high
           command: python3 checks/questions_go_after_30_days.py

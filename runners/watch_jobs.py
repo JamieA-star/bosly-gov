@@ -112,11 +112,14 @@ def backup_problems(now_local: datetime) -> dict:
         out["keep"] = ("Last night's backup of Keep did not work." if keeps else "There is no backup of Keep.", BACKUPS_DO["keep"])
     day = STATE_BACKUPS / f"{due(now_local, 3, 30):%Y-%m-%d}"
     try:
-        there = any(day.iterdir())
+        there = [p.name for p in day.iterdir()]
     except OSError:
-        there = False
+        there = []
+    # q245: the public words say the nightly backups are encrypted.
     if not there:
         out["state"] = ("Last night's backup of Gov's memory did not work.", BACKUPS_DO["state"])
+    elif [n for n in there if not n.endswith(".gpg")]:
+        out["state"] = ("Last night's backup of Gov's memory is there, but it is not locked.", "Send this email to Claude.")
     # q242: the privacy page promises 30 days. No record yet: it has not had
     # its first night.
     try:
