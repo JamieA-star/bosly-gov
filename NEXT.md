@@ -1,8 +1,8 @@
 Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check… (ops.match_invoice_payments). Why: It is BEFORE LAUNCH, and it is first in PLAN.md (none of the 2 has a size).
 
-# NEXT — generated 2026-12-31 from PLAN.md
+# NEXT — generated 2027-01-02 from PLAN.md
 
-**95 active: 5 in progress, 90 not started.** Most important first.
+**97 active: 5 in progress, 92 not started.** Most important first.
 
 ## Open items
 
@@ -10,6 +10,8 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] ops.check_statements — Jamie: put every bank CSV from 6 April 2025 on in ~/statements, run ~/check-statements.py, import again what it names (all in one go), and…
 - [ ] accord.postbox — The ways back in that do not need the server's key: Face ID, another device, words checked on the phone (q222), then Jamie's Mac as last…
 - [ ] ops.old_env_archives — locked_env_proved
+- [ ] accord.old_visit_details — Visit records from before q239 still hold screen size, language, time zone and the browser line, and the old list llm-questions.jsonl is…
+- [ ] ops.state_backup_is_locked — The public words say our nightly backups are encrypted
 - [ ] accord.coaching_enquiries_12_months — Delete each coaching enquiry 12 months after it was sent, by itself every night, and change the privacy page (Data Retention, Coaching…
 - [ ] ops.locked_backup_opened — Jamie opens one locked database backup on the Mac by 5 January, before the last readable ones go
 - [ ] ops.old_readable_db_copies — locked_backup_opened
