@@ -4365,6 +4365,8 @@ of these closes one instance.
 
 [x] finance.check_jobs_money_first — DONE 31 Dec (Jamie, QUEUE-76), q244: Check your jobs asks about one payer at a time, then who paid cash, then shows one summary. Money out is never on it. Cash typed there stays there. Test check-your-jobs.
 
+[x] finance.job_answers_count — DONE 2 Jan 2027 (Jamie, QUEUE-79), q249: Check your jobs asks what money in was: work, a refund or not work. A work refund comes off that job's costs, a refund of your own is left out, and somebody paid to help is a cost under Staff and helpers. The answer is laid over the row as it is read, so Transactions, the Tax tab, the chat and the download agree and no saved row is changed. Test job-answers-agree.
+
 [ ] accord.hide_paid_invoices — OPEN 1 Jan 2027 (Jamie, QUEUE-78). BEFORE LAUNCH. Our server can tell which invoices are marked paid, and when: paying one calls an address ending /paid and keeps a record named after the invoice. Save a payment so that it looks like any other change, move the records already there, and take the sentence out of lib/encryptionWords.ts in the same patch. Not Jamie's older Finance rows until they say filed. THE CHECK: with only the database and the web log, nobody can say which invoice is paid. 2 patches.
 
 [x] accord.server_can_see_list — DONE 1 Jan 2027 (Jamie, QUEUE-78), q247: every readable column of a customer's records is in one list, and the safety page, privacy page, FAQ and AI files say it. Test server-can-see-list fails on a new column until it has its words.
