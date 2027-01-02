@@ -49,7 +49,9 @@ tar -czf "$BACKUP_DIR/code-$DATE.tar.gz" "${NO_ENV[@]}" \
 
 # 2. Backup data — only what cannot be regenerated: uploads (client
 # files) and copilot-knowledge (state). Exclude logs and agent-sessions,
-# which were 370 MB of noise per day.
+# which were 370 MB of noise per day. Not backups/state (q246): those are 14
+# days of older copies, already locked, and packing them in here made them last
+# three weeks. What they are copies of is in this archive anyway.
 tar -czf "$PRIVATE/data-$DATE.tar.gz" "${NO_ENV[@]}" \
   --exclude="*node_modules*" \
   --exclude="*_snapshots*" \
@@ -61,6 +63,7 @@ tar -czf "$PRIVATE/data-$DATE.tar.gz" "${NO_ENV[@]}" \
   --exclude="*.log" \
   --exclude="*.log.alerts" \
   --exclude="*gov-interactions.jsonl" \
+  --exclude="./backups/state" \
   -C /mnt/bosly/bosly-data . || [ $? -eq 1 ] || { echo "[$(date)] FAIL: data archive" >&2; exit 1; }
 gzip -t "$PRIVATE/data-$DATE.tar.gz" && keep_locked "data-$DATE.tar.gz" || { echo "[$(date)] FAIL: locking the data archive" >&2; exit 1; }
 # Gov's own memory, by itself and not locked, so a check can prove every day
@@ -158,6 +161,10 @@ while IFS= read -r archive; do
 done <<< "$(find "$BACKUP_DIR" -type f -name 'code-*.tar.gz' -mtime +7)"
 [ "$HELD" -eq 0 ] || echo "[$(date)] NOTE: $HELD old backup(s) that may hold a .env file kept past 7 days (ops.old_env_archives)"
 find "$BACKUP_DIR" -type f -name 'keep-*.db' -mtime +60 -delete
+# The safety copies made before a big change (~/backups/before-go-live and
+# before-finance-move) go after 28 days (q246): the privacy page says every
+# backup that holds a customer's details is deleted within 30.
+find "${BACKUP_DIR%/*}" -mindepth 2 -maxdepth 2 -type f -path '*/before-*/*' -mtime +27 -delete
 
 # 7. Questions Bosly could not answer go after 30 days (q242). Last, so tonight's
 # backup is already safe, and a problem here never stops a backup.
