@@ -4385,7 +4385,7 @@ of these closes one instance.
 
 [ ] accord.old_visit_details — OPEN 31 Dec (Jamie said yes, QUEUE-75). BEFORE ADS. Visit records from before q239 still hold screen size, language, time zone and the browser line, and the old list llm-questions.jsonl is still there. Run clear-old-records.sh: a locked backup, the counts, then it waits for a yes.
 
-[ ] ops.state_backup_is_locked — OPEN 31 Dec. BEFORE ADS. The public words say our nightly backups are encrypted. The 03:30 copy of Gov's memory (backup_state.py) is not: it holds coaching enquiries and chat questions, for 14 days. Lock it like the others.
+[ ] ops.state_backup_is_locked — OPEN 31 Dec (QUEUE-77). BEFORE ADS. q245 locks each new copy. Older readable ones are still there: run run-77.sh again and type yes, or they go within 14 days.
 
 [ ] accord.coaching_video — OPEN 31 Dec (Jamie). AFTER LAUNCH. Put the 30-second animation, with captions, in What happens on /coaching once Jamie has the video.
 

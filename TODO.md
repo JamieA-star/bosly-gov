@@ -12,7 +12,7 @@ BEFORE LAUNCH, then BEFORE ADS, then the smallest.
 3. [ ] accord.postbox — The ways back in that do not need the server's key: Face ID, another device, words checked on the phone (q222), then Jamie's Mac as last…  (BEFORE ADS, 3 patches)
 4. [ ] ops.old_env_archives — locked_env_proved  (BEFORE ADS)
 5. [ ] accord.old_visit_details — Visit records from before q239 still hold screen size, language, time zone and the browser line, and the old list llm-questions.jsonl is…  (BEFORE ADS)
-6. [ ] ops.state_backup_is_locked — The public words say our nightly backups are encrypted  (BEFORE ADS)
+6. [ ] ops.state_backup_is_locked — q245 locks each new copy  (BEFORE ADS)
 7. [ ] accord.coaching_enquiries_12_months — Delete each coaching enquiry 12 months after it was sent, by itself every night, and change the privacy page (Data Retention, Coaching…  (BEFORE ADS)
 8. [ ] ops.locked_backup_opened — Jamie opens one locked database backup on the Mac by 5 January, before the last readable ones go  (BEFORE ADS)
 9. [ ] ops.old_readable_db_copies — locked_backup_opened  (BEFORE ADS)
