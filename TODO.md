@@ -3,7 +3,7 @@
 **Next: Our server can tell which invoices are marked paid, and when: paying one calls an address ending /paid and keeps a record named after the…** (accord.hide_paid_invoices)
 Why: It is BEFORE LAUNCH, and the smallest of the 3 (2 patches).
 
-## Top 10 of 101, most important first
+## Top 10 of 102, most important first
 
 BEFORE LAUNCH, then BEFORE ADS, then the smallest.
 
@@ -18,4 +18,4 @@ BEFORE LAUNCH, then BEFORE ADS, then the smallest.
 9. [ ] ops.backup_usb_stick — When the stick arrives: ~/audit/USB-STICK-STEPS.md  (BEFORE ADS)
 10. [ ] ops.new_terms_told — The terms promise to tell customers about a big change, and section 9 is one  (BEFORE ADS)
 
-**91 more are not shown here** (5 of all 101 are in progress). NEXT.md lists every one in the same order; PLAN.md has the detail. Parked and done items are in neither.
+**92 more are not shown here** (5 of all 102 are in progress). NEXT.md lists every one in the same order; PLAN.md has the detail. Parked and done items are in neither.

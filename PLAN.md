@@ -4367,6 +4367,12 @@ of these closes one instance.
 
 [x] finance.job_answers_count — DONE 2 Jan 2027 (Jamie, QUEUE-79), q249: Check your jobs asks what money in was: work, a refund or not work. A work refund comes off that job's costs, a refund of your own is left out, and somebody paid to help is a cost under Staff and helpers. The answer is laid over the row as it is read, so Transactions, the Tax tab, the chat and the download agree and no saved row is changed. Test job-answers-agree.
 
+[x] finance.two_accounts_import — DONE 2 Jan 2027 (Jamie, QUEUE-80), q250: a second bank account imported later lost every payment just like one already saved, and Bosly still said it had them all. It now asks "Is this a different bank account?" before anything is saved, offers Keep both, and no longer takes a transfer for its partner saved the wrong way round. Test two-accounts-ask.
+
+[x] finance.own_money_some — DONE 2 Jan 2027 (Jamie, QUEUE-80), q251: Between my own accounts is offered for the payments with a partner, even when one under that name has none. Test own-money-some.
+
+[ ] [BLOCKED] finance.one_list — OPEN 2 Jan 2027 (Jamie, QUEUE-80). Waits for Jamie's yes to FINANCE-ONE-LIST.md: every screen and the chat read one list of payments, one payment card, one client with many names, then the diary jobs left over, and does this match my bank. What the 2025/26 return needs comes first.
+
 [ ] accord.hide_paid_invoices — OPEN 1 Jan 2027 (Jamie, QUEUE-78). BEFORE LAUNCH. Our server can tell which invoices are marked paid, and when: paying one calls an address ending /paid and keeps a record named after the invoice. Save a payment so that it looks like any other change, move the records already there, and take the sentence out of lib/encryptionWords.ts in the same patch. Not Jamie's older Finance rows until they say filed. THE CHECK: with only the database and the web log, nobody can say which invoice is paid. 2 patches.
 
 [x] accord.server_can_see_list — DONE 1 Jan 2027 (Jamie, QUEUE-78), q247: every readable column of a customer's records is in one list, and the safety page, privacy page, FAQ and AI files say it. Test server-can-see-list fails on a new column until it has its words.

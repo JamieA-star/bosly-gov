@@ -2,7 +2,7 @@ Next: Our server can tell which invoices are marked paid, and when: paying one c
 
 # NEXT — generated 2027-01-02 from PLAN.md
 
-**101 active: 5 in progress, 96 not started.** Most important first.
+**102 active: 5 in progress, 97 not started.** Most important first.
 
 ## Open items
 
@@ -107,3 +107,4 @@ Next: Our server can tell which invoices are marked paid, and when: paying one c
 - [ ] gov.drives_terminal_claude — Gov hands plan items to the terminal Claude, collects QUEUE files and reports batches to Jamie through the butler
 - [ ] accord.finance_older_rows_locked — Lock the Finance records saved before 29 Dec 2026, for every account
 - [ ] accord.words_match_what_it_does — Audit what Accord really does and compare it, line by line, with the terms, privacy page, front page and sign-up wording
+- [ ] finance.one_list — Waits for Jamie's yes to FINANCE-ONE-LIST.md: every screen and the chat read one list of payments, one payment card, one client with many…
