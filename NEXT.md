@@ -1,15 +1,21 @@
-Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check… (ops.match_invoice_payments). Why: It is BEFORE LAUNCH, and it is first in PLAN.md (none of the 2 has a size).
+Next: Our server can tell which invoices are marked paid, and when: paying one calls an address ending /paid and keeps a record named after the… (accord.hide_paid_invoices). Why: It is BEFORE LAUNCH, and the smallest of the 3 (2 patches).
 
 # NEXT — generated 2027-01-02 from PLAN.md
 
-**97 active: 5 in progress, 92 not started.** Most important first.
+**101 active: 5 in progress, 96 not started.** Most important first.
 
 ## Open items
 
+- [ ] accord.hide_paid_invoices — Our server can tell which invoices are marked paid, and when: paying one calls an address ending /paid and keeps a record named after the…
 - [ ] ops.match_invoice_payments — Jamie: run ~/finance-double-count.py (read only), then in Finance confirm or dismiss each suggested match until it finds none left; check…
 - [ ] ops.check_statements — Jamie: put every bank CSV from 6 April 2025 on in ~/statements, run ~/check-statements.py, import again what it names (all in one go), and…
+- [ ] accord.tax_rates_2027 — Bosly has no Income Tax, National Insurance or mileage rates for 2027/28, so from 6 April it shows no estimate for the new tax year
+- [ ] accord.uk_day_on_new_records — In summer, between midnight and 1am, a new invoice is dated the day before, because the date is read in UTC
+- [ ] accord.old_health_rows — The Health and Data health sections are off the screen, but their addresses still answer and any old rows are still there, with readable…
 - [ ] accord.postbox — The ways back in that do not need the server's key: Face ID, another device, words checked on the phone (q222), then Jamie's Mac as last…
 - [ ] ops.old_env_archives — locked_env_proved
+- [ ] ops.backup_usb_stick — When the stick arrives: ~/audit/USB-STICK-STEPS.md
+- [ ] ops.new_terms_told — The terms promise to tell customers about a big change, and section 9 is one
 - [ ] accord.old_visit_details — Visit records from before q239 still hold screen size, language, time zone and the browser line, and the old list llm-questions.jsonl is…
 - [ ] ops.state_backup_is_locked — q245 locks each new copy
 - [ ] accord.coaching_enquiries_12_months — Delete each coaching enquiry 12 months after it was sent, by itself every night, and change the privacy page (Data Retention, Coaching…
@@ -63,7 +69,6 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] accord.finance_encrypted — Design FINANCE-ENCRYPTION.md
 - [ ] accord.chat_memory_route_errors — pm2 logs show a repeated stack trace from .next/server/app/api/chat/memory/route.js
 - [ ] ops.old_transcripts_cleaned — Gov's chat-transcript-*.jsonl files from before 82ace98 may hold customers' decrypted client names and totals, mixed with the founder's
-- [ ] ops.ico_fee — A UK controller must pay the ICO data protection fee unless exempt: tier 1 is £52 (£47 by direct debit), and the fixed penalty for not…
 - [ ] accord.founder_workspace_loads_slowly — Signing in to the founder account takes a long time to show data and often needs a refresh
 - [ ] accord.invoice_from_any_contact — From the Inbox or a contact, the founder wants to start an invoice or a new email for any contact, not only someone who has already emailed
 - [ ] ops.duplicate_mailbox_removed — contact@bosly.app is connected to both jr-arnott@outlook.com and the founder account, so it is synced twice
@@ -100,6 +105,5 @@ Next: Jamie: run ~/finance-double-count.py (read only), then in Finance confirm 
 - [ ] accord.hmrc_rules_one_file — every HMRC figure Bosly uses (mileage, use of home, deadlines) in one file, each with its GOV.UK source and a lastChecked date; an…
 - [ ] gov.hmrc_rules_watch — a Bosly Gov check, not a Claude scheduled task, that compares the HMRC rules file against GOV.UK on a schedule and flags any change in the…
 - [ ] gov.drives_terminal_claude — Gov hands plan items to the terminal Claude, collects QUEUE files and reports batches to Jamie through the butler
-- [ ] accord.privacy_wording — Waits for Jamie: a yes to PRIVACY-WORDING.md, and the ICO number
 - [ ] accord.finance_older_rows_locked — Lock the Finance records saved before 29 Dec 2026, for every account
 - [ ] accord.words_match_what_it_does — Audit what Accord really does and compare it, line by line, with the terms, privacy page, front page and sign-up wording

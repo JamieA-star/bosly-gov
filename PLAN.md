@@ -4053,7 +4053,7 @@ Then add more.
     kyber code exists but no user data is protected by it.
 
 
-[ ] [LIVE] ops.ico_registration — Register with the ICO.
+[x] ops.ico_registration — Register with the ICO. DONE 1 Jan 2027 (Jamie): registered as Bosly Ltd, ZC330965.
     SCHEDULED: end of December, just before the day-0 emails go
     out. Not before — the fee is annual and there's no reason to
     start paying it months before there are clients to process
@@ -4365,6 +4365,24 @@ of these closes one instance.
 
 [x] finance.check_jobs_money_first — DONE 31 Dec (Jamie, QUEUE-76), q244: Check your jobs asks about one payer at a time, then who paid cash, then shows one summary. Money out is never on it. Cash typed there stays there. Test check-your-jobs.
 
+[ ] accord.hide_paid_invoices — OPEN 1 Jan 2027 (Jamie, QUEUE-78). BEFORE LAUNCH. Our server can tell which invoices are marked paid, and when: paying one calls an address ending /paid and keeps a record named after the invoice. Save a payment so that it looks like any other change, move the records already there, and take the sentence out of lib/encryptionWords.ts in the same patch. Not Jamie's older Finance rows until they say filed. THE CHECK: with only the database and the web log, nobody can say which invoice is paid. 2 patches.
+
+[x] accord.server_can_see_list — DONE 1 Jan 2027 (Jamie, QUEUE-78), q247: every readable column of a customer's records is in one list, and the safety page, privacy page, FAQ and AI files say it. Test server-can-see-list fails on a new column until it has its words.
+
+[x] ops.database_log_28_days — DONE 1 Jan 2027 (Jamie, QUEUE-78): the database's error logs are kept 27 days, not 10 weeks (/etc/logrotate.d/postgresql-common).
+
+[x] gov.backups_gone_in_30_days — DONE 1 Jan 2027 (Jamie, QUEUE-78), q246: safety copies made before a go-live go after 28 days, and the nightly files copy holds no older copies. Check gov.backups_gone_in_30_days.
+
+[ ] accord.tax_rates_2027 — FOUND 1 Jan 2027 (QUEUE-78). BEFORE ADS, and before 6 April 2027. Bosly has no Income Tax, National Insurance or mileage rates for 2027/28, so from 6 April it shows no estimate for the new tax year. Add them from GOV.UK for all four nations once they are published, with the source of each. 1 patch.
+
+[ ] accord.uk_day_on_new_records — FOUND 1 Jan 2027 (QUEUE-78). BEFORE ADS, and before the clocks change on 28 March 2027. In summer, between midnight and 1am, a new invoice is dated the day before, because the date is read in UTC. At 00:30 on 6 April that is the wrong tax year. Use the UK date (lib/ukDate.ts) for new invoices, due dates, the calendar and what the server calls today. 1 patch.
+
+[ ] accord.old_health_rows — FOUND 1 Jan 2027 (QUEUE-78). BEFORE ADS. The Health and Data health sections are off the screen, but their addresses still answer and any old rows are still there, with readable dates. Count them, ask Jamie, then remove both. 1 patch.
+
+[ ] ops.backup_usb_stick — OPEN 1 Jan 2027 (Jamie, QUEUE-78). BEFORE ADS. When the stick arrives: ~/audit/USB-STICK-STEPS.md. The newest night only, locked, and swapped every 4 weeks, so no copy on it is older than 30 days.
+
+[ ] ops.new_terms_told — OPEN 1 Jan 2027 (Jamie, QUEUE-78). BEFORE ADS. The terms promise to tell customers about a big change, and section 9 is one. Jamie emails any real customers once run-78 is live.
+
 [ ] finance.kinds_of_work — OPEN 30 Dec (Jamie). AFTER LAUNCH. People name their own kinds of work, such as Gardening and Hairdressing, and see money in, money out and what is left for each. A default for each client that can be changed for one job, shared costs split between the kinds, and cash jobs picked up from the calendar. Why: HMRC wants separate records for each business, so this comes before accord.mtd_submission.
 
 [x] accord.finance_new_rows_locked — DONE 29 Dec (Jamie). Everything new in Finance is locked on the device before it is saved: rows, imports, invoice dates and status, hourly rates, visit costs, bank and business details. Commits e2f9f9a, 96f1dd0, 37b2d63, 5e72e4d, 060e0d9, 313a048; tests statement-file-stays-here, imported-rows-locked, finance-rows-sealed, rates-and-details-locked, invoice-dates-locked.
@@ -4397,11 +4415,11 @@ of these closes one instance.
 
 [ ] ops.locked_backup_opened — OPEN 29 Dec (Jamie). BEFORE ADS. Jamie opens one locked database backup on the Mac by 5 January, before the last readable ones go. The three commands are in QUEUE-66.md. No patch.
 
-[ ] ops.old_readable_db_copies — OPEN 30 Dec (Jamie, QUEUE-68). BEFORE ADS, after ops.locked_backup_opened. Readable copies of Accord's database from before 30 December that the 7-day clear-out does not take: morning-check.py lists them. Jamie decides which go; nothing is deleted without a yes. Then take the last sentence out of BACKUPS in lib/encryptionWords.ts and both llms files.
+[ ] ops.old_readable_db_copies — OPEN 30 Dec (Jamie, QUEUE-68). BEFORE ADS, after ops.locked_backup_opened. Readable copies of Accord's database from before 30 December that the 7-day clear-out does not take: morning-check.py lists them. Jamie decides which go; nothing is deleted without a yes. Then take the last sentence out of BACKUPS in lib/encryptionWords.ts and both llms files. PROGRESS 1 Jan 2027 (QUEUE-78): old-copies.py looked in run-78, and no copy with people's rows is left that nothing deletes. LEFT: when the last readable nightly copy has gone, by 8 January, take that sentence out.
 
 [x] accord.public_words_encryption — OPEN 29 Dec (Jamie). BEFORE ADS. The safety page, the FAQ and every other list of what is and is not encrypted say what is true today: new Finance entries, older ones waiting, Inbox not yet. Jamie approves the wording first. 1 patch. DONE 29 Dec (Jamie, QUEUE-68), q232: one file, lib/encryptionWords.ts, says what is encrypted, what is older, what is not yet and what is readable on purpose, and the safety page, FAQ, privacy page, roadmap and both llms files use it; test encryption-words-one-place. Jamie read the words, asked for two changes (no reminders; older readable backups owned up to), and ran it. CLOSED OFF 30 Dec: Commit cb974fe.
 
-[ ] [BLOCKED] accord.privacy_wording — OPEN 29 Dec (Jamie). BEFORE ADS. Waits for Jamie: a yes to PRIVACY-WORDING.md, and the ICO number. Not deployed with the gap in. 1 patch.
+[x] accord.privacy_wording — OPEN 29 Dec (Jamie). BEFORE ADS. Waits for Jamie: a yes to PRIVACY-WORDING.md, and the ICO number. Not deployed with the gap in. 1 patch. DONE 1 Jan 2027 (Jamie, QUEUE-78), q247: the privacy page, terms, safety page and FAQ read the companies from one file (lib/whoHandlesData.ts): Cloudflare, Anthropic, IONOS and Stripe. Bosly Ltd everywhere, ICO number ZC330965, terms section 9 on clients' details, backups gone within 30 days. Test who-handles-data. A solicitor should read section 9 before the ads.
 
 [ ] accord.outstanding_part_payments — FOUND 29 Dec (QUEUE-67). Outstanding on Home ignores part payments, so it can say more is owed than is. 1 patch.
 
@@ -4427,7 +4445,7 @@ of these closes one instance.
 
 [x] ops.anthropic_dpa_checked — DONE 29 Nov. Anthropic's DPA (with SCCs and the UK Addendum) is automatically part of the Commercial Terms that cover API keys; nothing to sign (support.claude.com article 7996862; anthropic.com/legal/data-processing-addendum). UK customers contract with Anthropic Ireland. Anthropic may not train on API customer content.
 
-[ ] ops.ico_fee — FOUND 27 Nov. A UK controller must pay the ICO data protection fee unless exempt: tier 1 is £52 (£47 by direct debit), and the fixed penalty for not paying is £400. Confirm Bosly Limited is registered. PROGRESS 16 Dec (Jamie): the fee is paid, application submitted 16 Dec. LEFT: the registration number on the privacy page when it comes.
+[x] ops.ico_fee — FOUND 27 Nov. A UK controller must pay the ICO data protection fee unless exempt: tier 1 is £52 (£47 by direct debit), and the fixed penalty for not paying is £400. Confirm Bosly Limited is registered. PROGRESS 16 Dec (Jamie): the fee is paid, application submitted 16 Dec. LEFT: the registration number on the privacy page when it comes. DONE 1 Jan 2027 (Jamie): registered as Bosly Ltd, ZC330965, on the privacy page since q247.
 
 
 [ ] accord.founder_workspace_loads_slowly — FOUND 28 Nov (founder observation). Signing in to the founder account takes a long time to show data and often needs a refresh. Likely the vault boot: /me retried three times a second apart, then for the founder vault-key answers founder_excluded and boot falls through to the key-backup check, three more tries a second apart. Measure before changing.
