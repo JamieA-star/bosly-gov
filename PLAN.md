@@ -4361,6 +4361,10 @@ of these closes one instance.
 
 [x] finance.work_gap_check — DONE 30 Dec (Jamie, QUEUE-73), q235: Check your jobs, in Finance's Tax tab, for Jamie's own 2025/26 return. It only reads. Jobs in the calendar against money in, by kind of work: hair in the title is hairdressing, anything else is not sure until a tap. A job with no payment is "no bank payment found", which may be cash. It says which dates the calendar and the bank cover. Choices are kept in their own locked setting: no Finance row and no visit changes. Test check-your-jobs. CLOSED OFF 30 Dec: Commit 8f9be4b.
 
+[x] finance.minus_is_money_out — DONE 31 Dec (Jamie, QUEUE-76), q243: a saved row with a minus is money out on every screen and in every total (lib/finance/direction.ts), as the list of transactions shows it. Before, one marked money in was taken off income in the Tax tab. No saved row is changed. Test minus-is-money-out.
+
+[x] finance.check_jobs_money_first — DONE 31 Dec (Jamie, QUEUE-76), q244: Check your jobs asks about one payer at a time, then who paid cash, then shows one summary. Money out is never on it. Cash typed there stays there. Test check-your-jobs.
+
 [ ] finance.kinds_of_work — OPEN 30 Dec (Jamie). AFTER LAUNCH. People name their own kinds of work, such as Gardening and Hairdressing, and see money in, money out and what is left for each. A default for each client that can be changed for one job, shared costs split between the kinds, and cash jobs picked up from the calendar. Why: HMRC wants separate records for each business, so this comes before accord.mtd_submission.
 
 [x] accord.finance_new_rows_locked — DONE 29 Dec (Jamie). Everything new in Finance is locked on the device before it is saved: rows, imports, invoice dates and status, hourly rates, visit costs, bank and business details. Commits e2f9f9a, 96f1dd0, 37b2d63, 5e72e4d, 060e0d9, 313a048; tests statement-file-stays-here, imported-rows-locked, finance-rows-sealed, rates-and-details-locked, invoice-dates-locked.
