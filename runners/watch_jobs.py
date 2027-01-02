@@ -41,6 +41,7 @@ BACKUPS_DO = {
     "database": "Make one now: bash ~/bosly-gov/scripts/backup_full.sh",
     "state": "Make one now: cd ~/bosly-gov && python3 scripts/backup_state.py",
     "keep": "Make one now: python3 ~/bosly-gov/scripts/backup_keep.py",
+    "questions": "Run this: python3 ~/bosly-gov/scripts/forget_questions.py",
 }
 
 
@@ -116,6 +117,14 @@ def backup_problems(now_local: datetime) -> dict:
         there = False
     if not there:
         out["state"] = ("Last night's backup of Gov's memory did not work.", BACKUPS_DO["state"])
+    # q242: the privacy page promises 30 days. No record yet: it has not had
+    # its first night.
+    try:
+        last = datetime.fromisoformat(json.loads((BEATS / "forget-questions.json").read_text(encoding="utf-8"))["at"])
+    except (OSError, ValueError, KeyError, TypeError):
+        last = None
+    if last and now_local - last > timedelta(hours=49):
+        out["questions"] = ("Old chat questions are no longer being deleted after 30 days.", BACKUPS_DO["questions"])
     return out
 
 
@@ -132,7 +141,7 @@ def message(new: dict, still: dict, fixed: list) -> tuple:
     return "Bosly: fixed", "This is working again: " + ", ".join(fixed) + ".\nNothing to do.\n"
 
 
-NAMES = {"outbox": "customers' emails", "sync-email": "the Inbox", "reminders": "reminders", "database": "the database backup", "state": "the backup of Gov's memory", "keep": "the backup of Keep"}
+NAMES = {"outbox": "customers' emails", "sync-email": "the Inbox", "reminders": "reminders", "database": "the database backup", "state": "the backup of Gov's memory", "keep": "the backup of Keep", "questions": "deleting old chat questions"}
 
 
 def save(path: Path, data: dict) -> None:

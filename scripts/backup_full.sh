@@ -159,5 +159,12 @@ done <<< "$(find "$BACKUP_DIR" -type f -name 'code-*.tar.gz' -mtime +7)"
 [ "$HELD" -eq 0 ] || echo "[$(date)] NOTE: $HELD old backup(s) that may hold a .env file kept past 7 days (ops.old_env_archives)"
 find "$BACKUP_DIR" -type f -name 'keep-*.db' -mtime +60 -delete
 
+# 7. Questions Bosly could not answer go after 30 days (q242). Last, so tonight's
+# backup is already safe, and a problem here never stops a backup.
+if ! python3 /home/bosly_accord/bosly-gov/scripts/forget_questions.py; then
+  echo "[$(date)] FAIL: deleting questions older than 30 days" >&2
+  exit 1
+fi
+
 echo "[$(date)] Full backup complete"
 ls -lh "$BACKUP_DIR/"

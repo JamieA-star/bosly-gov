@@ -122,6 +122,9 @@ projects:
         - id: gov.keep_backups_are_safe
           severity: critical
           command: python3 checks/keep_backups_are_safe.py
+        - id: gov.questions_go_after_30_days
+          severity: high
+          command: python3 checks/questions_go_after_30_days.py
         - id: gov.secrets_from_one_file
           severity: critical
           command: python3 checks/secrets_from_one_file.py

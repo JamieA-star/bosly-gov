@@ -138,7 +138,7 @@ def clean_up(text: str) -> None:
             if not (out / name).exists():
                 (out / name).write_text("x\n")
             old(name, days)
-        r = run_step(step(text, r"# 6\. Keep the last", r"^echo .*Full backup complete"), base, base, out)
+        r = run_step(step(text, r"# 6\. Keep the last", r"^# 7\. "), base, base, out)
         left = {p.name for p in out.iterdir()}
         want = {"code-old-key-first.tar.gz", "code-old-key-last.tar.gz", "code-old-damaged.tar.gz", "code-new-clean.tar.gz",
                 "env-20261201-030000.production", "keep-dev-mid.db", "bosly-db-new.sql.gz"}
